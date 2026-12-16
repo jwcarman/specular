@@ -16,7 +16,7 @@
 
 site_name: Specular
 site_description: General-purpose reflection utilities for Java.
-site_url: https://jwcarman.github.io/specular/
+site_url: https://jwcarman.org/specular/
 repo_url: https://github.com/jwcarman/specular
 repo_name: jwcarman/specular
 edit_uri: edit/main/docs/

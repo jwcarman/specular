@@ -54,6 +54,8 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    reviewers:
+      - "jwcarman"
     # Major bumps are deliberately left ungrouped: commons-lang3 is the only
     # dependency that reaches consumers, and a JUnit or plugin major deserves
     # its own diff rather than riding along in a batch.
@@ -81,3 +83,5 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    reviewers:
+      - "jwcarman"
