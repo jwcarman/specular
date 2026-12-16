@@ -15,6 +15,9 @@
  */
 package org.jwcarman.specular;
 
+import java.io.Serializable;
+import java.lang.reflect.GenericArrayType;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
@@ -24,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Works out what a type binds a class's type variables to, one level of the hierarchy at a time.
@@ -33,8 +37,18 @@ import java.util.Optional;
  * to resolve from one the context itself supplied is then impossible: in {@code Pair<B, A>} the
  * context hands {@code Pair}'s own variables back as answers. Here each level's supertype is
  * substituted with the bindings of the level below, once, so every value in the result is final.
+ *
+ * <p>A raw type binds nothing, and its supertypes are raw too (JLS §4.8): from a raw type on, the
+ * walk erases rather than let the raw class's own variables flow upward as if they were answers.
+ * That covers a raw type held as such — {@code ArrayList} — and one a class declares as its
+ * supertype — {@code extends ArrayList}. {@link #ofDeclaration} reads a class literal the other
+ * way, as its own generic declaration.
  */
 final class TypeBindings {
+
+  /** Every array type is a subtype of these, whatever its component (JLS §4.10.3). */
+  private static final Set<Class<?>> ARRAY_SUPERTYPES =
+      Set.of(Object.class, Cloneable.class, Serializable.class);
 
   private TypeBindings() {}
 
@@ -47,13 +61,48 @@ final class TypeBindings {
    */
   static Optional<Map<TypeVariable<?>, Type>> of(Type context, Class<?> target) {
     return switch (context) {
-      case Class<?> raw -> walk(raw, Map.of(), target);
+      case Class<?> array when array.isArray() -> ofArray(array.getComponentType(), target);
+      case Class<?> raw -> walk(raw, Map.of(), isRaw(raw), target);
       case ParameterizedType parameterized ->
-          walk((Class<?>) parameterized.getRawType(), direct(parameterized), target);
+          walk((Class<?>) parameterized.getRawType(), direct(parameterized), false, target);
+      case GenericArrayType array -> ofArray(array.getGenericComponentType(), target);
       case TypeVariable<?> variable -> firstOf(variable.getBounds(), target);
       case WildcardType wildcard -> firstOf(wildcard.getUpperBounds(), target);
       default -> Optional.empty();
     };
+  }
+
+  /**
+   * The bindings {@code declared}'s own generic declaration supplies for {@code target}'s
+   * variables: {@code Sub.class} for {@code Sub<X> extends Base<X>} binds {@code Base}'s variable
+   * to {@code X}. This is how a class literal reads as the context a member is resolved against.
+   *
+   * @return the bindings, or empty when {@code declared} is not a subtype of {@code target}
+   */
+  static Optional<Map<TypeVariable<?>, Type>> ofDeclaration(Class<?> declared, Class<?> target) {
+    return walk(declared, Map.of(), false, target);
+  }
+
+  /** An array binds no variables; the only question is whether it reaches {@code target}. */
+  private static Optional<Map<TypeVariable<?>, Type>> ofArray(Type component, Class<?> target) {
+    if (target.isArray()) {
+      return of(component, target.getComponentType()).map(found -> Map.of());
+    }
+    return ARRAY_SUPERTYPES.contains(target) ? Optional.of(Map.of()) : Optional.empty();
+  }
+
+  /**
+   * Whether a class, written without arguments, names a raw type: a generic class, or an inner
+   * class of one. A non-generic class — an anonymous one created in generic code included — is not
+   * raw.
+   */
+  private static boolean isRaw(Class<?> raw) {
+    if (raw.getTypeParameters().length > 0) {
+      return true;
+    }
+    return raw.isMemberClass()
+        && !Modifier.isStatic(raw.getModifiers())
+        && isRaw(raw.getDeclaringClass());
   }
 
   private static Optional<Map<TypeVariable<?>, Type>> firstOf(Type[] bounds, Class<?> target) {
@@ -81,12 +130,15 @@ final class TypeBindings {
   }
 
   private static Optional<Map<TypeVariable<?>, Type>> walk(
-      Class<?> raw, Map<TypeVariable<?>, Type> bindings, Class<?> target) {
+      Class<?> raw, Map<TypeVariable<?>, Type> bindings, boolean erase, Class<?> target) {
     if (raw.equals(target)) {
       return Optional.of(bindings);
     }
     for (Type supertype : supertypes(raw)) {
       if (target.isAssignableFrom(rawClassOf(supertype))) {
+        if (erase || supertype instanceof Class<?> declaredRaw && isRaw(declaredRaw)) {
+          return walk(rawClassOf(supertype), Map.of(), true, target);
+        }
         return of(TypeSubstitution.substitute(supertype, bindings), target);
       }
     }

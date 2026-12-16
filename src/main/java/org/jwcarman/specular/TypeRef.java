@@ -334,12 +334,12 @@ public abstract class TypeRef<T> {
    * <em>parameterized</em> context.
    *
    * <p>A {@link Class} context can only carry what a class literal carries, so {@code Sub.class}
-   * for {@code class Sub<X> extends Base<X>} has already discarded {@code X} and leaves the
-   * parameter's type variable unresolved. A reference keeps the argument, and the variable resolves
-   * all the way:
+   * for {@code class Sub<X> extends Base<X>} knows no argument for {@code X}: the parameter's type
+   * resolves only as far as {@code Sub}'s own variable. A reference keeps the argument, and the
+   * variable resolves all the way:
    *
    * <pre>{@code
-   * TypeRef.parameterType(parameter, Sub.class);                      // TypeRef<T>
+   * TypeRef.parameterType(parameter, Sub.class);                      // TypeRef<X>
    * TypeRef.parameterType(parameter, new TypeRef<Sub<String>>() {});  // TypeRef<String>
    * }</pre>
    *
@@ -488,15 +488,14 @@ public abstract class TypeRef<T> {
     return TypeBindings.of(context, declaringClass);
   }
 
-  /** Resolves every variable or none: empty if any is unbound or bound only to another variable. */
+  /**
+   * Resolves every variable or none: empty if any is unbound. A variable bound to another variable
+   * is resolved — that variable is the answer, as in a template.
+   */
   private static Optional<Type[]> resolveAll(
       TypeVariable<?>[] variables, Map<TypeVariable<?>, Type> typeArgs) {
     Type[] resolved =
-        Arrays.stream(variables)
-            .map(typeArgs::get)
-            .filter(Objects::nonNull)
-            .filter(argument -> !(argument instanceof TypeVariable<?>))
-            .toArray(Type[]::new);
+        Arrays.stream(variables).map(typeArgs::get).filter(Objects::nonNull).toArray(Type[]::new);
     return resolved.length == variables.length ? Optional.of(resolved) : Optional.empty();
   }
 
@@ -510,11 +509,15 @@ public abstract class TypeRef<T> {
       throw new IllegalArgumentException(
           context.getTypeName() + " is not a subtype of " + declaringClass.getName());
     }
+    // A class literal context stands for its own declaration: Sub.class answers in Sub's variables.
+    Optional<Map<TypeVariable<?>, Type>> found =
+        context instanceof Class<?> declared
+            ? TypeBindings.ofDeclaration(declared, declaringClass)
+            : bindings(context, declaringClass);
     Map<TypeVariable<?>, Type> typeArgs =
-        bindings(context, declaringClass)
-            .orElseThrow(() ->
-                new IllegalArgumentException(
-                    context.getTypeName() + " is not a subtype of " + declaringClass.getName()));
+        found.orElseThrow(() ->
+            new IllegalArgumentException(
+                context.getTypeName() + " is not a subtype of " + declaringClass.getName()));
     // Unbound variables stay as they are, so the answer is as resolved as the context allows.
     return of(TypeSubstitution.substitute(type, typeArgs));
   }
@@ -784,12 +787,9 @@ public abstract class TypeRef<T> {
     if (!(variable.getGenericDeclaration() instanceof Class<?> definingClass)) {
       return Optional.empty();
     }
-    // map() drops a missing binding; filter() drops one that resolved only to another
-    // variable. Either way the answer is "not resolvable here".
-    return bindings(type, definingClass)
-        .map(typeArgs -> typeArgs.get(variable))
-        .filter(argument -> !(argument instanceof TypeVariable<?>))
-        .map(TypeRef::of);
+    // A missing binding — a raw type, or a variable the context leaves open — is "not
+    // resolvable here". A binding to a variable is an answer: in a template it is the point.
+    return bindings(type, definingClass).map(typeArgs -> typeArgs.get(variable)).map(TypeRef::of);
   }
 
   /**
@@ -947,20 +947,24 @@ public abstract class TypeRef<T> {
    */
   public TypeRef<?> supertype(Class<? super T> supertype) {
     Objects.requireNonNull(supertype, "supertype must not be null");
-    TypeVariable<?>[] vars = supertype.getTypeParameters();
-    if (vars.length == 0) {
-      return of(supertype);
-    }
     Map<TypeVariable<?>, Type> typeArgs =
         bindings(type, supertype)
             .orElseThrow(() ->
                 new IllegalArgumentException(
                     type.getTypeName() + " is not a subtype of " + supertype.getName()));
+    Type owner = owner(supertype, typeArgs);
+    if (supertype.getTypeParameters().length == 0) {
+      // Not generic itself, but an inner class of a generic outer still carries the outer's
+      // arguments: Outer<String>.Inner, a parameterized type with none of its own.
+      return of(
+          owner instanceof ParameterizedType
+              ? new SyntheticParameterizedType(owner, supertype, new Type[0])
+              : supertype);
+    }
     // All or nothing: a supertype whose arguments cannot all be resolved is reported raw
     // rather than half-built.
-    return resolveAll(vars, typeArgs)
-        .<TypeRef<?>>map(resolved ->
-            of(new SyntheticParameterizedType(owner(supertype, typeArgs), supertype, resolved)))
+    return resolveAll(supertype.getTypeParameters(), typeArgs)
+        .<TypeRef<?>>map(resolved -> of(new SyntheticParameterizedType(owner, supertype, resolved)))
         .orElseGet(() -> of(supertype));
   }
 

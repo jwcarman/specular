@@ -92,10 +92,11 @@ class TypeRefSelfReferentialContextTest {
   class Asking_for_a_type_argument {
 
     @Test
-    void reports_a_swapped_variable_as_unresolvable() throws NoSuchFieldException {
+    void answers_a_swapped_variable_with_the_other_variable() throws NoSuchFieldException {
       TypeRef<?> swapped = TypeRef.fieldType(field(Pair.class, "swapped"));
 
-      assertThat(swapped.typeArgument(variable(Pair.class, 0))).isEmpty();
+      assertThat(swapped.typeArgument(variable(Pair.class, 0)))
+          .contains(TypeRef.of(variable(Pair.class, 1)));
     }
   }
 

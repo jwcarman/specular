@@ -74,6 +74,12 @@ final class TypeSubstitution {
 
   private static Type substituteArray(GenericArrayType array, Map<TypeVariable<?>, Type> bindings) {
     Type component = substitute(array.getGenericComponentType(), bindings);
+    // There is no array of a wildcard. Widen to an array of its upper bound, the most a reader of
+    // the array's elements can rely on: E[] with E := ? extends Number becomes Number[].
+    if (component instanceof WildcardType wildcard) {
+      Type[] upper = wildcard.getUpperBounds();
+      component = upper.length == 0 ? Object.class : upper[0];
+    }
     // An array of a non-generic type is a Class in the JDK's model; match that so a substituted
     // array equals the same array captured from source.
     return component instanceof Class<?> clazz

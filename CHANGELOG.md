@@ -10,12 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Resolving a member against a context that names the declaring class's own variables gave the wrong type or threw.** With `class Pair<A, B> { A first; Pair<B, A> swapped; }`, resolving `first` against `swapped`'s type threw `IllegalStateException` ("bound through a cycle") instead of answering `B`; with `Node<T, U>` and a field `Node<U, String> next`, `T` resolved to `String` instead of `U`. Bindings are now worked out one level of the hierarchy at a time and applied once, all together, so a context's arguments are never re-substituted. This affects `parameterType`, `returnType`, `fieldType`, `typeArgument` and `supertype`.
-- **`supertype` dropped a generic outer class reached through a non-generic inner class.** For `Outer<String>.Mid.Inner<Integer>`, the result's owner was the raw `Outer.Mid`; it now matches what the JDK reports.
+- **`supertype` dropped a generic outer class reached through a non-generic inner class.** For `Outer<String>.Mid.Inner<Integer>`, the result's owner was the raw `Outer.Mid`; it now matches what the JDK reports. The same holds when the target itself is not generic: `Outer<String>.Inner2` projected onto `Outer.Inner` gives `Outer<String>.Inner`, not a raw `Outer.Inner`.
+- **`supertype` skipped the subtype check for a non-generic target.** A `String` reference projected onto `Integer` returned `Integer`; it now throws `IllegalArgumentException`, as it already did for a generic target. Arrays reach `Object`, `Cloneable`, `Serializable` and, covariantly, arrays of their component's supertypes.
+- **A raw supertype leaked its own variables.** For `class RawSub extends ArrayList`, resolving `List.get`'s return type against `RawSub` gave `ArrayList`'s `E`. A raw supertype now binds nothing and its supertypes are raw too (JLS §4.8), so the answer is `List`'s own unbound `E`. Capturing through a raw subclass — `new Mid() {}` for `Mid<X> extends TypeRef<List<X>>` — is rejected instead of capturing `List<X>`.
+- **`where` could build an array of a wildcard.** Filling `E[]` with `? extends Number` now gives `Number[]`, an array of the wildcard's upper bound.
 
 ### Changed
 
 - `TypeRef.arrayOf` rejects a wildcard component with `IllegalArgumentException`; an array of `?` is not a Java type.
 - `TypeRef.where` no longer throws `IllegalStateException` when the argument names the variable being substituted: the substitution is applied once, so `T` replaced by `List<T>` gives `List<T>`.
+- `TypeRef.supertype` and `TypeRef.typeArgument` answer with a type variable when that is what the reference binds. A template `ArrayList<E>` projected onto `List` gives `List<E>` (previously a raw `List`), and `typeArgument(List.class, 0)` gives `E` (previously empty). A raw reference still projects raw and answers empty.
 - `TypeRef.coerced()` returns a new reference to the same type rather than this one cast; it is equal to this one.
 
 ### Added
