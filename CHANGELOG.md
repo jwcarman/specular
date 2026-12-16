@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Java 21 is the baseline** (was 25). Nothing in the library needed more; CI now builds and tests on 21 and 25.
+- `TypeRef.supertype` and `TypeRef.typeArgument(Class, int)` take `Class<?>` instead of `Class<? super T>`, so they work on the `TypeRef<?>` that `fieldType`, `parameterType` and `returnType` return — previously that did not compile. A class the reference does not extend still gives `IllegalArgumentException` and `Optional.empty()` respectively. Source and binary compatible.
+- `TypeRef.parameterized` rejects a concrete argument outside its parameter's bound, such as `EnumSet<String>`, with `IllegalArgumentException`. Wildcard arguments and arguments that name a variable are not checked.
+- The module descriptor no longer names `org.junit.platform.commons`; the test run opens the package to JUnit itself.
+
 - `TypeRef.arrayOf` rejects a wildcard component with `IllegalArgumentException`; an array of `?` is not a Java type.
 - `TypeRef.where` no longer throws `IllegalStateException` when the argument names the variable being substituted: the substitution is applied once, so `T` replaced by `List<T>` gives `List<T>`.
 - `TypeRef.supertype` and `TypeRef.typeArgument` answer with a type variable when that is what the reference binds. A template `ArrayList<E>` projected onto `List` gives `List<E>` (previously a raw `List`), and `typeArgument(List.class, 0)` gives `E` (previously empty). A raw reference still projects raw and answers empty.
@@ -24,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `TypeRef.isArray()`, `isPrimitive()`, `isParameterized()`, `isWildcard()`, `isTypeVariable()` and `isRaw()` — what kind of type a reference holds, without `type() instanceof`.
+- `TypeRef.wrap()` and `unwrap()` — primitive ↔ wrapper (`int` ↔ `Integer`, `void` ↔ `Void`); any other reference comes back unchanged.
+- `TypeRef.ownerType()` — `Outer<String>` for `Outer<String>.Inner`, or the declaring class of a nested class.
+- `TypeRef.upperBounds()` and `lowerBounds()` — the bounds of a wildcard or type variable, with an absent upper bound reported as `Object`.
 - `TypeRef.erasure()` — the JLS §4.6 erasure of the captured type, as `Class<?>`. Unlike `rawClass()` it never throws: a type variable erases to its first bound (`<T>` gives `Object`, `<N extends Number>` gives `Number`), a wildcard to its first upper bound, and a generic array to an array of its component's erasure (`T[]` gives `Object[]`, `List<String>[]` gives `List[]`). Use it for types holding variables no context can resolve, such as a generic method's parameter.
 
 ## [0.4.0] - 2026-09-20

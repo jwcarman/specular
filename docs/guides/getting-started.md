@@ -10,7 +10,7 @@
 </dependency>
 ```
 
-Java 25 or newer. The only runtime dependency is Apache Commons Lang 3.
+Java 21 or newer. The only runtime dependency is Apache Commons Lang 3.
 
 On the module path, Specular is `org.jwcarman.specular`:
 
@@ -78,6 +78,7 @@ ref.type();            // the java.lang.reflect.Type
 ref.rawClass();        // List.class, typed as Class<List<String>>
 ref.typeArguments();   // [TypeRef<String>]
 ref.componentType();   // Optional.empty() — not an array
+ref.isParameterized(); // true; also isArray, isPrimitive, isWildcard, isTypeVariable, isRaw
 ```
 
 `rawClass()` returns `Class<T>` rather than `Class<?>`, so you can narrow a value

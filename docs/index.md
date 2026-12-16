@@ -10,7 +10,7 @@ hide:
 
 <p class="jw-hero__tagline">General-purpose reflection utilities for Java.</p>
 
-Java 25+ · one class · one dependency
+Java 21+ · one class · one dependency
 
 <div class="jw-mirror" role="img" aria-label="TypeRef of List of String, shown with its reflection">
   <span class="jw-mirror__face">TypeRef&lt;List&lt;String&gt;&gt;</span>

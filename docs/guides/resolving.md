@@ -32,10 +32,10 @@ TypeRef.of(StringHandler.class)
 // Optional[TypeRef<String>]
 ```
 
-The `Class<? super T>` bound means the compiler rejects asking about a class
-that is not a supertype of your reference — as long as it knows `T`. For a raw
-or wildcard reference it cannot, and then the answer is `Optional.empty()`
-rather than an exception.
+Both take any class, so they work on the `TypeRef<?>` that `fieldType`,
+`parameterType` and `returnType` return. Asking about a class the reference
+does not extend gives `Optional.empty()` from `typeArgument` and an
+`IllegalArgumentException` from `supertype`.
 
 ## The whole supertype, not just one argument
 
@@ -183,11 +183,17 @@ so what comes back always describes the same set of types the declaration did.
 The same is true of a method's own type variables, which no class context can
 bind.
 
-**The answer is empty.** `typeArgument` reports `Optional.empty()` rather than
-handing back a reference to a dangling variable:
+**The answer is empty, or a variable.** A raw type binds nothing, so
+`typeArgument` reports `Optional.empty()` rather than inventing an answer. A
+reference that binds the argument to a variable — a `where` template — answers
+with that variable, which is exactly what it binds:
 
 ```java
 TypeRef.of(ArrayList.class).typeArgument(List.class, 0);   // Optional.empty()
+
+static <E> TypeRef<ArrayList<E>> template() { return new TypeRef<ArrayList<E>>() {}; }
+template().typeArgument(List.class, 0);                     // Optional[TypeRef<E>]
+template().supertype(List.class);                           // TypeRef<List<E>>
 ```
 
 Either way you can check what a reference still carries:
@@ -200,7 +206,8 @@ ref.unresolvedVariables();   // [X]
 
 A reference holding an unresolved variable cannot report a raw class —
 `rawClass()` throws — and its assignability answers are not meaningful. Check
-before you rely on it.
+before you rely on it, or use `erasure()`, which always answers: the erasure of
+a variable is the erasure of its first bound.
 
 ## Claiming a type reflection cannot know
 
