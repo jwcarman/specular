@@ -26,6 +26,7 @@ import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.StringJoiner;
+import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.reflect.TypeUtils;
 
 /**
@@ -263,7 +265,8 @@ public abstract class TypeRef<T> {
    * @return a reference to {@code raw} applied to {@code arguments}
    * @throws NullPointerException if {@code raw}, {@code arguments} or any argument is null
    * @throws IllegalArgumentException if {@code raw} declares no type parameters, if the number of
-   *     arguments does not match the number it declares, or if an argument is a primitive type
+   *     arguments does not match the number it declares, if an argument is a primitive type, or if
+   *     a concrete argument falls outside its parameter's bound ({@code EnumSet<String>})
    */
   public static <T> TypeRef<T> parameterized(Class<? super T> raw, TypeRef<?>... arguments) {
     return new TypeRef<T>(parameterizedType(raw, arguments)) {};
@@ -294,7 +297,44 @@ public abstract class TypeRef<T> {
       }
       types[i] = argument;
     }
+    checkBounds(raw, types);
     return new SyntheticParameterizedType(raw, types);
+  }
+
+  /**
+   * Rejects a concrete argument outside its parameter's bound — {@code EnumSet<String>}. An
+   * argument that is a wildcard or names a variable is left alone: its fit depends on what it is
+   * later bound to, which only the caller knows.
+   */
+  private static void checkBounds(Class<?> raw, Type[] arguments) {
+    TypeVariable<?>[] variables = raw.getTypeParameters();
+    Map<TypeVariable<?>, Type> bindings = new HashMap<>();
+    for (int i = 0; i < variables.length; i++) {
+      bindings.put(variables[i], arguments[i]);
+    }
+    for (int i = 0; i < variables.length; i++) {
+      Type argument = arguments[i];
+      if (argument instanceof WildcardType || hasVariables(argument)) {
+        continue;
+      }
+      for (Type bound : variables[i].getBounds()) {
+        Type required = TypeSubstitution.substitute(bound, bindings);
+        if (!hasVariables(required) && !TypeUtils.isAssignable(argument, required)) {
+          throw new IllegalArgumentException(
+              argument.getTypeName()
+                  + " is not within the bound of "
+                  + variables[i].getName()
+                  + ": "
+                  + required.getTypeName());
+        }
+      }
+    }
+  }
+
+  private static boolean hasVariables(Type type) {
+    Set<TypeVariable<?>> found = new LinkedHashSet<>();
+    collectVariables(type, found);
+    return !found.isEmpty();
   }
 
   /**
@@ -475,7 +515,7 @@ public abstract class TypeRef<T> {
         .orElse(declaring);
   }
 
-  private static boolean isArray(Type type) {
+  private static boolean isArrayType(Type type) {
     return type instanceof GenericArrayType || (type instanceof Class<?> clazz && clazz.isArray());
   }
 
@@ -505,7 +545,7 @@ public abstract class TypeRef<T> {
     }
     // An array is a subtype of Object, Cloneable and Serializable, but it has no members of its own
     // to resolve: reject it plainly rather than resolve an Object member against it.
-    if (isArray(context)) {
+    if (isArrayType(context)) {
       throw new IllegalArgumentException(
           context.getTypeName() + " is not a subtype of " + declaringClass.getName());
     }
@@ -838,6 +878,147 @@ public abstract class TypeRef<T> {
   }
 
   /**
+   * Whether this reference names an array: a {@link Class} such as {@code String[].class}, or a
+   * {@link GenericArrayType} such as {@code List<String>[]}.
+   *
+   * @return {@code true} for an array type
+   */
+  public boolean isArray() {
+    return isArrayType(type);
+  }
+
+  /**
+   * Whether this reference names a primitive type, {@code void} included.
+   *
+   * @return {@code true} for {@code int.class}, {@code void.class} and the like
+   */
+  public boolean isPrimitive() {
+    return type instanceof Class<?> clazz && clazz.isPrimitive();
+  }
+
+  /**
+   * Whether this reference names a parameterized type, such as {@code List<String>}. A type with no
+   * arguments of its own but a parameterized owner — {@code Outer<String>.Inner} — counts too.
+   *
+   * @return {@code true} for a {@link ParameterizedType}
+   */
+  public boolean isParameterized() {
+    return type instanceof ParameterizedType;
+  }
+
+  /**
+   * Whether this reference names a wildcard, as {@link #typeArguments()} can return for {@code
+   * List<?>}.
+   *
+   * @return {@code true} for a {@link WildcardType}
+   */
+  public boolean isWildcard() {
+    return type instanceof WildcardType;
+  }
+
+  /**
+   * Whether this reference names a bare type variable, such as the type of a generic field that no
+   * context resolved.
+   *
+   * @return {@code true} for a {@link TypeVariable}
+   */
+  public boolean isTypeVariable() {
+    return type instanceof TypeVariable<?>;
+  }
+
+  /**
+   * Whether this reference names a raw type: a generic class without its arguments, as {@link
+   * #of(Class)} captures {@code List.class}, or an inner class of a generic outer named the same
+   * way. A raw reference cannot answer questions about type arguments.
+   *
+   * @return {@code true} for a raw type
+   */
+  public boolean isRaw() {
+    return type instanceof Class<?> clazz && TypeBindings.isRaw(clazz);
+  }
+
+  /**
+   * The wrapper of a primitive type: {@code Integer} for {@code int}, {@code Void} for {@code
+   * void}. Any other reference comes back as it is. Handy before {@link Class#cast}, which cannot
+   * cast to a primitive.
+   *
+   * @return the wrapper reference, or this reference if it is not primitive
+   */
+  public TypeRef<T> wrap() {
+    if (void.class.equals(type)) {
+      // Commons Lang maps void to itself; Void is its wrapper as far as reflection is concerned.
+      return new TypeRef<T>(Void.class) {};
+    }
+    if (type instanceof Class<?> clazz && clazz.isPrimitive()) {
+      return new TypeRef<T>(ClassUtils.primitiveToWrapper(clazz)) {};
+    }
+    return this;
+  }
+
+  /**
+   * The primitive type of a wrapper: {@code int} for {@code Integer}, {@code void} for {@code
+   * Void}. Any other reference comes back as it is.
+   *
+   * @return the primitive reference, or this reference if it is not a wrapper
+   */
+  public TypeRef<T> unwrap() {
+    if (type instanceof Class<?> clazz && ClassUtils.isPrimitiveWrapper(clazz)) {
+      return new TypeRef<T>(ClassUtils.wrapperToPrimitive(clazz)) {};
+    }
+    if (Void.class.equals(type)) {
+      return new TypeRef<T>(void.class) {};
+    }
+    return this;
+  }
+
+  /**
+   * The type this one is a member of: {@code Outer<String>} for {@code Outer<String>.Inner}, or the
+   * declaring class of a nested class.
+   *
+   * @return the owner, or {@link Optional#empty()} for a top-level type, an array, a wildcard or a
+   *     type variable
+   */
+  public Optional<TypeRef<?>> ownerType() {
+    return switch (type) {
+      case ParameterizedType parameterized ->
+          Optional.ofNullable(parameterized.getOwnerType()).map(TypeRef::of);
+      case Class<?> clazz -> Optional.ofNullable(clazz.getDeclaringClass()).map(TypeRef::of);
+      default -> Optional.empty();
+    };
+  }
+
+  /**
+   * The upper bounds of a wildcard or a type variable: {@code Number} for {@code ? extends Number}
+   * or {@code N extends Number}, {@code Object} for {@code ?} and {@code ? super Integer}.
+   *
+   * @return the upper bounds, in declaration order; empty for any other kind of type
+   */
+  public List<TypeRef<?>> upperBounds() {
+    return switch (type) {
+      case WildcardType wildcard -> refs(TypeUtils.getImplicitUpperBounds(wildcard));
+      case TypeVariable<?> variable -> refs(variable.getBounds());
+      default -> List.of();
+    };
+  }
+
+  /**
+   * The lower bounds of a wildcard: {@code Integer} for {@code ? super Integer}.
+   *
+   * @return the lower bounds; empty for any other wildcard or kind of type
+   */
+  public List<TypeRef<?>> lowerBounds() {
+    return type instanceof WildcardType wildcard ? refs(wildcard.getLowerBounds()) : List.of();
+  }
+
+  private static List<TypeRef<?>> refs(Type[] types) {
+    List<TypeRef<?>> refs = new ArrayList<>(types.length);
+    for (Type each : types) {
+      refs.add(of(each));
+    }
+    return List.copyOf(refs);
+  }
+
+  /**
    * Returns the erased class of the captured type: {@code Map.class} for {@code Map<String,
    * Integer>}, the class itself for a non-generic type.
    *
@@ -855,7 +1036,8 @@ public abstract class TypeRef<T> {
    *
    * @return the erased class of {@code T}
    * @throws IllegalArgumentException if the captured type has no single erased class, as for an
-   *     unresolved type variable or a wildcard
+   *     unresolved type variable, a wildcard, or an array of either ({@code E[]}); {@link
+   *     #erasure()} answers for those
    */
   public Class<T> rawClass() {
     return Optional.ofNullable(TypeUtils.getRawType(type, null))
@@ -920,11 +1102,15 @@ public abstract class TypeRef<T> {
    * <p>For example, {@code TypeRef.of(StringHandler.class).typeArgument(Handler.class, 0)} returns
    * {@code Optional[TypeRef<String>]} when {@code StringHandler extends Handler<String>}.
    *
+   * <p>{@code definingClass} is any class, not only a compile-time supertype of {@code T}, so this
+   * works on the {@code TypeRef<?>} that {@link #fieldType(Field)} and its siblings return. A class
+   * this reference does not extend answers {@link Optional#empty()}.
+   *
    * @param definingClass the generic class or interface declaring the type parameter
    * @param index the zero-based index of the type parameter on {@code definingClass}
    * @return the resolved type argument, or {@link Optional#empty()} if not resolvable
    */
-  public Optional<TypeRef<?>> typeArgument(Class<? super T> definingClass, int index) {
+  public Optional<TypeRef<?>> typeArgument(Class<?> definingClass, int index) {
     Objects.requireNonNull(definingClass, "definingClass must not be null");
     TypeVariable<?>[] typeParameters = definingClass.getTypeParameters();
     if (index < 0 || index >= typeParameters.length) {
@@ -940,12 +1126,15 @@ public abstract class TypeRef<T> {
    * extends AbstractHandler<String> implements Handler<String>}, then {@code
    * supertype(Handler.class)} returns {@code TypeRef<Handler<String>>}.
    *
-   * <p>Works transitively across the class and interface hierarchy.
+   * <p>Works transitively across the class and interface hierarchy. {@code supertype} is any class,
+   * not only a compile-time supertype of {@code T}, so this works on the {@code TypeRef<?>} that
+   * {@link #fieldType(Field)} and its siblings return; the subtype check happens here instead.
    *
    * @param supertype the supertype to project onto
    * @return a type reference for the parameterized form of {@code supertype}
+   * @throws IllegalArgumentException if this reference is not a subtype of {@code supertype}
    */
-  public TypeRef<?> supertype(Class<? super T> supertype) {
+  public TypeRef<?> supertype(Class<?> supertype) {
     Objects.requireNonNull(supertype, "supertype must not be null");
     Map<TypeVariable<?>, Type> typeArgs =
         bindings(type, supertype)

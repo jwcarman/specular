@@ -96,7 +96,7 @@ final class TypeBindings {
    * class of one. A non-generic class — an anonymous one created in generic code included — is not
    * raw.
    */
-  private static boolean isRaw(Class<?> raw) {
+  static boolean isRaw(Class<?> raw) {
     if (raw.getTypeParameters().length > 0) {
       return true;
     }
