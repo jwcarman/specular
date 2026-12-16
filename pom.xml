@@ -54,7 +54,7 @@
     </scm>
 
     <properties>
-        <java.version>25</java.version>
+        <java.version>21</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jacocoArgLine></jacocoArgLine>
@@ -144,7 +144,9 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.plugin.version}</version>
                 <configuration>
-                    <argLine>@{jacocoArgLine}</argLine>
+                    <!-- Tests are patched into the module, and JUnit instantiates them reflectively. The
+                         descriptor does not name JUnit, so the test run opens the package to it here. -->
+                    <argLine>@{jacocoArgLine} --add-opens org.jwcarman.specular/org.jwcarman.specular=org.junit.platform.commons</argLine>
                 </configuration>
             </plugin>
             <plugin>
