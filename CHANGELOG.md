@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `TypeRef.erasure()` — the JLS §4.6 erasure of the captured type, as `Class<?>`. Unlike `rawClass()` it never throws: a type variable erases to its first bound (`<T>` gives `Object`, `<N extends Number>` gives `Number`), a wildcard to its first upper bound, and a generic array to an array of its component's erasure (`T[]` gives `Object[]`, `List<String>[]` gives `List[]`). Use it for types holding variables no context can resolve, such as a generic method's parameter.
+
 ## [0.4.0] - 2026-09-20
 
 ### Breaking changes
