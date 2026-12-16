@@ -17,9 +17,11 @@
 /**
  * Specular: general-purpose reflection utilities for Java.
  *
- * <p>The module exports a single package containing a single public type, {@link
- * org.jwcarman.specular.TypeRef}. Apache Commons Lang is required but not re-exported: its types
- * never appear in Specular's public API, so consumers do not inherit a dependency on it.
+ * <p>The module exports a single package containing two public types: {@link
+ * org.jwcarman.specular.TypeRef}, and {@link org.jwcarman.specular.TypeParameter}, which names a
+ * variable for {@code TypeRef.where} to substitute. Apache Commons Lang is required but not
+ * re-exported: its types never appear in Specular's public API, so consumers do not inherit a
+ * dependency on it.
  */
 module org.jwcarman.specular {
   requires org.apache.commons.lang3;

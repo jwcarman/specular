@@ -136,4 +136,17 @@ class TypeRefBuildingTest {
           .matches(ref -> ref.isAssignableFrom(new TypeRef<List<String>>() {}));
     }
   }
+
+  @Nested
+  class Array_of {
+
+    @Test
+    void rejects_a_wildcard_component() {
+      TypeRef<?> wildcard = new TypeRef<List<?>>() {}.typeArguments().get(0);
+
+      assertThatThrownBy(() -> TypeRef.arrayOf(wildcard))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("wildcard");
+    }
+  }
 }
