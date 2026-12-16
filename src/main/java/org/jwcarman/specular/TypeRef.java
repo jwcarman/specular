@@ -886,6 +886,47 @@ public abstract class TypeRef<T> {
   }
 
   /**
+   * Returns the erasure of the captured type as defined by JLS §4.6. Unlike {@link #rawClass()},
+   * this always yields a class and never throws:
+   *
+   * <ul>
+   *   <li>a class erases to itself;
+   *   <li>a parameterized type erases to its raw type, so {@code Map<String, Integer>} gives {@code
+   *       Map};
+   *   <li>a generic array erases to an array of its component's erasure, so {@code T[]} gives
+   *       {@code Object[]} and {@code List<String>[]} gives {@code List[]};
+   *   <li>a type variable erases to the erasure of its first bound, so {@code <T>} gives {@code
+   *       Object} and {@code <N extends Number>} gives {@code Number};
+   *   <li>a wildcard erases to the erasure of its first upper bound, or {@code Object} when it has
+   *       none.
+   * </ul>
+   *
+   * <p>This is the right method for a type that may hold variables no context can resolve, such as
+   * the parameter of a generic method {@code <T> void handle(T value)}. It returns {@code Class<?>}
+   * rather than {@code Class<T>} because a variable's bound is not {@code T}.
+   *
+   * @return the erased class of the captured type
+   */
+  public Class<?> erasure() {
+    return erasure(type);
+  }
+
+  private static Class<?> erasure(Type type) {
+    return switch (type) {
+      case Class<?> cls -> cls;
+      case ParameterizedType parameterized -> erasure(parameterized.getRawType());
+      case GenericArrayType array -> erasure(array.getGenericComponentType()).arrayType();
+      case TypeVariable<?> variable -> firstBoundErasure(variable.getBounds());
+      case WildcardType wildcard -> firstBoundErasure(wildcard.getUpperBounds());
+      default -> Object.class;
+    };
+  }
+
+  private static Class<?> firstBoundErasure(Type[] bounds) {
+    return bounds.length == 0 ? Object.class : erasure(bounds[0]);
+  }
+
+  /**
    * The type-token bridge: the one place the erased class is asserted to be {@code Class<T>}.
    * Isolated so the unchecked cast has exactly one line to live on.
    */
