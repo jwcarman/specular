@@ -134,6 +134,13 @@ class TypeRefInspectionTest {
       assertThat(TypeRef.of(String.class).isRaw()).isFalse();
       assertThat(new TypeRef<List<String>>() {}.isRaw()).isFalse();
     }
+
+    @Test
+    void recognise_an_array_of_a_raw_type_as_raw() {
+      assertThat(TypeRef.of(List[].class).isRaw()).isTrue();
+      assertThat(TypeRef.of(List[][].class).isRaw()).isTrue();
+      assertThat(TypeRef.of(String[].class).isRaw()).isFalse();
+    }
   }
 
   @Nested

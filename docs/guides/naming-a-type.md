@@ -140,7 +140,10 @@ TypeRef<Envelope<String>> ref =
     The class literal is a witness for `T`: because a raw type is a supertype of
     each of its parameterizations, the compiler will reject
     `TypeRef<List<String>> r = parameterized(Set.class, element)`. Arity is
-    checked, and primitive arguments are rejected.
+    checked, primitive arguments are rejected, and so is an argument that is
+    provably outside its parameter's bound — `EnumSet<String>`. The bound check
+    is conservative: a raw argument (`EnumSet<Enum>`), or one that holds a
+    wildcard or a variable, is let through rather than guessed at.
 
     It cannot check the **identity and order** of the arguments, or `T` naming a
     *subtype* of the raw class — `TypeRef<ArrayList<String>>` built from
@@ -174,7 +177,7 @@ TypeRef<?> ref = TypeRef.of(someType);
 This accepts any `Type`, including a wildcard or an unresolved variable, and
 returns `TypeRef<?>` because a `Type` carries no compile-time information. Check
 `unresolvedVariables()` before relying on `rawClass()`, which throws for a type
-with no single erased class.
+with no single erased class — or use `erasure()`, which always answers.
 
 ## Claiming what the library cannot prove
 

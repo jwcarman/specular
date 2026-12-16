@@ -104,7 +104,7 @@ class is *itself* generic, the literal has already discarded its arguments:
 class Base<T> { public T get() { ... } }
 class Sub<X> extends Base<X> { }
 
-TypeRef.returnType(get, Sub.class).type();   // T — Sub.class never held the argument
+TypeRef.returnType(get, Sub.class).type();   // X — Sub.class never held an argument for it
 ```
 
 Pass a reference instead and the variable resolves all the way:
@@ -120,9 +120,8 @@ TypeRef.fieldType(items, new TypeRef<Sub<Map<String, Integer>>>() {});
 // TypeRef<List<Map<String, Integer>>>
 ```
 
-This is the same resolution the instance methods have always done — `typeArgument`
-and `supertype` accept a parameterized receiver — now available to the member
-factories too.
+It is the same resolution `typeArgument` and `supertype` do on a parameterized
+reference.
 
 !!! note "Passing null"
     Because the context is overloaded on `Class` and `TypeRef`, a bare `null`
@@ -181,7 +180,10 @@ stays bounded by it — `List<? extends T>` does not quietly widen to `List<?>` 
 so what comes back always describes the same set of types the declaration did.
 
 The same is true of a method's own type variables, which no class context can
-bind.
+bind. For those, `erasure()` gives the class the compiler itself would use — the
+erasure of the variable's first bound — and `upperBounds()` the bounds
+themselves; [Recipes](recipes.md#bind-a-generic-methods-own-type-variables)
+walks through it.
 
 **The answer is empty, or a variable.** A raw type binds nothing, so
 `typeArgument` reports `Optional.empty()` rather than inventing an answer. A

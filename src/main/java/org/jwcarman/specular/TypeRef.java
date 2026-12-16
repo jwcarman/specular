@@ -266,7 +266,8 @@ public abstract class TypeRef<T> {
    * @throws NullPointerException if {@code raw}, {@code arguments} or any argument is null
    * @throws IllegalArgumentException if {@code raw} declares no type parameters, if the number of
    *     arguments does not match the number it declares, if an argument is a primitive type, or if
-   *     a concrete argument falls outside its parameter's bound ({@code EnumSet<String>})
+   *     an argument is provably outside its parameter's bound ({@code EnumSet<String>}); raw
+   *     arguments and those holding a wildcard or variable are not checked
    */
   public static <T> TypeRef<T> parameterized(Class<? super T> raw, TypeRef<?>... arguments) {
     return new TypeRef<T>(parameterizedType(raw, arguments)) {};
@@ -302,9 +303,11 @@ public abstract class TypeRef<T> {
   }
 
   /**
-   * Rejects a concrete argument outside its parameter's bound — {@code EnumSet<String>}. An
-   * argument that is a wildcard or names a variable is left alone: its fit depends on what it is
-   * later bound to, which only the caller knows.
+   * Rejects an argument provably outside its parameter's bound — {@code EnumSet<String>}. The check
+   * is conservative: an argument that is a wildcard or names a variable is left alone, since its
+   * fit depends on what it is later bound to, and so is a bound that only resolves to a wildcard.
+   * Raw arguments ({@code EnumSet<Enum>}) pass, as Commons Lang's assignability allows the
+   * unchecked conversion; the compiler would reject some of them.
    */
   private static void checkBounds(Class<?> raw, Type[] arguments) {
     TypeVariable<?>[] variables = raw.getTypeParameters();
@@ -929,12 +932,20 @@ public abstract class TypeRef<T> {
   /**
    * Whether this reference names a raw type: a generic class without its arguments, as {@link
    * #of(Class)} captures {@code List.class}, or an inner class of a generic outer named the same
-   * way. A raw reference cannot answer questions about type arguments.
+   * way. An array of a raw type, {@code List[]}, is raw too (JLS §4.8). A raw reference cannot
+   * answer questions about type arguments.
    *
    * @return {@code true} for a raw type
    */
   public boolean isRaw() {
-    return type instanceof Class<?> clazz && TypeBindings.isRaw(clazz);
+    if (!(type instanceof Class<?> clazz)) {
+      return false;
+    }
+    Class<?> element = clazz;
+    while (element.isArray()) {
+      element = element.getComponentType();
+    }
+    return TypeBindings.isRaw(element);
   }
 
   /**
@@ -975,8 +986,8 @@ public abstract class TypeRef<T> {
    * The type this one is a member of: {@code Outer<String>} for {@code Outer<String>.Inner}, or the
    * declaring class of a nested class.
    *
-   * @return the owner, or {@link Optional#empty()} for a top-level type, an array, a wildcard or a
-   *     type variable
+   * @return the owner, or {@link Optional#empty()} for a top-level, local or anonymous class, a
+   *     primitive, an array, a wildcard or a type variable
    */
   public Optional<TypeRef<?>> ownerType() {
     return switch (type) {

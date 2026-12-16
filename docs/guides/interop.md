@@ -67,8 +67,8 @@ So the project tests this rather than assuming it. `InteropTest` asserts each
 library's own view of a Specular type and, where the library allows, round-trips
 a value through it.
 
-Verified against the versions the build pins: **Gson 2.14.0**, **Jackson 3.2.2**,
-**Guava 33.6.0-jre**. All three accept every shape Specular produces, including
+Verified against the versions the build pins: **Gson 2.15.0**, **Jackson 3.3.0**,
+**Guava 33.8.0-jre**. All three accept every shape Specular produces, including
 generic arrays, substituted wildcards and types with a parameterized owner.
 
 !!! note "These are test-scope dependencies"

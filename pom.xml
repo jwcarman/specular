@@ -144,9 +144,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.plugin.version}</version>
                 <configuration>
-                    <!-- Tests are patched into the module, and JUnit instantiates them reflectively. The
-                         descriptor does not name JUnit, so the test run opens the package to it here. -->
-                    <argLine>@{jacocoArgLine} --add-opens org.jwcarman.specular/org.jwcarman.specular=org.junit.platform.commons</argLine>
+                    <argLine>@{jacocoArgLine}</argLine>
                 </configuration>
             </plugin>
             <plugin>

@@ -77,6 +77,7 @@ nav:
       - Getting Started: guides/getting-started.md
       - Naming a Type: guides/naming-a-type.md
       - Resolving Type Variables: guides/resolving.md
+      - Recipes: guides/recipes.md
       - Assignability: guides/assignability.md
       - Using References as Keys: guides/cache-keys.md
       - Working With Other Libraries: guides/interop.md

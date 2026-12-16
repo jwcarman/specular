@@ -12,7 +12,7 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 
-General-purpose reflection utilities for Java. A single class — `TypeRef<T>` — wraps `java.lang.reflect.Type` with a super-type-token constructor, generic-aware assignability, full type-variable resolution against a subtype hierarchy, and ergonomic type-argument extraction.
+General-purpose reflection utilities for Java. One class — `TypeRef<T>`, with `TypeParameter<T>` as its helper for `where` — wraps `java.lang.reflect.Type` with a super-type-token constructor, generic-aware assignability, full type-variable resolution against a subtype hierarchy, and ergonomic type-argument extraction.
 
 **📖 Documentation: [jwcarman.org/specular](https://jwcarman.org/specular/) · API reference: [javadoc.io](https://javadoc.io/doc/org.jwcarman/specular)**
 
@@ -187,7 +187,7 @@ Delegates to Apache Commons Lang `TypeUtils.isAssignable`, honoring Java's invar
 - **Spring `ResolvableType`** — Spring-only, tightly coupled to the framework.
 - **CDI `TypeLiteral<T>`** — CDI-only.
 
-Specular aims to be the minimal, framework-neutral option: one class, commons-lang3 as the only runtime dep.
+Specular aims to be the minimal, framework-neutral option: one small API, commons-lang3 as the only runtime dep.
 
 ## Requirements
 
