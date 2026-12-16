@@ -17,9 +17,7 @@ package org.jwcarman.specular;
 
 import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
-import java.util.Map;
 import java.util.Objects;
-import org.apache.commons.lang3.reflect.TypeUtils;
 
 /**
  * Captures a type <em>variable</em>, naming the slot in a template type that {@link
@@ -38,10 +36,6 @@ import org.apache.commons.lang3.reflect.TypeUtils;
  *
  * @param <T> the captured type variable
  */
-@SuppressWarnings("java:S2326") // T is a phantom type parameter, and that is the mechanism: it is
-// what lets the compiler match a TypeParameter<K> to a TypeRef<K> in where(), so a substitution is
-// proved rather than asserted. Removing it would delete the type safety this class exists to
-// provide. Guava's TypeParameter is identical.
 public abstract class TypeParameter<T> {
 
   final TypeVariable<?> variable;
@@ -53,10 +47,10 @@ public abstract class TypeParameter<T> {
    *     new TypeParameter<String>() {}} names nothing that could be substituted
    */
   protected TypeParameter() {
-    // getClass() always extends TypeParameter, so the bindings map is never null.
-    Map<TypeVariable<?>, Type> bindings =
-        TypeUtils.getTypeArguments(getClass(), TypeParameter.class);
-    Type captured = bindings.get(TypeParameter.class.getTypeParameters()[0]);
+    Type captured =
+        TypeBindings.of(getClass(), TypeParameter.class)
+            .map(bindings -> bindings.get(TypeParameter.class.getTypeParameters()[0]))
+            .orElse(null);
     if (!(captured instanceof TypeVariable<?> typeVariable)) {
       throw new IllegalArgumentException(
           "TypeParameter must capture a type variable, but captured " + captured);

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Resolving a member against a context that names the declaring class's own variables gave the wrong type or threw.** With `class Pair<A, B> { A first; Pair<B, A> swapped; }`, resolving `first` against `swapped`'s type threw `IllegalStateException` ("bound through a cycle") instead of answering `B`; with `Node<T, U>` and a field `Node<U, String> next`, `T` resolved to `String` instead of `U`. Bindings are now worked out one level of the hierarchy at a time and applied once, all together, so a context's arguments are never re-substituted. This affects `parameterType`, `returnType`, `fieldType`, `typeArgument` and `supertype`.
+- **`supertype` dropped a generic outer class reached through a non-generic inner class.** For `Outer<String>.Mid.Inner<Integer>`, the result's owner was the raw `Outer.Mid`; it now matches what the JDK reports.
+
+### Changed
+
+- `TypeRef.arrayOf` rejects a wildcard component with `IllegalArgumentException`; an array of `?` is not a Java type.
+- `TypeRef.where` no longer throws `IllegalStateException` when the argument names the variable being substituted: the substitution is applied once, so `T` replaced by `List<T>` gives `List<T>`.
+- `TypeRef.coerced()` returns a new reference to the same type rather than this one cast; it is equal to this one.
+
 ### Added
 
 - `TypeRef.erasure()` — the JLS §4.6 erasure of the captured type, as `Class<?>`. Unlike `rawClass()` it never throws: a type variable erases to its first bound (`<T>` gives `Object`, `<N extends Number>` gives `Number`), a wildcard to its first upper bound, and a generic array to an array of its component's erasure (`T[]` gives `Object[]`, `List<String>[]` gives `List[]`). Use it for types holding variables no context can resolve, such as a generic method's parameter.

@@ -26,7 +26,6 @@ import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -77,18 +76,22 @@ public abstract class TypeRef<T> {
    * infer from and captures {@link Object}, silently. Give the reference an explicit type — {@code
    * TypeRef<List<String>> ref = new TypeRef<>() {}} — or write the argument out.
    *
+   * <p>A variable <em>inside</em> the captured type is allowed: {@code new TypeRef<Envelope<E>>()
+   * {}} in a generic method is the template that {@link #where(TypeParameter, TypeRef)} fills in.
+   * {@link #unresolvedVariables()} reports what is left, and {@link #resolved()} checks for it.
+   *
    * @throws IllegalArgumentException if the subclass is not parameterized, or if the captured
    *     argument is a type variable — {@code new TypeRef<T>() {}} inside a generic method or class
    *     captures {@code T} itself rather than the type it stands for, producing a reference whose
    *     raw class and assignability answers are meaningless
    */
   protected TypeRef() {
-    // getClass() always extends TypeRef, so the bindings map is never null.
-    Map<TypeVariable<?>, Type> bindings = TypeUtils.getTypeArguments(getClass(), TypeRef.class);
-    // A subclass may rebind on the way up — Mid2<X> extends Mid<X, List<X>> — so the argument
-    // bound to T can itself name variables this same map resolves.
+    // A subclass may rebind on the way up — Mid2<X> extends Mid<X, List<X>> — and the walk
+    // resolves each level in turn, so what reaches T is final.
     Type captured =
-        TypeSubstitution.substitute(bindings.get(TypeRef.class.getTypeParameters()[0]), bindings);
+        TypeBindings.of(getClass(), TypeRef.class)
+            .map(bindings -> bindings.get(TypeRef.class.getTypeParameters()[0]))
+            .orElse(null);
     if (captured == null) {
       throw new IllegalArgumentException(
           "TypeRef must be created as a parameterized anonymous subclass");
@@ -164,11 +167,16 @@ public abstract class TypeRef<T> {
    * @param <E> the component type
    * @return a reference to {@code E[]}
    * @throws NullPointerException if {@code component} is null
+   * @throws IllegalArgumentException if {@code component} is {@code void} or a wildcard
    */
   public static <E> TypeRef<E[]> arrayOf(TypeRef<E> component) {
     Objects.requireNonNull(component, "component must not be null");
     if (void.class.equals(component.type)) {
       throw new IllegalArgumentException("there is no array of void");
+    }
+    if (component.type instanceof WildcardType) {
+      throw new IllegalArgumentException(
+          "there is no array of a wildcard: " + component.type.getTypeName());
     }
     // The JDK models an array of a non-generic type as a Class, not a GenericArrayType; matching
     // that keeps a built array type equal to the same type captured by an anonymous subclass.
@@ -244,6 +252,10 @@ public abstract class TypeRef<T> {
    * {@link #where(TypeParameter, TypeRef)} has no such gap and should be preferred when the
    * result's compile-time type matters; reach for this when it does not, and round-trip the test.
    *
+   * <p>An inner class of a <em>generic</em> outer class is built with a raw owner, since the outer
+   * class's arguments have nowhere to come from: {@code Outer<String>.Inner<Integer>} built here is
+   * not equal to the same type captured by an anonymous subclass. Capture such a type instead.
+   *
    * @param raw the generic class, such as {@code Envelope.class}
    * @param arguments one type reference per type parameter of {@code raw}, in declaration order;
    *     each must be a reference type, not a primitive
@@ -294,10 +306,6 @@ public abstract class TypeRef<T> {
    * @param parameter the parameter
    * @return a type reference for the (possibly unresolved) parameter type
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> parameterType(Parameter parameter) {
     Objects.requireNonNull(parameter, PARAMETER_MUST_NOT_BE_NULL);
     return parameterType(parameter, parameter.getDeclaringExecutable().getDeclaringClass());
@@ -312,10 +320,6 @@ public abstract class TypeRef<T> {
    * @param context the concrete class whose bindings should be applied
    * @return a type reference with variables substituted as far as {@code context} allows
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> parameterType(Parameter parameter, Class<?> context) {
     Objects.requireNonNull(parameter, PARAMETER_MUST_NOT_BE_NULL);
     Objects.requireNonNull(context, CONTEXT_MUST_NOT_BE_NULL);
@@ -345,10 +349,6 @@ public abstract class TypeRef<T> {
    * @throws NullPointerException if {@code parameter} or {@code context} is null
    * @throws IllegalArgumentException if {@code context} is not a subtype of the declaring class
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> parameterType(Parameter parameter, TypeRef<?> context) {
     Objects.requireNonNull(parameter, PARAMETER_MUST_NOT_BE_NULL);
     Objects.requireNonNull(context, CONTEXT_MUST_NOT_BE_NULL);
@@ -365,10 +365,6 @@ public abstract class TypeRef<T> {
    * @param method the method
    * @return a type reference for the (possibly unresolved) return type
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> returnType(Method method) {
     Objects.requireNonNull(method, METHOD_MUST_NOT_BE_NULL);
     return returnType(method, method.getDeclaringClass());
@@ -382,10 +378,6 @@ public abstract class TypeRef<T> {
    * @param context the concrete class whose bindings should be applied
    * @return a type reference with variables substituted as far as {@code context} allows
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> returnType(Method method, Class<?> context) {
     Objects.requireNonNull(method, METHOD_MUST_NOT_BE_NULL);
     Objects.requireNonNull(context, CONTEXT_MUST_NOT_BE_NULL);
@@ -400,10 +392,6 @@ public abstract class TypeRef<T> {
    * @return a type reference for the (possibly unresolved) field type
    * @throws NullPointerException if {@code field} is null
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> fieldType(Field field) {
     Objects.requireNonNull(field, FIELD_MUST_NOT_BE_NULL);
     return fieldType(field, field.getDeclaringClass());
@@ -420,10 +408,6 @@ public abstract class TypeRef<T> {
    * @throws NullPointerException if {@code field} or {@code context} is null
    * @throws IllegalArgumentException if {@code context} is not a subtype of the declaring class
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> fieldType(Field field, Class<?> context) {
     Objects.requireNonNull(field, FIELD_MUST_NOT_BE_NULL);
     Objects.requireNonNull(context, CONTEXT_MUST_NOT_BE_NULL);
@@ -441,10 +425,6 @@ public abstract class TypeRef<T> {
    * @throws NullPointerException if {@code method} or {@code context} is null
    * @throws IllegalArgumentException if {@code context} is not a subtype of the declaring class
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> returnType(Method method, TypeRef<?> context) {
     Objects.requireNonNull(method, METHOD_MUST_NOT_BE_NULL);
     Objects.requireNonNull(context, CONTEXT_MUST_NOT_BE_NULL);
@@ -462,10 +442,6 @@ public abstract class TypeRef<T> {
    * @throws NullPointerException if {@code field} or {@code context} is null
    * @throws IllegalArgumentException if {@code context} is not a subtype of the declaring class
    */
-  @SuppressWarnings("java:S1452") // A member's generic type is not known at compile time, so
-  // TypeRef<?> is the honest return type. Naming a concrete parameter would assert something the
-  // compiler cannot check, and erasing to Class<?> would discard the very type arguments this
-  // library exists to preserve.
   public static TypeRef<?> fieldType(Field field, TypeRef<?> context) {
     Objects.requireNonNull(field, FIELD_MUST_NOT_BE_NULL);
     Objects.requireNonNull(context, CONTEXT_MUST_NOT_BE_NULL);
@@ -482,14 +458,18 @@ public abstract class TypeRef<T> {
     if (declaring == null || Modifier.isStatic(raw.getModifiers())) {
       return declaring;
     }
-    TypeVariable<?>[] outerVariables = declaring.getTypeParameters();
-    if (outerVariables.length == 0) {
-      return declaring;
-    }
     // Recurse: an enclosing class may itself be enclosed, and each level carries its own
     // arguments. Outer<String>.Mid<Integer>.Deep<Long> is only fully named when Mid's owner
     // is Outer<String> rather than a raw Outer.
     Type enclosing = owner(declaring, typeArgs);
+    TypeVariable<?>[] outerVariables = declaring.getTypeParameters();
+    if (outerVariables.length == 0) {
+      // A non-generic inner class of a generic outer still carries the outer's arguments: the JDK
+      // names Outer<String>.Mid as a parameterized type with no arguments of its own.
+      return enclosing instanceof ParameterizedType
+          ? new SyntheticParameterizedType(enclosing, declaring, new Type[0])
+          : declaring;
+    }
     return resolveAll(outerVariables, typeArgs)
         .<Type>map(resolved -> new SyntheticParameterizedType(enclosing, declaring, resolved))
         .orElse(declaring);
@@ -505,7 +485,7 @@ public abstract class TypeRef<T> {
    */
   private static Optional<Map<TypeVariable<?>, Type>> bindings(
       Type context, Class<?> declaringClass) {
-    return Optional.ofNullable(TypeUtils.getTypeArguments(context, declaringClass));
+    return TypeBindings.of(context, declaringClass);
   }
 
   /** Resolves every variable or none: empty if any is unbound or bound only to another variable. */
@@ -513,7 +493,7 @@ public abstract class TypeRef<T> {
       TypeVariable<?>[] variables, Map<TypeVariable<?>, Type> typeArgs) {
     Type[] resolved =
         Arrays.stream(variables)
-            .map(variable -> TypeSubstitution.substitute(typeArgs.get(variable), typeArgs))
+            .map(typeArgs::get)
             .filter(Objects::nonNull)
             .filter(argument -> !(argument instanceof TypeVariable<?>))
             .toArray(Type[]::new);
@@ -524,8 +504,8 @@ public abstract class TypeRef<T> {
     if (declaringClass.equals(context)) {
       return of(type);
     }
-    // getTypeArguments() strips an array context down to its component, which would quietly
-    // accept `Sub<String>[]` as a context for a member of Sub.
+    // An array is a subtype of Object, Cloneable and Serializable, but it has no members of its own
+    // to resolve: reject it plainly rather than resolve an Object member against it.
     if (isArray(context)) {
       throw new IllegalArgumentException(
           context.getTypeName() + " is not a subtype of " + declaringClass.getName());
@@ -567,8 +547,6 @@ public abstract class TypeRef<T> {
    * @throws NullPointerException if {@code parameter} or {@code argument} is null
    * @throws IllegalArgumentException if this reference does not mention {@code parameter}'s
    *     variable, or if {@code argument} names a primitive type
-   * @throws IllegalStateException if {@code argument} names the very variable being substituted,
-   *     which would expand forever
    */
   public <X> TypeRef<T> where(TypeParameter<X> parameter, TypeRef<X> argument) {
     Objects.requireNonNull(parameter, PARAMETER_MUST_NOT_BE_NULL);
@@ -586,9 +564,8 @@ public abstract class TypeRef<T> {
               + " to substitute"
               + (unresolved.isEmpty() ? "" : " (it has " + names(unresolved) + ")"));
     }
-    Map<TypeVariable<?>, Type> bindings = new HashMap<>();
-    bindings.put(parameter.variable, argument.type);
-    return new TypeRef<T>(TypeSubstitution.substitute(type, bindings)) {};
+    return new TypeRef<T>(
+        TypeSubstitution.substitute(type, Map.of(parameter.variable, argument.type))) {};
   }
 
   /**
@@ -810,13 +787,13 @@ public abstract class TypeRef<T> {
     // map() drops a missing binding; filter() drops one that resolved only to another
     // variable. Either way the answer is "not resolvable here".
     return bindings(type, definingClass)
-        .map(typeArgs -> TypeSubstitution.substitute(typeArgs.get(variable), typeArgs))
+        .map(typeArgs -> typeArgs.get(variable))
         .filter(argument -> !(argument instanceof TypeVariable<?>))
         .map(TypeRef::of);
   }
 
   /**
-   * Returns this same reference, typed as {@code TypeRef<U>}.
+   * Returns a reference to the same type, typed as {@code TypeRef<U>}.
    *
    * <p>Reflection cannot know what a {@link Field} or {@link Method} holds, so the factories that
    * read one return {@code TypeRef<?>}. When <em>you</em> know — the field named {@code firstName}
@@ -829,6 +806,9 @@ public abstract class TypeRef<T> {
    * <p>It is the counterpart of {@link #resolved()}: that one returns this reference having
    * <em>checked</em> something, this one returns it having <em>claimed</em> something.
    *
+   * <p>The answer is a new reference to the same captured type, so no unchecked cast is involved:
+   * it is equal to this one, and to any other reference naming that type.
+   *
    * <p>This is an assertion, not a proof. Nothing checks that {@code U} matches the captured type,
    * and a wrong one surfaces as a {@link ClassCastException} wherever a value is finally used —
    * exactly like a cast you would otherwise write yourself. The difference is that it is written
@@ -836,11 +816,10 @@ public abstract class TypeRef<T> {
    * establish the type, prefer {@link #where(TypeParameter, TypeRef)}, which proves it.
    *
    * @param <U> the type you are claiming this reference names
-   * @return this reference, typed as claimed
+   * @return a reference to the same captured type, typed as claimed
    */
-  @SuppressWarnings("unchecked") // The caller is asserting U; see the contract above.
   public <U> TypeRef<U> coerced() {
-    return (TypeRef<U>) this;
+    return new TypeRef<U>(type) {};
   }
 
   /**

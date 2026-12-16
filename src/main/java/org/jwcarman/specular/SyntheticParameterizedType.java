@@ -81,7 +81,8 @@ final class SyntheticParameterizedType implements ParameterizedType {
 
   @Override
   public String getTypeName() {
-    StringJoiner args = new StringJoiner(", ", "<", ">");
+    // A type with no arguments of its own — Outer<String>.Mid — is named without brackets.
+    StringJoiner args = new StringJoiner(", ", "<", ">").setEmptyValue("");
     for (Type argument : arguments) {
       args.add(argument.getTypeName());
     }

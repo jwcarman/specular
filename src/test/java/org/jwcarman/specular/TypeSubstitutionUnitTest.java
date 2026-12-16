@@ -55,27 +55,28 @@ class TypeSubstitutionUnitTest {
   }
 
   @Nested
-  class A_cycle_between_two_variables {
+  class Bindings_that_name_each_other {
 
     @Test
-    void is_reported_rather_than_silently_producing_a_wrong_type() {
+    void are_applied_once_so_two_variables_swap() {
       Map<TypeVariable<?>, Type> bindings = new HashMap<>();
       bindings.put(A, B);
       bindings.put(B, A);
+      Type pair = new SyntheticParameterizedType(Map.class, new Type[] {A, B});
 
-      assertThatThrownBy(() -> TypeSubstitution.substitute(A, bindings))
-          .isInstanceOf(IllegalStateException.class)
-          .hasMessageContaining("cycle");
+      Type substituted = TypeSubstitution.substitute(pair, bindings);
+
+      assertThat(substituted.getTypeName()).isEqualTo("java.util.Map<B, A>");
     }
 
     @Test
-    void is_reported_when_a_variable_is_bound_to_a_type_naming_itself() {
+    void leave_a_variable_bound_to_a_type_naming_itself_one_level_deep() {
       Map<TypeVariable<?>, Type> bindings = new HashMap<>();
       bindings.put(A, new SyntheticParameterizedType(List.class, new Type[] {A}));
 
-      assertThatThrownBy(() -> TypeSubstitution.substitute(A, bindings))
-          .isInstanceOf(IllegalStateException.class)
-          .hasMessageContaining("cycle");
+      Type substituted = TypeSubstitution.substitute(A, bindings);
+
+      assertThat(substituted.getTypeName()).isEqualTo("java.util.List<A>");
     }
   }
 
