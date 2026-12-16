@@ -532,12 +532,9 @@ public abstract class TypeRef<T> {
     }
     Map<TypeVariable<?>, Type> typeArgs =
         bindings(context, declaringClass)
-            .orElseThrow(
-                () ->
-                    new IllegalArgumentException(
-                        context.getTypeName()
-                            + " is not a subtype of "
-                            + declaringClass.getName()));
+            .orElseThrow(() ->
+                new IllegalArgumentException(
+                    context.getTypeName() + " is not a subtype of " + declaringClass.getName()));
     // Unbound variables stay as they are, so the answer is as resolved as the context allows.
     return of(TypeSubstitution.substitute(type, typeArgs));
   }
@@ -884,10 +881,8 @@ public abstract class TypeRef<T> {
   public Class<T> rawClass() {
     return Optional.ofNullable(TypeUtils.getRawType(type, null))
         .map(TypeRef::<T>uncheckedTypeToken)
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "Type has no single erased class: " + type.getTypeName()));
+        .orElseThrow(() ->
+            new IllegalArgumentException("Type has no single erased class: " + type.getTypeName()));
   }
 
   /**
@@ -979,16 +974,14 @@ public abstract class TypeRef<T> {
     }
     Map<TypeVariable<?>, Type> typeArgs =
         bindings(type, supertype)
-            .orElseThrow(
-                () ->
-                    new IllegalArgumentException(
-                        type.getTypeName() + " is not a subtype of " + supertype.getName()));
+            .orElseThrow(() ->
+                new IllegalArgumentException(
+                    type.getTypeName() + " is not a subtype of " + supertype.getName()));
     // All or nothing: a supertype whose arguments cannot all be resolved is reported raw
     // rather than half-built.
     return resolveAll(vars, typeArgs)
-        .<TypeRef<?>>map(
-            resolved ->
-                of(new SyntheticParameterizedType(owner(supertype, typeArgs), supertype, resolved)))
+        .<TypeRef<?>>map(resolved ->
+            of(new SyntheticParameterizedType(owner(supertype, typeArgs), supertype, resolved)))
         .orElseGet(() -> of(supertype));
   }
 
