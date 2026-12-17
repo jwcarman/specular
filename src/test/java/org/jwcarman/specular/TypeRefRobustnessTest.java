@@ -105,6 +105,11 @@ class TypeRefRobustnessTest {
     }
 
     @Test
+    void type_argument_one_past_the_last_parameter_is_empty() {
+      assertThat(new TypeRef<List<String>>() {}.typeArgument(List.class, 1)).isEmpty();
+    }
+
+    @Test
     void type_argument_of_a_raw_subclass_is_empty() {
       assertThat(TypeRef.of(ArrayList.class).typeArgument(List.class, 0)).isEmpty();
     }

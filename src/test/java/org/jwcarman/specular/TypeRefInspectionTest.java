@@ -42,6 +42,10 @@ class TypeRefInspectionTest {
     List<?> unbounded;
   }
 
+  static class Plain {
+    class Member {}
+  }
+
   static class Outer<T> {
     class Inner {}
 
@@ -106,6 +110,7 @@ class TypeRefInspectionTest {
     void recognise_a_primitive() {
       assertThat(TypeRef.of(int.class).isPrimitive()).isTrue();
       assertThat(TypeRef.of(Integer.class).isPrimitive()).isFalse();
+      assertThat(new TypeRef<List<String>>() {}.isPrimitive()).isFalse();
     }
 
     @Test
@@ -136,6 +141,11 @@ class TypeRefInspectionTest {
     }
 
     @Test
+    void not_count_an_inner_class_of_a_non_generic_class_as_raw() {
+      assertThat(TypeRef.of(Plain.Member.class).isRaw()).isFalse();
+    }
+
+    @Test
     void recognise_an_array_of_a_raw_type_as_raw() {
       assertThat(TypeRef.of(List[].class).isRaw()).isTrue();
       assertThat(TypeRef.of(List[][].class).isRaw()).isTrue();
@@ -163,6 +173,20 @@ class TypeRefInspectionTest {
       TypeRef<List<String>> list = new TypeRef<>() {};
 
       assertThat(list.wrap()).isSameAs(list);
+    }
+
+    @Test
+    void leaves_a_class_that_is_not_primitive_alone_when_wrapping() {
+      TypeRef<String> string = TypeRef.of(String.class);
+
+      assertThat(string.wrap()).isSameAs(string);
+    }
+
+    @Test
+    void leaves_a_parameterized_type_alone_when_unwrapping() {
+      TypeRef<List<String>> list = new TypeRef<>() {};
+
+      assertThat(list.unwrap()).isSameAs(list);
     }
 
     @Test
@@ -209,6 +233,13 @@ class TypeRefInspectionTest {
     @Test
     void is_empty_for_an_array() {
       assertThat(TypeRef.of(String[].class).ownerType()).isEmpty();
+      assertThat(new TypeRef<List<String>[]>() {}.ownerType()).isEmpty();
+    }
+
+    @Test
+    void is_empty_for_a_wildcard_or_a_variable() throws NoSuchFieldException {
+      assertThat(argumentOf("unbounded").ownerType()).isEmpty();
+      assertThat(field("number").ownerType()).isEmpty();
     }
   }
 

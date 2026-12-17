@@ -35,6 +35,26 @@ class SyntheticParameterizedTypeTest {
     static class Held<T> {}
   }
 
+  /** An inner class of a generic outer: the same raw type and arguments can differ in owner. */
+  static class Generic<T> {
+    class Inner<U> {}
+  }
+
+  // The JDK's own reflected types; a TypeRef would replace them with this library's.
+  static List<String> listField;
+  static Generic<String>.Inner<Integer> stringInnerField;
+  static Generic<Long>.Inner<Integer> longInnerField;
+
+  private static Type reflected(String name) throws NoSuchFieldException {
+    return SyntheticParameterizedTypeTest.class.getDeclaredField(name).getGenericType();
+  }
+
+  private static SyntheticParameterizedType stringInner() throws NoSuchFieldException {
+    ParameterizedType reflected = (ParameterizedType) reflected("stringInnerField");
+    return new SyntheticParameterizedType(
+        reflected.getOwnerType(), Generic.Inner.class, new Type[] {Integer.class});
+  }
+
   private static ParameterizedType captured(TypeRef<?> ref) {
     return (ParameterizedType) ref.type();
   }
@@ -85,6 +105,16 @@ class SyntheticParameterizedTypeTest {
     }
 
     @Test
+    void fails_when_only_the_owner_type_differs() throws NoSuchFieldException {
+      assertThat(stringInner()).isNotEqualTo(reflected("longInnerField"));
+    }
+
+    @Test
+    void holds_against_the_jdk_type_with_the_same_owner() throws NoSuchFieldException {
+      assertThat(stringInner()).isEqualTo(reflected("stringInnerField"));
+    }
+
+    @Test
     void fails_when_the_owner_type_differs() {
       Type held = new SyntheticParameterizedType(Owner.Held.class, new Type[] {String.class});
       assertThat(held).isNotEqualTo(listOfString());
@@ -97,6 +127,16 @@ class SyntheticParameterizedTypeTest {
     @Test
     void matches_the_jdk_for_the_same_type() {
       assertThat(listOfString()).hasSameHashCodeAs(captured(new TypeRef<List<String>>() {}));
+    }
+
+    @Test
+    void matches_the_jdk_implementation_itself() throws NoSuchFieldException {
+      assertThat(listOfString()).hasSameHashCodeAs(reflected("listField"));
+    }
+
+    @Test
+    void matches_the_jdk_implementation_for_a_parameterized_owner() throws NoSuchFieldException {
+      assertThat(stringInner()).hasSameHashCodeAs(reflected("stringInnerField"));
     }
 
     @Test

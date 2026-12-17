@@ -329,6 +329,26 @@ class TypeRefBoundsTest {
           .where(new TypeParameter<V>() {}, value);
     }
 
+    static <E extends Number> TypeRef<Numbers<E>[]> arrayOf(TypeRef<E> element) {
+      return new TypeRef<Numbers<E>[]>() {}.where(new TypeParameter<E>() {}, element);
+    }
+
+    static <E> TypeRef<List<? super E>> consumerOf(TypeRef<E> element) {
+      return new TypeRef<List<? super E>>() {}.where(new TypeParameter<E>() {}, element);
+    }
+
+    @Test
+    void checks_a_template_inside_an_array() {
+      assertThat(arrayOf(TypeRef.of(Integer.class)))
+          .isEqualTo(new TypeRef<Numbers<Integer>[]>() {});
+    }
+
+    @Test
+    void checks_a_template_inside_a_lower_bounded_wildcard() {
+      assertThat(consumerOf(TypeRef.of(Integer.class)))
+          .isEqualTo(new TypeRef<List<? super Integer>>() {});
+    }
+
     @Test
     void accepts_an_argument_within_the_bound() {
       assertThat(enumSetOf(TypeRef.of(TimeUnit.class)).isParameterized()).isTrue();

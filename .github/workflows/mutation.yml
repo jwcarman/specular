@@ -1,0 +1,36 @@
+name: Mutation testing
+
+# Runs PIT on main and publishes the score to the Stryker Dashboard, which serves the README badge.
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pitest:
+    runs-on: ubuntu-latest
+    env:
+      STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v7
+
+    - name: Set up JDK 25
+      uses: actions/setup-java@v6
+      with:
+        java-version: '25'
+        distribution: 'liberica'
+        cache: maven
+
+    - name: Run PIT and publish the score
+      if: env.STRYKER_DASHBOARD_API_KEY != ''
+      run: >
+        mvn -B -Ppitest test-compile org.pitest:pitest-maven:mutationCoverage
+        -DoutputFormats=HTML,XML,stryker-dashboard
+
+    - name: Explain the skip
+      if: env.STRYKER_DASHBOARD_API_KEY == ''
+      run: echo "::notice::No STRYKER_DASHBOARD_API_KEY secret; the mutation score was not published."

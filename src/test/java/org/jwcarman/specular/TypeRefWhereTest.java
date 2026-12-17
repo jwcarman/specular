@@ -31,6 +31,66 @@ class TypeRefWhereTest {
 
   static class Envelope<T> {}
 
+  /** Its second parameter must lie under its first. */
+  static class Ordered<A, B extends A> {}
+
+  static class Holder<T> {
+    class Inner {}
+  }
+
+  /**
+   * Substitutes Integer for A, then String for B. B's own bound is A, which is still free when B is
+   * checked, so only the finished type can show that String does not lie under Integer.
+   */
+  private static <A, B, R> TypeRef<R> both(
+      TypeRef<R> template, TypeParameter<A> a, TypeParameter<B> b) {
+    TypeRef<A> integer = TypeRef.of(Integer.class).coerced();
+    TypeRef<B> string = TypeRef.of(String.class).coerced();
+    return template.where(a, integer).where(b, string);
+  }
+
+  private static <A, B extends A> TypeRef<Ordered<A, B>> ordered() {
+    return both(
+        new TypeRef<Ordered<A, B>>() {}, new TypeParameter<A>() {}, new TypeParameter<B>() {});
+  }
+
+  private static <A, B extends A> TypeRef<List<Ordered<A, B>>> listOfOrdered() {
+    return both(
+        new TypeRef<List<Ordered<A, B>>>() {},
+        new TypeParameter<A>() {},
+        new TypeParameter<B>() {});
+  }
+
+  private static <A, B extends A> TypeRef<Ordered<A, B>[]> arrayOfOrdered() {
+    return both(
+        new TypeRef<Ordered<A, B>[]>() {}, new TypeParameter<A>() {}, new TypeParameter<B>() {});
+  }
+
+  private static <A, B extends A> TypeRef<List<? extends Ordered<A, B>>> extendsOrdered() {
+    return both(
+        new TypeRef<List<? extends Ordered<A, B>>>() {},
+        new TypeParameter<A>() {},
+        new TypeParameter<B>() {});
+  }
+
+  private static <A, B extends A> TypeRef<List<? super Ordered<A, B>>> superOrdered() {
+    return both(
+        new TypeRef<List<? super Ordered<A, B>>>() {},
+        new TypeParameter<A>() {},
+        new TypeParameter<B>() {});
+  }
+
+  private static <A, B extends A> TypeRef<Holder<Ordered<A, B>>.Inner> ownerOrdered() {
+    return both(
+        new TypeRef<Holder<Ordered<A, B>>.Inner>() {},
+        new TypeParameter<A>() {},
+        new TypeParameter<B>() {});
+  }
+
+  private static <T> TypeRef<Holder<T>.Inner> innerOfVariable() {
+    return new TypeRef<Holder<T>.Inner>() {};
+  }
+
   /** The pattern this API exists for: a typed factory for a caller's own generic type. */
   static <E> TypeRef<Envelope<E>> envelopeOf(TypeRef<E> element) {
     return new TypeRef<Envelope<E>>() {}.where(new TypeParameter<>() {}, element);
@@ -102,7 +162,72 @@ class TypeRefWhereTest {
   }
 
   @Nested
+  class The_finished_type {
+
+    @Test
+    void is_checked_against_every_bound() {
+      assertThatThrownBy(TypeRefWhereTest::ordered)
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("not within the bound");
+    }
+
+    @Test
+    void is_checked_inside_a_type_argument() {
+      assertThatThrownBy(TypeRefWhereTest::listOfOrdered)
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("not within the bound");
+    }
+
+    @Test
+    void is_checked_inside_an_array() {
+      assertThatThrownBy(TypeRefWhereTest::arrayOfOrdered)
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("not within the bound");
+    }
+
+    @Test
+    void is_checked_inside_an_upper_bounded_wildcard() {
+      assertThatThrownBy(TypeRefWhereTest::extendsOrdered)
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("not within the bound");
+    }
+
+    @Test
+    void is_checked_inside_a_lower_bounded_wildcard() {
+      assertThatThrownBy(TypeRefWhereTest::superOrdered)
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("not within the bound");
+    }
+
+    @Test
+    void is_checked_inside_an_owner() {
+      assertThatThrownBy(TypeRefWhereTest::ownerOrdered)
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("not within the bound");
+    }
+  }
+
+  @Nested
+  class Unresolved_variables {
+
+    @Test
+    void include_those_only_an_owner_mentions() {
+      TypeRef<?> inner = innerOfVariable();
+
+      assertThat(inner.unresolvedVariables())
+          .extracting(TypeVariable::getName)
+          .containsExactly("T");
+    }
+  }
+
+  @Nested
   class A_type_parameter {
+
+    @Test
+    void hashes_apart_from_a_parameter_for_another_variable() {
+      assertThat(parameterFor())
+          .doesNotHaveSameHashCodeAs(TypeRefWhereTest.<Integer>otherParameterFor());
+    }
 
     @Test
     void must_capture_a_variable_not_a_concrete_type() {
@@ -190,6 +315,24 @@ class TypeRefWhereTest {
   class When_two_variables_share_a_name {
 
     @Test
+    void the_rejection_names_the_variables_the_type_does_have() {
+      TypeRef<String> argument = TypeRef.of(String.class);
+
+      assertThatThrownBy(() -> substituteForeignE(argument))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("(it has E declared by ");
+    }
+
+    @Test
+    void the_rejection_names_none_when_the_type_has_none() {
+      TypeRef<Integer> argument = TypeRef.of(Integer.class);
+
+      assertThatThrownBy(() -> substituteUnrelated(argument))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageEndingWith(" to substitute");
+    }
+
+    @Test
     void the_rejection_says_where_each_was_declared() {
       // Both are called E, so the message has to distinguish them by declaration.
       TypeRef<String> argument = TypeRef.of(String.class);
@@ -198,6 +341,14 @@ class TypeRefWhereTest {
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("declared by");
     }
+  }
+
+  private static <E> TypeParameter<E> parameterFor() {
+    return new TypeParameter<E>() {};
+  }
+
+  private static <F> TypeParameter<F> otherParameterFor() {
+    return new TypeParameter<F>() {};
   }
 
   /** The TypeParameter captures this method's E, while the template carries another method's. */
