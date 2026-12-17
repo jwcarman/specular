@@ -320,7 +320,8 @@ final class TypeBounds {
   /** A parameterized type and each parameterized owner around it, innermost first. */
   private static List<ParameterizedType> levels(ParameterizedType type) {
     List<ParameterizedType> levels = new ArrayList<>();
-    for (Type level = type; level instanceof ParameterizedType parameterized; ) {
+    Type level = type;
+    while (level instanceof ParameterizedType parameterized) {
       levels.add(parameterized);
       level = parameterized.getOwnerType();
     }
