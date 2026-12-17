@@ -669,12 +669,11 @@ public abstract class TypeRef<T> {
 
   private static void collectVariables(Type type, Set<TypeVariable<?>> into) {
     switch (type) {
-      case null -> {
-        // nothing to collect
-      }
       case TypeVariable<?> variable -> into.add(variable);
       case ParameterizedType parameterized -> {
-        collectVariables(parameterized.getOwnerType(), into);
+        if (parameterized.getOwnerType() != null) {
+          collectVariables(parameterized.getOwnerType(), into);
+        }
         for (Type argument : parameterized.getActualTypeArguments()) {
           collectVariables(argument, into);
         }
