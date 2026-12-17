@@ -30,7 +30,7 @@ One class â€” `TypeRef<T>`, with `TypeParameter<T>` as its helper for `where` â€
 <dependency>
     <groupId>org.jwcarman</groupId>
     <artifactId>specular</artifactId>
-    <version>0.5.0</version>
+    <version>0.6.0</version>
 </dependency>
 ```
 
