@@ -133,6 +133,39 @@ class TypeRefBoundsJavacTest {
 
   static class CloneableBound<T extends Cloneable> {}
 
+  static class StringListArrayBound<T extends List<? extends List<String>[]>> {}
+
+  static class BaseArrayBound<T extends List<? extends Base<Sub>[]>> {}
+
+  /** Raw on purpose: its supertypes reach ArrayList's variables unbound. */
+  static class RawList extends ArrayList {}
+
+  static class ExtendsNumberListBound<T extends List<? extends Number>> {}
+
+  static class RunnableArrayListBound<T extends List<? extends Runnable[]>> {}
+
+  static class Holder<T> {
+    class Inner {}
+  }
+
+  static class InnerBound<T extends Holder<Integer>.Inner> {}
+
+  static class CapBound<T extends Num<? extends Number>> {}
+
+  static class SuperListBound<T extends List<? super Integer>> {}
+
+  static class ArrayListBound<T extends ArrayList<Integer>> {}
+
+  static class RunnableListBound<T extends List<? extends Runnable>> {}
+
+  static class OpenBound<T extends Open> {}
+
+  static class FinBound<T extends Fin> {}
+
+  static class ObjectArrayBound<T extends List<? extends Object[]>> {}
+
+  static class NestedArrayBound<T extends List<? extends Number[][]>> {}
+
   static class MapBound<T extends Map<String, ?>> {}
 
   static class SuperMapBound<T extends Map<? super Integer, ? extends Number>> {}
@@ -164,6 +197,19 @@ class TypeRefBoundsJavacTest {
           Map.entry("CloneableBound", CloneableBound.class),
           Map.entry("MapBound", MapBound.class),
           Map.entry("SuperMapBound", SuperMapBound.class),
+          Map.entry("StringListArrayBound", StringListArrayBound.class),
+          Map.entry("BaseArrayBound", BaseArrayBound.class),
+          Map.entry("ExtendsNumberListBound", ExtendsNumberListBound.class),
+          Map.entry("RunnableArrayListBound", RunnableArrayListBound.class),
+          Map.entry("InnerBound", InnerBound.class),
+          Map.entry("CapBound", CapBound.class),
+          Map.entry("SuperListBound", SuperListBound.class),
+          Map.entry("ArrayListBound", ArrayListBound.class),
+          Map.entry("RunnableListBound", RunnableListBound.class),
+          Map.entry("OpenBound", OpenBound.class),
+          Map.entry("FinBound", FinBound.class),
+          Map.entry("ObjectArrayBound", ObjectArrayBound.class),
+          Map.entry("NestedArrayBound", NestedArrayBound.class),
           Map.entry("EnumSet", EnumSet.class),
           Map.entry("EnumMap", EnumMap.class),
           Map.entry("BaseStream", BaseStream.class));
@@ -416,6 +462,192 @@ class TypeRefBoundsJavacTest {
     @Written("? extends Cloneable")
     List<? extends Cloneable> extendsCloneable;
 
+    @Written("Holder<Integer>.Inner")
+    List<Holder<Integer>.Inner> x00;
+
+    @Written("Holder<String>.Inner")
+    List<Holder<String>.Inner> x01;
+
+    @Written("? extends Holder<String>.Inner")
+    List<? extends Holder<String>.Inner> x02;
+
+    @Written("? extends Holder<Integer>.Inner")
+    List<? extends Holder<Integer>.Inner> x03;
+
+    @Written("Num<?>")
+    List<Num<?>> x04;
+
+    @Written("Num<? super Integer>")
+    List<Num<? super Integer>> x05;
+
+    @Written("Num<Integer>")
+    List<Num<Integer>> x06;
+
+    @Written("? extends Num<?>")
+    List<? extends Num<?>> x07;
+
+    @Written("Num<? extends Integer>")
+    List<Num<? extends Integer>> x08;
+
+    @Written("List<? super Number>")
+    List<List<? super Number>> x09;
+
+    @Written("List<? super Integer>")
+    List<List<? super Integer>> x10;
+
+    @Written("List<?>")
+    List<List<?>> x11;
+
+    @Written("List<? extends Integer>")
+    List<List<? extends Integer>> x12;
+
+    @Written("List<? extends Runnable>")
+    List<List<? extends Runnable>> x13;
+
+    @Written("List<Thread>")
+    List<List<Thread>> x14;
+
+    @Written("? extends Collection<? extends Number>")
+    List<? extends Collection<? extends Number>> x15;
+
+    @Written("? extends Collection<String>")
+    List<? extends Collection<String>> x16;
+
+    @Written("? super ArrayList<Integer>")
+    List<? super ArrayList<Integer>> x17;
+
+    @Written("List<Runnable[]>")
+    List<List<Runnable[]>> x18;
+
+    @Written("? extends List<Runnable[]>")
+    List<? extends List<Runnable[]>> x19;
+
+    @Written("? extends List<Object[]>")
+    List<? extends List<Object[]>> x20;
+
+    @Written("? extends List<Serializable[]>")
+    List<? extends List<Serializable[]>> x21;
+
+    @Written("? extends List<Cloneable>")
+    List<? extends List<Cloneable>> x22;
+
+    @Written("List<int[][]>")
+    List<List<int[][]>> x23;
+
+    @Written("? extends List<int[][]>")
+    List<? extends List<int[][]>> x24;
+
+    @Written("List<Integer[][]>")
+    List<List<Integer[][]>> x25;
+
+    @Written("List<Object[][]>")
+    List<List<Object[][]>> x26;
+
+    @Written("? extends List<Runnable[][]>")
+    List<? extends List<Runnable[][]>> x27;
+
+    @Written("List<ArrayList<String>[]>")
+    List<List<ArrayList<String>[]>> x28;
+
+    @Written("List<Object[]>")
+    List<List<Object[]>> x29;
+
+    @Written("? extends List<List<String>[]>")
+    List<? extends List<List<String>[]>> x30;
+
+    @Written("? extends Comparable<Integer>")
+    List<? extends Comparable<Integer>> x31;
+
+    @Written("? extends Serializable")
+    List<? extends Serializable> x32;
+
+    @Written("? extends Thread")
+    List<? extends Thread> x33;
+
+    @Written("? extends Iterable<String>")
+    List<? extends Iterable<String>> x34;
+
+    @Written("? extends CharSequence")
+    List<? extends CharSequence> x35;
+
+    @Written("? extends List<? super Integer>")
+    List<? extends List<? super Integer>> y00;
+
+    @Written("? extends List<? super Number>")
+    List<? extends List<? super Number>> y01;
+
+    @Written("? extends List<? super String>")
+    List<? extends List<? super String>> y02;
+
+    @Written("? extends List<? extends String>")
+    List<? extends List<? extends String>> y03;
+
+    @Written("? extends List<? extends Integer>")
+    List<? extends List<? extends Integer>> y04;
+
+    @Written("? extends List<?>")
+    List<? extends List<?>> y05;
+
+    @Written("? extends List<? extends Object>")
+    List<? extends List<? extends Object>> y06;
+
+    @Written("? extends List<? extends Runnable>")
+    List<? extends List<? extends Runnable>> y07;
+
+    @Written("? extends List<? extends Cloneable>")
+    List<? extends List<? extends Cloneable>> y08;
+
+    @Written("? extends List<? extends Runnable[]>")
+    List<? extends List<? extends Runnable[]>> y09;
+
+    @Written("? extends List<? extends int[]>")
+    List<? extends List<? extends int[]>> y10;
+
+    @Written("? extends List<? extends long[]>")
+    List<? extends List<? extends long[]>> y11;
+
+    @Written("? extends List<? extends Integer[]>")
+    List<? extends List<? extends Integer[]>> y12;
+
+    @Written("? super List<? extends Number>")
+    List<? super List<? extends Number>> y13;
+
+    @Written("? extends List<? super Integer[]>")
+    List<? extends List<? super Integer[]>> y14;
+
+    @Written("? extends List<? super Object[]>")
+    List<? extends List<? super Object[]>> y15;
+
+    @Written("RawList")
+    List<RawList> y16;
+
+    @Written("? extends RawList")
+    List<? extends RawList> y17;
+
+    @Written("? super RawList")
+    List<? super RawList> y18;
+
+    @Written("List<StrList[]>")
+    List<List<StrList[]>> z00;
+
+    @Written("? extends List<StrList[]>")
+    List<? extends List<StrList[]>> z01;
+
+    @Written("List<Sub[]>")
+    List<List<Sub[]>> z02;
+
+    @Written("List<StrList[][]>")
+    List<List<StrList[][]>> z03;
+
+    @Written("List<? super String>")
+    List<List<? super String>> w00;
+
+    @Written("List<? super Object>")
+    List<List<? super Object>> w01;
+
+    @Written("List<? super Long>")
+    List<List<? super Long>> w02;
+
     @Written("Set<Integer>")
     List<Set<Integer>> a59;
 
@@ -451,6 +683,9 @@ class TypeRefBoundsJavacTest {
   void every_declaration_gets_javacs_verdict() throws IOException {
     Map<String, TypeRef<?>> arguments = new HashMap<>();
     for (Field field : Args.class.getDeclaredFields()) {
+      if (field.isSynthetic()) {
+        continue; // coverage tools add their own fields
+      }
       arguments.put(
           field.getAnnotation(Written.class).value(),
           TypeRef.of(((ParameterizedType) field.getGenericType()).getActualTypeArguments()[0]));

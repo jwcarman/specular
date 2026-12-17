@@ -72,7 +72,7 @@ final class SyntheticWildcardType implements WildcardType {
     if (lowerBounds.length > 0) {
       return bounded("? super ", lowerBounds);
     }
-    if (upperBounds.length == 1 && Object.class.equals(upperBounds[0])) {
+    if (Object.class.equals(upperBounds[0])) {
       return "?";
     }
     return bounded("? extends ", upperBounds);

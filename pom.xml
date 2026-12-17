@@ -244,6 +244,53 @@
             </build>
         </profile>
 
+        <!-- Mutation testing: mvn -Ppitest test-compile org.pitest:pitest-maven:mutationCoverage -->
+        <profile>
+            <id>pitest</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-maven</artifactId>
+                        <version>1.31.0</version>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.pitest</groupId>
+                                <artifactId>pitest-junit5-plugin</artifactId>
+                                <version>1.2.3</version>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.pitest</groupId>
+                                <artifactId>pitest-history-plugin</artifactId>
+                                <version>0.0.1</version>
+                            </dependency>
+                        </dependencies>
+                        <configuration>
+                            <targetClasses>
+                                <param>org.jwcarman.specular.*</param>
+                            </targetClasses>
+                            <targetTests>
+                                <param>org.jwcarman.specular.*</param>
+                            </targetTests>
+                            <excludedTestClasses>
+                                <param>org.jwcarman.specular.BoundsCorpusGeneratorTest</param>
+                            </excludedTestClasses>
+                            <mutators>
+                                <mutator>STRONGER</mutator>
+                            </mutators>
+                            <threads>4</threads>
+                            <timestampedReports>false</timestampedReports>
+                            <withHistory>true</withHistory>
+                            <outputFormats>
+                                <format>HTML</format>
+                                <format>XML</format>
+                            </outputFormats>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
         <!-- CI profile for JaCoCo coverage -->
         <profile>
             <id>ci</id>

@@ -119,6 +119,19 @@ class TypeRefContextTest {
   }
 
   @Nested
+  class An_array_context {
+
+    @Test
+    void is_rejected_even_for_a_member_of_object() throws NoSuchMethodException {
+      Method toString = Object.class.getMethod("toString");
+
+      assertThatThrownBy(() -> TypeRef.returnType(toString, String[].class))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("java.lang.String[] is not a subtype of java.lang.Object");
+    }
+  }
+
+  @Nested
   class An_unrelated_context {
 
     @Test

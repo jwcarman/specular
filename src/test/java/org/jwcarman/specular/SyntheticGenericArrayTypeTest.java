@@ -32,12 +32,29 @@ class SyntheticGenericArrayTypeTest {
     return (GenericArrayType) new TypeRef<List<String>[]>() {}.type();
   }
 
+  // The JDK's own reflected array type; a TypeRef would replace it with this library's.
+  static List<String>[] arrayField;
+
+  private static Type reflected() throws NoSuchFieldException {
+    return SyntheticGenericArrayTypeTest.class.getDeclaredField("arrayField").getGenericType();
+  }
+
   private static SyntheticGenericArrayType built() {
     return new SyntheticGenericArrayType(TypeRef.listOf(TypeRef.of(String.class)).type());
   }
 
   @Nested
   class The_built_array_type {
+
+    @Test
+    void hashes_like_the_type_the_jdk_reflects_itself() throws NoSuchFieldException {
+      assertThat(built()).hasSameHashCodeAs(reflected());
+    }
+
+    @Test
+    void is_named_like_the_jdk_implementation() throws NoSuchFieldException {
+      assertThat(built().getTypeName()).isEqualTo(reflected().getTypeName());
+    }
 
     @Test
     void reports_its_component() {

@@ -31,6 +31,15 @@ class SyntheticWildcardTypeTest {
 
   private static final Type[] NONE = new Type[0];
 
+  // The JDK's own reflected wildcards; a TypeRef would replace them with this library's.
+  static List<? extends Number> extendsField;
+  static List<? super Number> superField;
+
+  private static WildcardType reflected(String name) throws NoSuchFieldException {
+    Type list = SyntheticWildcardTypeTest.class.getDeclaredField(name).getGenericType();
+    return (WildcardType) ((ParameterizedType) list).getActualTypeArguments()[0];
+  }
+
   private static WildcardType captured(TypeRef<?> ref) {
     return (WildcardType) ((ParameterizedType) ref.type()).getActualTypeArguments()[0];
   }
@@ -142,6 +151,12 @@ class SyntheticWildcardTypeTest {
 
   @Nested
   class Any_wildcard {
+
+    @Test
+    void hashes_like_the_jdk_implementation() throws NoSuchFieldException {
+      assertThat(upperBounded(Number.class)).hasSameHashCodeAs(reflected("extendsField"));
+      assertThat(lowerBounded(Number.class)).hasSameHashCodeAs(reflected("superField"));
+    }
 
     @Test
     void equals_itself() {

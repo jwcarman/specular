@@ -18,7 +18,6 @@ package org.jwcarman.specular;
 import java.lang.reflect.Field;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -460,8 +459,8 @@ public abstract class TypeRef<T> {
    */
   private static Type owner(Class<?> raw, Map<TypeVariable<?>, Type> typeArgs) {
     Class<?> declaring = raw.getDeclaringClass();
-    if (declaring == null || Modifier.isStatic(raw.getModifiers())) {
-      return declaring;
+    if (declaring == null) {
+      return null;
     }
     // Recurse: an enclosing class may itself be enclosed, and each level carries its own
     // arguments. Outer<String>.Mid<Integer>.Deep<Long> is only fully named when Mid's owner
@@ -505,9 +504,6 @@ public abstract class TypeRef<T> {
   }
 
   private static TypeRef<?> resolveAgainst(Type type, Class<?> declaringClass, Type context) {
-    if (declaringClass.equals(context)) {
-      return of(type);
-    }
     // An array is a subtype of Object, Cloneable and Serializable, but it has no members of its own
     // to resolve: reject it plainly rather than resolve an Object member against it.
     if (isArrayType(context)) {
@@ -584,9 +580,7 @@ public abstract class TypeRef<T> {
   private static void checkWellFormed(Type type) {
     switch (type) {
       case ParameterizedType parameterized -> {
-        if (parameterized.getOwnerType() != null) {
-          checkWellFormed(parameterized.getOwnerType());
-        }
+        checkWellFormed(parameterized.getOwnerType());
         for (Type argument : parameterized.getActualTypeArguments()) {
           checkWellFormed(argument);
         }
@@ -1188,30 +1182,26 @@ public abstract class TypeRef<T> {
     return switch (type) {
       case null -> 0;
       case Class<?> clazz -> clazz.hashCode();
-      case ParameterizedType parameterized -> {
-        int result = hash(parameterized.getRawType()) ^ hash(parameterized.getOwnerType());
-        for (Type argument : parameterized.getActualTypeArguments()) {
-          result = result * 31 + hash(argument);
-        }
-        yield result;
-      }
-      case GenericArrayType array -> 31 * hash(array.getGenericComponentType());
-      case WildcardType wildcard -> {
-        int result = 1;
-        // An empty upper-bound array means `? extends Object`, and equality reads it that way.
-        // Hashing has to agree, or two equal references hash apart.
-        for (Type bound : TypeUtils.getImplicitUpperBounds(wildcard)) {
-          result = result * 31 + hash(bound);
-        }
-        for (Type bound : TypeUtils.getImplicitLowerBounds(wildcard)) {
-          result = result * 31 + hash(bound);
-        }
-        yield result;
-      }
+      case ParameterizedType parameterized ->
+          Objects.hash(
+              hash(parameterized.getRawType()),
+              hash(parameterized.getOwnerType()),
+              hashAll(parameterized.getActualTypeArguments()));
+      case GenericArrayType array -> Objects.hash(hash(array.getGenericComponentType()), 1);
+      // An empty upper-bound array means `? extends Object`, and equality reads it that way.
+      // Hashing has to agree, or two equal references hash apart.
+      case WildcardType wildcard ->
+          Objects.hash(
+              hashAll(TypeUtils.getImplicitUpperBounds(wildcard)),
+              hashAll(TypeUtils.getImplicitLowerBounds(wildcard)));
       case TypeVariable<?> variable ->
           Objects.hash(variable.getName(), variable.getGenericDeclaration());
       default -> type.getTypeName().hashCode();
     };
+  }
+
+  private static int hashAll(Type[] types) {
+    return Arrays.hashCode(Arrays.stream(types).mapToInt(TypeRef::hash).toArray());
   }
 
   @Override

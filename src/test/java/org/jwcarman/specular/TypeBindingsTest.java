@@ -17,6 +17,7 @@ package org.jwcarman.specular;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.io.Serializable;
 import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
 import java.util.ArrayList;
@@ -32,6 +33,8 @@ import org.junit.jupiter.api.Test;
 class TypeBindingsTest {
 
   static class Bounded<N extends ArrayList<String>> {}
+
+  static class MultiBounded<T extends Serializable & Comparable<T>> {}
 
   private static final TypeVariable<?> COLLECTION_E = Collection.class.getTypeParameters()[0];
 
@@ -64,6 +67,17 @@ class TypeBindingsTest {
     }
 
     @Test
+    void leaves_the_supertypes_of_a_raw_type_unbound() {
+      assertThat(TypeBindings.of(ArrayList.class, Collection.class)).contains(Map.of());
+    }
+
+    @Test
+    void leaves_a_raw_supertype_unbound() {
+      assertThat(TypeBindings.of(TypeRefProjectionTest.RawSub.class, Collection.class))
+          .contains(Map.of());
+    }
+
+    @Test
     void leaves_the_variables_of_a_raw_type_unbound() {
       assertThat(TypeBindings.of(List.class, List.class))
           .hasValueSatisfying(bindings -> assertThat(bindings).isEmpty());
@@ -72,6 +86,14 @@ class TypeBindingsTest {
 
   @Nested
   class A_variable_context {
+
+    @Test
+    void binds_through_whichever_bound_reaches_the_target() {
+      TypeVariable<?> variable = MultiBounded.class.getTypeParameters()[0];
+
+      assertThat(TypeBindings.of(variable, Comparable.class))
+          .contains(Map.of(Comparable.class.getTypeParameters()[0], variable));
+    }
 
     @Test
     void binds_through_its_bound() {
@@ -102,6 +124,27 @@ class TypeBindingsTest {
       Type wildcard = new SyntheticWildcardType(new Type[0], new Type[] {Integer.class});
 
       assertThat(TypeBindings.of(wildcard, Collection.class)).isEmpty();
+    }
+  }
+
+  @Nested
+  class A_malformed_parameterized_type {
+
+    @Test
+    void binds_only_the_arguments_it_has() {
+      Type tooFew = new SyntheticParameterizedType(Map.class, new Type[] {String.class});
+
+      assertThat(TypeBindings.of(tooFew, Map.class))
+          .contains(Map.of(Map.class.getTypeParameters()[0], String.class));
+    }
+
+    @Test
+    void ignores_arguments_beyond_the_parameters() {
+      Type tooMany =
+          new SyntheticParameterizedType(List.class, new Type[] {String.class, Long.class});
+
+      assertThat(TypeBindings.of(tooMany, List.class))
+          .contains(Map.of(List.class.getTypeParameters()[0], String.class));
     }
   }
 

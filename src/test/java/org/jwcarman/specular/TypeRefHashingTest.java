@@ -18,6 +18,7 @@ package org.jwcarman.specular;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.lang.reflect.WildcardType;
 import java.util.HashMap;
@@ -58,6 +59,14 @@ class TypeRefHashingTest {
 
   private static <E> TypeRef<List<E>> listOfVariable() {
     return new TypeRef<List<E>>() {};
+  }
+
+  private static <F> TypeRef<List<F>> listOfOtherVariable() {
+    return new TypeRef<List<F>>() {};
+  }
+
+  static class Generic<T> {
+    class Inner {}
   }
 
   @Nested
@@ -117,6 +126,26 @@ class TypeRefHashingTest {
     }
 
     @Test
+    void do_not_hash_alike_when_any_part_differs() {
+      assertThat(
+              List.of(
+                  new TypeRef<Map<String, Integer>>() {},
+                  new TypeRef<Map<Integer, String>>() {},
+                  new TypeRef<Generic<String>.Inner>() {},
+                  new TypeRef<Generic<Integer>.Inner>() {},
+                  new TypeRef<List<String>[]>() {},
+                  new TypeRef<List<Integer>[]>() {},
+                  new TypeRef<List<String>>() {},
+                  new TypeRef<List<? extends Number>>() {},
+                  new TypeRef<List<? super Number>>() {},
+                  new TypeRef<List<? extends Integer>>() {},
+                  listOfVariable(),
+                  listOfOtherVariable()))
+          .extracting(TypeRef::hashCode)
+          .doesNotHaveDuplicates();
+    }
+
+    @Test
     void are_not_equal_to_a_non_reference() {
       Object notAReference = "not a reference";
 
@@ -126,6 +155,37 @@ class TypeRefHashingTest {
 
   @Nested
   class A_foreign_type {
+
+    @Test
+    void hashes_by_structure_not_by_its_own_name() {
+      ParameterizedType listOfString = (ParameterizedType) new TypeRef<List<String>>() {}.type();
+      Type renamed =
+          new ParameterizedType() {
+            @Override
+            public Type[] getActualTypeArguments() {
+              return listOfString.getActualTypeArguments();
+            }
+
+            @Override
+            public Type getRawType() {
+              return listOfString.getRawType();
+            }
+
+            @Override
+            public Type getOwnerType() {
+              return listOfString.getOwnerType();
+            }
+
+            @Override
+            public String getTypeName() {
+              return "a list of strings";
+            }
+          };
+
+      assertThat(TypeRef.of(renamed))
+          .isEqualTo(TypeRef.of(listOfString))
+          .hasSameHashCodeAs(TypeRef.of(listOfString));
+    }
 
     @Test
     void a_lower_bounded_wildcard_over_a_variable_is_unresolved() {

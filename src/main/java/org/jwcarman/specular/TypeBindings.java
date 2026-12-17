@@ -136,10 +136,10 @@ final class TypeBindings {
     }
     for (Type supertype : supertypes(raw)) {
       if (target.isAssignableFrom(rawClassOf(supertype))) {
-        if (erase || supertype instanceof Class<?> declaredRaw && isRaw(declaredRaw)) {
-          return walk(rawClassOf(supertype), Map.of(), true, target);
-        }
-        return of(TypeSubstitution.substitute(supertype, bindings), target);
+        // A raw supertype needs no case of its own: of() reads a raw class as raw.
+        return erase
+            ? walk(rawClassOf(supertype), Map.of(), true, target)
+            : of(TypeSubstitution.substitute(supertype, bindings), target);
       }
     }
     // An interface has no superclass, yet every interface type is a subtype of Object.

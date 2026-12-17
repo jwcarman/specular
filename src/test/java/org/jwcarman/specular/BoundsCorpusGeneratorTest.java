@@ -82,7 +82,20 @@ class BoundsCorpusGeneratorTest {
           "PrimitiveArrayBound",
           "CloneableBound",
           "MapBound",
-          "SuperMapBound");
+          "SuperMapBound",
+          "StringListArrayBound",
+          "BaseArrayBound",
+          "ExtendsNumberListBound",
+          "RunnableArrayListBound",
+          "InnerBound",
+          "CapBound",
+          "SuperListBound",
+          "ArrayListBound",
+          "RunnableListBound",
+          "OpenBound",
+          "FinBound",
+          "ObjectArrayBound",
+          "NestedArrayBound");
 
   /** Classes taking two arguments, tried with every pair drawn from {@link #PAIRED}. */
   private static final List<String> TWO = List.of("Pair", "PL2", "SupB", "Lst", "Mp", "Sup", "Ext");
@@ -126,6 +139,7 @@ class BoundsCorpusGeneratorTest {
           "java.util.ArrayList",
           "java.util.Collection",
           "java.util.Date",
+          "java.io.Serializable",
           "java.util.EnumMap",
           "java.util.EnumSet",
           "java.util.HashMap",

@@ -15,7 +15,6 @@
  */
 package org.jwcarman.specular;
 
-import java.io.Serializable;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
@@ -23,13 +22,10 @@ import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import org.apache.commons.lang3.reflect.TypeUtils;
 
 /**
@@ -152,9 +148,6 @@ final class TypeBounds {
       return isSubtype(wildcard.getLowerBounds()[0], required);
     }
     Type upper = wildcard.getUpperBounds()[0];
-    if (Object.class.equals(upper)) {
-      return true;
-    }
     if (conflicting(upper, required)) {
       return false;
     }
@@ -209,9 +202,8 @@ final class TypeBounds {
           asWritten(wildcard.getLowerBounds(), bindings));
     }
     if (type instanceof ParameterizedType parameterized) {
-      Type owner = parameterized.getOwnerType();
       return new SyntheticParameterizedType(
-          owner == null ? null : asWritten(owner, bindings),
+          asWritten(parameterized.getOwnerType(), bindings),
           (Class<?>) parameterized.getRawType(),
           asWritten(parameterized.getActualTypeArguments(), bindings));
     }
@@ -258,9 +250,7 @@ final class TypeBounds {
     }
     for (int i = 0; i < fresh.size(); i++) {
       for (Type bound : freshFor.get(i).getBounds()) {
-        if (!Object.class.equals(bound)) {
-          fresh.get(i).upper.add(TypeSubstitution.substitute(bound, bindings));
-        }
+        fresh.get(i).upper.add(TypeSubstitution.substitute(bound, bindings));
       }
     }
     return bindings;
@@ -268,21 +258,7 @@ final class TypeBounds {
 
   /** Whether {@code type} names a type variable anywhere — one nothing has bound yet. */
   static boolean hasFreeVariables(Type type) {
-    if (type instanceof TypeVariable<?>) {
-      return true;
-    }
-    return switch (type) {
-      case ParameterizedType parameterized ->
-          Arrays.stream(parameterized.getActualTypeArguments())
-                  .anyMatch(TypeBounds::hasFreeVariables)
-              || (parameterized.getOwnerType() != null
-                  && hasFreeVariables(parameterized.getOwnerType()));
-      case GenericArrayType array -> hasFreeVariables(array.getGenericComponentType());
-      case WildcardType wildcard ->
-          Arrays.stream(wildcard.getUpperBounds()).anyMatch(TypeBounds::hasFreeVariables)
-              || Arrays.stream(wildcard.getLowerBounds()).anyMatch(TypeBounds::hasFreeVariables);
-      case null, default -> false;
-    };
+    return !TypeRef.of(type).unresolvedVariables().isEmpty();
   }
 
   // --------------------------------------------------------------------------------------------
@@ -296,17 +272,17 @@ final class TypeBounds {
   static boolean castable(Type from, Type to) {
     Class<?> a = erasure(from);
     Class<?> b = erasure(to);
-    if (a.isArray() || b.isArray()) {
-      return castableArrays(a, b);
+    // An array meets a lone class through the rules below: arrays are final, and every array is an
+    // Object, a Cloneable and a Serializable. Two arrays meet through their components.
+    if (a.isArray() && b.isArray()) {
+      // A primitive component is final and assignable only to itself, which castable() sees.
+      return castable(a.getComponentType(), b.getComponentType());
     }
     if (b.isAssignableFrom(a)) {
       return !provablyDistinct(from, to);
     }
     if (a.isAssignableFrom(b)) {
       return !provablyDistinct(to, from);
-    }
-    if (a.isInterface() && b.isInterface()) {
-      return true;
     }
     if (a.isInterface()) {
       return !Modifier.isFinal(b.getModifiers());
@@ -315,18 +291,6 @@ final class TypeBounds {
       return !Modifier.isFinal(a.getModifiers());
     }
     return false;
-  }
-
-  private static boolean castableArrays(Class<?> a, Class<?> b) {
-    if (a.isArray() && b.isArray()) {
-      Class<?> ac = a.getComponentType();
-      Class<?> bc = b.getComponentType();
-      return ac.isPrimitive() || bc.isPrimitive() ? ac.equals(bc) : castable(ac, bc);
-    }
-    Class<?> other = a.isArray() ? b : a;
-    return Object.class.equals(other)
-        || Cloneable.class.equals(other)
-        || Serializable.class.equals(other);
   }
 
   /**
@@ -340,24 +304,37 @@ final class TypeBounds {
     // castable() asks only once the erasures are related, so the projection always exists.
     Map<TypeVariable<?>, Type> projected =
         TypeBindings.of(sub, (Class<?>) target.getRawType()).orElse(Map.of());
-    TypeVariable<?>[] variables = ((Class<?>) target.getRawType()).getTypeParameters();
-    Type[] arguments = target.getActualTypeArguments();
-    for (int i = 0; i < variables.length; i++) {
-      Type mine = projected.get(variables[i]);
-      if (mine != null && distinctArguments(mine, arguments[i])) {
-        return true;
+    for (ParameterizedType level : levels(target)) {
+      TypeVariable<?>[] variables = ((Class<?>) level.getRawType()).getTypeParameters();
+      Type[] arguments = level.getActualTypeArguments();
+      for (int i = 0; i < variables.length; i++) {
+        Type mine = projected.get(variables[i]);
+        if (mine != null && distinctArguments(mine, arguments[i])) {
+          return true;
+        }
       }
     }
     return false;
   }
 
+  /** A parameterized type and each parameterized owner around it, innermost first. */
+  private static List<ParameterizedType> levels(ParameterizedType type) {
+    List<ParameterizedType> levels = new ArrayList<>();
+    for (Type level = type; level instanceof ParameterizedType parameterized; ) {
+      levels.add(parameterized);
+      level = parameterized.getOwnerType();
+    }
+    return levels;
+  }
+
   /**
-   * Whether two type arguments provably differ (JLS §4.5): two types that are not the same, or a
-   * type outside what a wildcard admits. Two wildcards may always overlap.
+   * Whether two type arguments provably differ (JLS §4.5), as javac's {@code disjointType} decides:
+   * two types that are not the same, a type outside what a wildcard admits, or two wildcards that
+   * admit nothing in common.
    */
   private static boolean distinctArguments(Type a, Type b) {
-    if (a instanceof WildcardType && b instanceof WildcardType) {
-      return false;
+    if (a instanceof WildcardType x && b instanceof WildcardType y) {
+      return distinctWildcards(x, y);
     }
     if (a instanceof WildcardType wildcard) {
       return outside(b, wildcard);
@@ -368,13 +345,30 @@ final class TypeBounds {
     return !TypeUtils.equals(a, b);
   }
 
+  /**
+   * Two wildcards share nothing when their upper bounds cannot be cast to each other, or when one's
+   * lower bound lies outside the other's upper bound. Two lower bounds always meet at Object.
+   */
+  private static boolean distinctWildcards(WildcardType x, WildcardType y) {
+    Type xLower = lowerBound(x);
+    Type yLower = lowerBound(y);
+    if (xLower == null && yLower == null) {
+      return !castable(wildUpperBounds(x).get(0), wildUpperBounds(y).get(0));
+    }
+    if (xLower == null) {
+      return !isSubtype(yLower, wildUpperBounds(x).get(0));
+    }
+    // When y has a lower bound too, its upper bound is Object, which xLower always lies under.
+    return !isSubtype(xLower, wildUpperBounds(y).get(0));
+  }
+
   private static boolean outside(Type type, WildcardType wildcard) {
     if (wildcard.getLowerBounds().length > 0) {
       // javac's wildLowerBound: `? super (? extends X)` has no lower bound, and admits anything.
       Type lower = lowerBound(wildcard);
       return lower != null && !isSubtype(lower, type);
     }
-    return !castable(type, wildcard.getUpperBounds()[0]);
+    return !isSubtype(type, wildUpperBounds(wildcard).get(0));
   }
 
   private static Class<?> erasure(Type type) {
@@ -388,27 +382,20 @@ final class TypeBounds {
   /** One subtyping question, with the pairs already under consideration to cut cycles. */
   private static final class Subtyping {
 
-    private final Set<List<Object>> assumed = new HashSet<>();
-
+    /*
+     * Every step either moves into a smaller part of t, or trades a capture in s for its bound;
+     * a capture's bounds name other captures only in the order the class declares its
+     * variables, so the recursion always ends.
+     */
     boolean isSubtype(Type s, Type t) {
-      if (same(s, t)) {
-        return true;
-      }
-      // A question that comes round again is assumed to hold; any real failure shows elsewhere.
-      if (!assumed.add(List.of(s, t))) {
-        return true;
-      }
       if (t instanceof Capture capture) {
-        return capture.lower != null && isSubtype(s, capture.lower) || viaBounds(s, t);
+        // A capture as the supertype: s lies under it when s lies under its lower bound.
+        return capture.lower != null && isSubtype(s, capture.lower);
       }
       // Free variables never get this far: fits() answers for them before asking.
       return s instanceof Capture capture
           ? anyUpper(capture.upperBounds(), t)
           : isSubtypeOfTarget(s, t);
-    }
-
-    private boolean viaBounds(Type s, Type t) {
-      return s instanceof Capture capture && anyUpper(capture.upperBounds(), t);
     }
 
     private boolean anyUpper(List<Type> bounds, Type t) {
@@ -417,34 +404,29 @@ final class TypeBounds {
           return true;
         }
       }
-      return bounds.isEmpty() && Object.class.equals(t);
+      return false;
     }
 
     /** {@code s} is a class, a parameterized type or an array. */
     private boolean isSubtypeOfTarget(Type s, Type t) {
-      return switch (t) {
-        case Class<?> target when target.isArray() ->
-            isSubtypeOfArray(s, target.getComponentType());
-        case Class<?> target -> target.isAssignableFrom(erasure(s)) && !target.isPrimitive();
-        case GenericArrayType target -> isSubtypeOfArray(s, target.getGenericComponentType());
-        case ParameterizedType target -> isSubtypeOfParameterized(s, target);
-        default -> false;
-      };
+      // t is a class, a parameterized type or an array: captures are answered before this, a
+      // wildcard bound is unwrapped by the caller, and free variables never get this far.
+      if (t instanceof GenericArrayType target) {
+        return isSubtypeOfArray(s, target.getGenericComponentType());
+      }
+      if (t instanceof ParameterizedType target) {
+        return isSubtypeOfParameterized(s, target);
+      }
+      return ((Class<?>) t).isAssignableFrom(erasure(s));
     }
 
     private boolean isSubtypeOfArray(Type s, Type targetComponent) {
       Type component =
-          switch (s) {
-            case Class<?> array when array.isArray() -> array.getComponentType();
-            case GenericArrayType array -> array.getGenericComponentType();
-            default -> null;
-          };
+          s instanceof GenericArrayType array
+              ? array.getGenericComponentType()
+              : erasure(s).getComponentType();
       if (component == null) {
         return false;
-      }
-      if (component instanceof Class<?> c && c.isPrimitive()
-          || targetComponent instanceof Class<?> tc && tc.isPrimitive()) {
-        return component.equals(targetComponent);
       }
       return isSubtype(component, targetComponent);
     }
@@ -474,9 +456,6 @@ final class TypeBounds {
 
     private ParameterizedType capture(ParameterizedType parameterized) {
       Type[] arguments = parameterized.getActualTypeArguments();
-      if (Arrays.stream(arguments).noneMatch(WildcardType.class::isInstance)) {
-        return parameterized;
-      }
       Class<?> raw = (Class<?>) parameterized.getRawType();
       Map<TypeVariable<?>, Type> bindings = TypeBounds.capture(raw.getTypeParameters(), arguments);
       Type[] captured = new Type[arguments.length];
@@ -488,15 +467,16 @@ final class TypeBounds {
 
     /** Type argument containment (JLS §4.5.1). */
     private boolean contains(Type outer, Type inner) {
-      Type candidate = inner instanceof WildcardType wildcard ? new Capture(wildcard) : inner;
+      // inner is never a wildcard: s was captured before it was projected, and a supertype as
+      // declared has no wildcard arguments of its own.
       if (outer instanceof WildcardType wildcard) {
         for (Type upper : wildUpperBounds(wildcard)) {
-          if (!isSubtype(candidate, upper)) {
+          if (!isSubtype(inner, upper)) {
             return false;
           }
         }
         Type lower = lowerBound(wildcard);
-        return lower == null || isSubtype(lower, candidate);
+        return lower == null || isSubtype(lower, inner);
       }
       return same(outer, inner);
     }
@@ -542,11 +522,7 @@ final class TypeBounds {
     private final Type lower;
 
     Capture(WildcardType wildcard) {
-      for (Type bound : wildUpperBounds(wildcard)) {
-        if (!Object.class.equals(bound)) {
-          upper.add(bound);
-        }
-      }
+      upper.addAll(wildUpperBounds(wildcard));
       this.lower = lowerBound(wildcard);
     }
 
