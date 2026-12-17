@@ -6,12 +6,7 @@ hide:
 
 <div class="jw-hero" markdown>
 
-<p class="jw-hero__logo">
-  <img src="assets/logo/glint.svg#only-light" alt="" width="112" height="112">
-  <img src="assets/logo/glint-dark.svg#only-dark" alt="" width="112" height="112">
-</p>
-
-# Specular
+# <img class="jw-hero__mark" src="assets/logo/glint.svg#only-light" alt=""><img class="jw-hero__mark" src="assets/logo/glint-dark.svg#only-dark" alt="">Specular
 
 <p class="jw-hero__tagline">Java generics, resolved. Capture a type with TypeRef, then ask what its fields, methods, and supertypes really are.</p>
 
