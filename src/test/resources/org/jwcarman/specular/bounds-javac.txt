@@ -2,8 +2,106 @@
 # A type that javac rejects must make TypeRef.parameterized throw; one it accepts must not.
 # Regenerate: mvn test -Dtest=BoundsCorpusGeneratorTest -Dspecular.regenerateBounds=true
 # javac crashes on this even alone, so it is left out: Chain<? super Integer, ?, ? extends Number>
+reject ArrayBound<? extends ArrayList<String>>
+accept ArrayBound<? extends Box<?>>
+accept ArrayBound<? extends Cloneable>
+accept ArrayBound<? extends Comparable<?>>
+accept ArrayBound<? extends Comparable<String>>
+accept ArrayBound<? extends Enum<?>>
+reject ArrayBound<? extends Fin>
+accept ArrayBound<? extends Foo<?>>
+reject ArrayBound<? extends Integer>
+reject ArrayBound<? extends List<Integer>>
+accept ArrayBound<? extends List<Integer[]>>
+reject ArrayBound<? extends List<String>>
+reject ArrayBound<? extends List<int[]>>
+accept ArrayBound<? extends Map<Integer, Integer>>
+accept ArrayBound<? extends Map<String, ?>>
+accept ArrayBound<? extends Number>
+reject ArrayBound<? extends Number[]>
+accept ArrayBound<? extends Open>
+accept ArrayBound<? extends RecImpl>
+accept ArrayBound<? extends Runnable>
+reject ArrayBound<? extends String>
+accept ArrayBound<? extends Sub>
+reject ArrayBound<? super ArrayList<String>>
+reject ArrayBound<? super Integer>
+reject ArrayBound<? super Number>
+reject ArrayBound<? super RecImpl>
+reject ArrayBound<? super String>
+reject ArrayBound<? super Sub>
+reject ArrayBound<? super TimeUnit>
+accept ArrayBound<?>
+reject ArrayBound<ArrayList<Integer>>
+reject ArrayBound<ArrayList<String>>
+reject ArrayBound<ArrayList>
+reject ArrayBound<Base<Sub>>
+reject ArrayBound<Base>
+reject ArrayBound<Box<?>>
+reject ArrayBound<Box<Integer>>
+reject ArrayBound<Box>
+reject ArrayBound<Cloneable>
+reject ArrayBound<Collection<Integer>>
+reject ArrayBound<Collection>
+reject ArrayBound<Comparable<Integer>>
+reject ArrayBound<Comparable<Number>>
+reject ArrayBound<Comparable<Object>>
+reject ArrayBound<Comparable<String>>
+reject ArrayBound<Comparable>
+reject ArrayBound<Date>
+reject ArrayBound<Enum<?>>
+reject ArrayBound<Enum>
+reject ArrayBound<Fin>
+reject ArrayBound<Foo<?>>
+reject ArrayBound<Foo<String>>
+reject ArrayBound<Foo>
+reject ArrayBound<HashMap<Number, ? extends Integer>>
+reject ArrayBound<HashMap<Number,Integer>>
+reject ArrayBound<HashMap<String, ?>>
+reject ArrayBound<HashMap>
+reject ArrayBound<IntStream>
+reject ArrayBound<Integer>
+reject ArrayBound<Integer[]>
+reject ArrayBound<List<? extends Number>>
+reject ArrayBound<List<? extends String>>
+reject ArrayBound<List<Integer>>
+accept ArrayBound<List<Integer[]>>
+reject ArrayBound<List<List<String>[]>>
+reject ArrayBound<List<Number>>
+reject ArrayBound<List<String>>
+reject ArrayBound<List<String[]>>
+reject ArrayBound<List<int[]>>
+reject ArrayBound<List<long[]>>
+reject ArrayBound<List>
+reject ArrayBound<Map<Integer, ?>>
+reject ArrayBound<Map<Integer,Integer>>
+reject ArrayBound<Map<Number,Number>>
+reject ArrayBound<Map<Object, Integer>>
+reject ArrayBound<Map>
+reject ArrayBound<Number>
+reject ArrayBound<Number[]>
+reject ArrayBound<Object>
+reject ArrayBound<Object[]>
+reject ArrayBound<Open>
+reject ArrayBound<Rec<RecImpl>>
+reject ArrayBound<Rec>
+reject ArrayBound<RecImpl>
+reject ArrayBound<Runnable>
+reject ArrayBound<Set<Integer>>
+reject ArrayBound<Set>
+reject ArrayBound<StrList>
+reject ArrayBound<Stream<String>>
+reject ArrayBound<Stream>
+reject ArrayBound<String>
+reject ArrayBound<Sub>
+reject ArrayBound<SubSub>
+reject ArrayBound<Thread.State>
+reject ArrayBound<Thread>
+reject ArrayBound<TimeUnit>
+reject ArrayBound<int[]>
 reject Base<? extends ArrayList<String>>
 reject Base<? extends Box<?>>
+accept Base<? extends Cloneable>
 accept Base<? extends Comparable<?>>
 accept Base<? extends Comparable<String>>
 reject Base<? extends Enum<?>>
@@ -11,7 +109,11 @@ reject Base<? extends Fin>
 reject Base<? extends Foo<?>>
 reject Base<? extends Integer>
 accept Base<? extends List<Integer>>
+accept Base<? extends List<Integer[]>>
 accept Base<? extends List<String>>
+accept Base<? extends List<int[]>>
+accept Base<? extends Map<Integer, Integer>>
+accept Base<? extends Map<String, ?>>
 reject Base<? extends Number>
 reject Base<? extends Number[]>
 reject Base<? extends Open>
@@ -35,6 +137,7 @@ reject Base<Base>
 reject Base<Box<?>>
 reject Base<Box<Integer>>
 reject Base<Box>
+reject Base<Cloneable>
 reject Base<Collection<Integer>>
 reject Base<Collection>
 reject Base<Comparable<Integer>>
@@ -49,7 +152,9 @@ reject Base<Fin>
 reject Base<Foo<?>>
 reject Base<Foo<String>>
 reject Base<Foo>
+reject Base<HashMap<Number, ? extends Integer>>
 reject Base<HashMap<Number,Integer>>
+reject Base<HashMap<String, ?>>
 reject Base<HashMap>
 reject Base<IntStream>
 reject Base<Integer>
@@ -57,11 +162,18 @@ reject Base<Integer[]>
 reject Base<List<? extends Number>>
 reject Base<List<? extends String>>
 reject Base<List<Integer>>
+reject Base<List<Integer[]>>
+reject Base<List<List<String>[]>>
 reject Base<List<Number>>
 reject Base<List<String>>
+reject Base<List<String[]>>
+reject Base<List<int[]>>
+reject Base<List<long[]>>
 reject Base<List>
+reject Base<Map<Integer, ?>>
 reject Base<Map<Integer,Integer>>
 reject Base<Map<Number,Number>>
+reject Base<Map<Object, Integer>>
 reject Base<Map>
 reject Base<Number>
 reject Base<Number[]>
@@ -86,6 +198,7 @@ reject Base<TimeUnit>
 reject Base<int[]>
 accept BaseStream<?, ? extends ArrayList<String>>
 accept BaseStream<?, ? extends Box<?>>
+accept BaseStream<?, ? extends Cloneable>
 accept BaseStream<?, ? extends Comparable<?>>
 accept BaseStream<?, ? extends Comparable<String>>
 accept BaseStream<?, ? extends Enum<?>>
@@ -93,7 +206,11 @@ reject BaseStream<?, ? extends Fin>
 accept BaseStream<?, ? extends Foo<?>>
 reject BaseStream<?, ? extends Integer>
 accept BaseStream<?, ? extends List<Integer>>
+accept BaseStream<?, ? extends List<Integer[]>>
 accept BaseStream<?, ? extends List<String>>
+accept BaseStream<?, ? extends List<int[]>>
+accept BaseStream<?, ? extends Map<Integer, Integer>>
+accept BaseStream<?, ? extends Map<String, ?>>
 accept BaseStream<?, ? extends Number>
 reject BaseStream<?, ? extends Number[]>
 accept BaseStream<?, ? extends Open>
@@ -117,6 +234,7 @@ reject BaseStream<?, Base>
 reject BaseStream<?, Box<?>>
 reject BaseStream<?, Box<Integer>>
 reject BaseStream<?, Box>
+reject BaseStream<?, Cloneable>
 reject BaseStream<?, Collection<Integer>>
 reject BaseStream<?, Collection>
 reject BaseStream<?, Comparable<Integer>>
@@ -131,7 +249,9 @@ reject BaseStream<?, Fin>
 reject BaseStream<?, Foo<?>>
 reject BaseStream<?, Foo<String>>
 reject BaseStream<?, Foo>
+reject BaseStream<?, HashMap<Number, ? extends Integer>>
 reject BaseStream<?, HashMap<Number,Integer>>
+reject BaseStream<?, HashMap<String, ?>>
 reject BaseStream<?, HashMap>
 accept BaseStream<?, IntStream>
 reject BaseStream<?, Integer>
@@ -139,11 +259,18 @@ reject BaseStream<?, Integer[]>
 reject BaseStream<?, List<? extends Number>>
 reject BaseStream<?, List<? extends String>>
 reject BaseStream<?, List<Integer>>
+reject BaseStream<?, List<Integer[]>>
+reject BaseStream<?, List<List<String>[]>>
 reject BaseStream<?, List<Number>>
 reject BaseStream<?, List<String>>
+reject BaseStream<?, List<String[]>>
+reject BaseStream<?, List<int[]>>
+reject BaseStream<?, List<long[]>>
 reject BaseStream<?, List>
+reject BaseStream<?, Map<Integer, ?>>
 reject BaseStream<?, Map<Integer,Integer>>
 reject BaseStream<?, Map<Number,Number>>
+reject BaseStream<?, Map<Object, Integer>>
 reject BaseStream<?, Map>
 reject BaseStream<?, Number>
 reject BaseStream<?, Number[]>
@@ -168,6 +295,7 @@ reject BaseStream<?, TimeUnit>
 reject BaseStream<?, int[]>
 accept BaseStream<Integer, ? extends ArrayList<String>>
 accept BaseStream<Integer, ? extends Box<?>>
+accept BaseStream<Integer, ? extends Cloneable>
 accept BaseStream<Integer, ? extends Comparable<?>>
 accept BaseStream<Integer, ? extends Comparable<String>>
 accept BaseStream<Integer, ? extends Enum<?>>
@@ -175,7 +303,11 @@ reject BaseStream<Integer, ? extends Fin>
 accept BaseStream<Integer, ? extends Foo<?>>
 reject BaseStream<Integer, ? extends Integer>
 accept BaseStream<Integer, ? extends List<Integer>>
+accept BaseStream<Integer, ? extends List<Integer[]>>
 accept BaseStream<Integer, ? extends List<String>>
+accept BaseStream<Integer, ? extends List<int[]>>
+accept BaseStream<Integer, ? extends Map<Integer, Integer>>
+accept BaseStream<Integer, ? extends Map<String, ?>>
 accept BaseStream<Integer, ? extends Number>
 reject BaseStream<Integer, ? extends Number[]>
 accept BaseStream<Integer, ? extends Open>
@@ -199,6 +331,7 @@ reject BaseStream<Integer, Base>
 reject BaseStream<Integer, Box<?>>
 reject BaseStream<Integer, Box<Integer>>
 reject BaseStream<Integer, Box>
+reject BaseStream<Integer, Cloneable>
 reject BaseStream<Integer, Collection<Integer>>
 reject BaseStream<Integer, Collection>
 reject BaseStream<Integer, Comparable<Integer>>
@@ -213,7 +346,9 @@ reject BaseStream<Integer, Fin>
 reject BaseStream<Integer, Foo<?>>
 reject BaseStream<Integer, Foo<String>>
 reject BaseStream<Integer, Foo>
+reject BaseStream<Integer, HashMap<Number, ? extends Integer>>
 reject BaseStream<Integer, HashMap<Number,Integer>>
+reject BaseStream<Integer, HashMap<String, ?>>
 reject BaseStream<Integer, HashMap>
 accept BaseStream<Integer, IntStream>
 reject BaseStream<Integer, Integer>
@@ -221,11 +356,18 @@ reject BaseStream<Integer, Integer[]>
 reject BaseStream<Integer, List<? extends Number>>
 reject BaseStream<Integer, List<? extends String>>
 reject BaseStream<Integer, List<Integer>>
+reject BaseStream<Integer, List<Integer[]>>
+reject BaseStream<Integer, List<List<String>[]>>
 reject BaseStream<Integer, List<Number>>
 reject BaseStream<Integer, List<String>>
+reject BaseStream<Integer, List<String[]>>
+reject BaseStream<Integer, List<int[]>>
+reject BaseStream<Integer, List<long[]>>
 reject BaseStream<Integer, List>
+reject BaseStream<Integer, Map<Integer, ?>>
 reject BaseStream<Integer, Map<Integer,Integer>>
 reject BaseStream<Integer, Map<Number,Number>>
+reject BaseStream<Integer, Map<Object, Integer>>
 reject BaseStream<Integer, Map>
 reject BaseStream<Integer, Number>
 reject BaseStream<Integer, Number[]>
@@ -250,6 +392,7 @@ reject BaseStream<Integer, TimeUnit>
 reject BaseStream<Integer, int[]>
 accept BaseStream<String, ? extends ArrayList<String>>
 accept BaseStream<String, ? extends Box<?>>
+accept BaseStream<String, ? extends Cloneable>
 accept BaseStream<String, ? extends Comparable<?>>
 accept BaseStream<String, ? extends Comparable<String>>
 accept BaseStream<String, ? extends Enum<?>>
@@ -257,7 +400,11 @@ reject BaseStream<String, ? extends Fin>
 accept BaseStream<String, ? extends Foo<?>>
 reject BaseStream<String, ? extends Integer>
 accept BaseStream<String, ? extends List<Integer>>
+accept BaseStream<String, ? extends List<Integer[]>>
 accept BaseStream<String, ? extends List<String>>
+accept BaseStream<String, ? extends List<int[]>>
+accept BaseStream<String, ? extends Map<Integer, Integer>>
+accept BaseStream<String, ? extends Map<String, ?>>
 accept BaseStream<String, ? extends Number>
 reject BaseStream<String, ? extends Number[]>
 accept BaseStream<String, ? extends Open>
@@ -281,6 +428,7 @@ reject BaseStream<String, Base>
 reject BaseStream<String, Box<?>>
 reject BaseStream<String, Box<Integer>>
 reject BaseStream<String, Box>
+reject BaseStream<String, Cloneable>
 reject BaseStream<String, Collection<Integer>>
 reject BaseStream<String, Collection>
 reject BaseStream<String, Comparable<Integer>>
@@ -295,7 +443,9 @@ reject BaseStream<String, Fin>
 reject BaseStream<String, Foo<?>>
 reject BaseStream<String, Foo<String>>
 reject BaseStream<String, Foo>
+reject BaseStream<String, HashMap<Number, ? extends Integer>>
 reject BaseStream<String, HashMap<Number,Integer>>
+reject BaseStream<String, HashMap<String, ?>>
 reject BaseStream<String, HashMap>
 reject BaseStream<String, IntStream>
 reject BaseStream<String, Integer>
@@ -303,11 +453,18 @@ reject BaseStream<String, Integer[]>
 reject BaseStream<String, List<? extends Number>>
 reject BaseStream<String, List<? extends String>>
 reject BaseStream<String, List<Integer>>
+reject BaseStream<String, List<Integer[]>>
+reject BaseStream<String, List<List<String>[]>>
 reject BaseStream<String, List<Number>>
 reject BaseStream<String, List<String>>
+reject BaseStream<String, List<String[]>>
+reject BaseStream<String, List<int[]>>
+reject BaseStream<String, List<long[]>>
 reject BaseStream<String, List>
+reject BaseStream<String, Map<Integer, ?>>
 reject BaseStream<String, Map<Integer,Integer>>
 reject BaseStream<String, Map<Number,Number>>
+reject BaseStream<String, Map<Object, Integer>>
 reject BaseStream<String, Map>
 reject BaseStream<String, Number>
 reject BaseStream<String, Number[]>
@@ -332,6 +489,7 @@ reject BaseStream<String, TimeUnit>
 reject BaseStream<String, int[]>
 reject Box<? extends ArrayList<String>>
 reject Box<? extends Box<?>>
+accept Box<? extends Cloneable>
 accept Box<? extends Comparable<?>>
 accept Box<? extends Comparable<String>>
 reject Box<? extends Enum<?>>
@@ -339,7 +497,11 @@ reject Box<? extends Fin>
 reject Box<? extends Foo<?>>
 accept Box<? extends Integer>
 accept Box<? extends List<Integer>>
+accept Box<? extends List<Integer[]>>
 accept Box<? extends List<String>>
+accept Box<? extends List<int[]>>
+accept Box<? extends Map<Integer, Integer>>
+accept Box<? extends Map<String, ?>>
 accept Box<? extends Number>
 reject Box<? extends Number[]>
 reject Box<? extends Open>
@@ -363,6 +525,7 @@ reject Box<Base>
 reject Box<Box<?>>
 reject Box<Box<Integer>>
 reject Box<Box>
+reject Box<Cloneable>
 reject Box<Collection<Integer>>
 reject Box<Collection>
 reject Box<Comparable<Integer>>
@@ -377,7 +540,9 @@ reject Box<Fin>
 reject Box<Foo<?>>
 reject Box<Foo<String>>
 reject Box<Foo>
+reject Box<HashMap<Number, ? extends Integer>>
 reject Box<HashMap<Number,Integer>>
+reject Box<HashMap<String, ?>>
 reject Box<HashMap>
 reject Box<IntStream>
 accept Box<Integer>
@@ -385,11 +550,18 @@ reject Box<Integer[]>
 reject Box<List<? extends Number>>
 reject Box<List<? extends String>>
 reject Box<List<Integer>>
+reject Box<List<Integer[]>>
+reject Box<List<List<String>[]>>
 reject Box<List<Number>>
 reject Box<List<String>>
+reject Box<List<String[]>>
+reject Box<List<int[]>>
+reject Box<List<long[]>>
 reject Box<List>
+reject Box<Map<Integer, ?>>
 reject Box<Map<Integer,Integer>>
 reject Box<Map<Number,Number>>
+reject Box<Map<Object, Integer>>
 reject Box<Map>
 accept Box<Number>
 reject Box<Number[]>
@@ -627,10 +799,109 @@ accept Chain<Object, Object, ?>
 accept Chain<Object, Object, Integer>
 accept Chain<Object, Object, Number>
 accept Chain<Object, Object, Object>
+accept CloneableBound<? extends ArrayList<String>>
+accept CloneableBound<? extends Box<?>>
+accept CloneableBound<? extends Cloneable>
+accept CloneableBound<? extends Comparable<?>>
+accept CloneableBound<? extends Comparable<String>>
+accept CloneableBound<? extends Enum<?>>
+reject CloneableBound<? extends Fin>
+accept CloneableBound<? extends Foo<?>>
+reject CloneableBound<? extends Integer>
+accept CloneableBound<? extends List<Integer>>
+accept CloneableBound<? extends List<Integer[]>>
+accept CloneableBound<? extends List<String>>
+accept CloneableBound<? extends List<int[]>>
+accept CloneableBound<? extends Map<Integer, Integer>>
+accept CloneableBound<? extends Map<String, ?>>
+accept CloneableBound<? extends Number>
+accept CloneableBound<? extends Number[]>
+accept CloneableBound<? extends Open>
+accept CloneableBound<? extends RecImpl>
+accept CloneableBound<? extends Runnable>
+reject CloneableBound<? extends String>
+accept CloneableBound<? extends Sub>
+accept CloneableBound<? super ArrayList<String>>
+reject CloneableBound<? super Integer>
+reject CloneableBound<? super Number>
+reject CloneableBound<? super RecImpl>
+reject CloneableBound<? super String>
+reject CloneableBound<? super Sub>
+reject CloneableBound<? super TimeUnit>
+accept CloneableBound<?>
+accept CloneableBound<ArrayList<Integer>>
+accept CloneableBound<ArrayList<String>>
+accept CloneableBound<ArrayList>
+reject CloneableBound<Base<Sub>>
+reject CloneableBound<Base>
+reject CloneableBound<Box<?>>
+reject CloneableBound<Box<Integer>>
+reject CloneableBound<Box>
+accept CloneableBound<Cloneable>
+reject CloneableBound<Collection<Integer>>
+reject CloneableBound<Collection>
+reject CloneableBound<Comparable<Integer>>
+reject CloneableBound<Comparable<Number>>
+reject CloneableBound<Comparable<Object>>
+reject CloneableBound<Comparable<String>>
+reject CloneableBound<Comparable>
+accept CloneableBound<Date>
+reject CloneableBound<Enum<?>>
+reject CloneableBound<Enum>
+reject CloneableBound<Fin>
+reject CloneableBound<Foo<?>>
+reject CloneableBound<Foo<String>>
+reject CloneableBound<Foo>
+accept CloneableBound<HashMap<Number, ? extends Integer>>
+accept CloneableBound<HashMap<Number,Integer>>
+accept CloneableBound<HashMap<String, ?>>
+accept CloneableBound<HashMap>
+reject CloneableBound<IntStream>
+reject CloneableBound<Integer>
+accept CloneableBound<Integer[]>
+reject CloneableBound<List<? extends Number>>
+reject CloneableBound<List<? extends String>>
+reject CloneableBound<List<Integer>>
+reject CloneableBound<List<Integer[]>>
+reject CloneableBound<List<List<String>[]>>
+reject CloneableBound<List<Number>>
+reject CloneableBound<List<String>>
+reject CloneableBound<List<String[]>>
+reject CloneableBound<List<int[]>>
+reject CloneableBound<List<long[]>>
+reject CloneableBound<List>
+reject CloneableBound<Map<Integer, ?>>
+reject CloneableBound<Map<Integer,Integer>>
+reject CloneableBound<Map<Number,Number>>
+reject CloneableBound<Map<Object, Integer>>
+reject CloneableBound<Map>
+reject CloneableBound<Number>
+accept CloneableBound<Number[]>
+reject CloneableBound<Object>
+accept CloneableBound<Object[]>
+reject CloneableBound<Open>
+reject CloneableBound<Rec<RecImpl>>
+reject CloneableBound<Rec>
+reject CloneableBound<RecImpl>
+reject CloneableBound<Runnable>
+reject CloneableBound<Set<Integer>>
+reject CloneableBound<Set>
+accept CloneableBound<StrList>
+reject CloneableBound<Stream<String>>
+reject CloneableBound<Stream>
+reject CloneableBound<String>
+reject CloneableBound<Sub>
+reject CloneableBound<SubSub>
+reject CloneableBound<Thread.State>
+reject CloneableBound<Thread>
+reject CloneableBound<TimeUnit>
+accept CloneableBound<int[]>
 reject EnumMap<? extends ArrayList<String>, ?>
 reject EnumMap<? extends ArrayList<String>, String>
 reject EnumMap<? extends Box<?>, ?>
 reject EnumMap<? extends Box<?>, String>
+accept EnumMap<? extends Cloneable, ?>
+accept EnumMap<? extends Cloneable, String>
 accept EnumMap<? extends Comparable<?>, ?>
 accept EnumMap<? extends Comparable<?>, String>
 accept EnumMap<? extends Comparable<String>, ?>
@@ -645,8 +916,16 @@ reject EnumMap<? extends Integer, ?>
 reject EnumMap<? extends Integer, String>
 accept EnumMap<? extends List<Integer>, ?>
 accept EnumMap<? extends List<Integer>, String>
+accept EnumMap<? extends List<Integer[]>, ?>
+accept EnumMap<? extends List<Integer[]>, String>
 accept EnumMap<? extends List<String>, ?>
 accept EnumMap<? extends List<String>, String>
+accept EnumMap<? extends List<int[]>, ?>
+accept EnumMap<? extends List<int[]>, String>
+accept EnumMap<? extends Map<Integer, Integer>, ?>
+accept EnumMap<? extends Map<Integer, Integer>, String>
+accept EnumMap<? extends Map<String, ?>, ?>
+accept EnumMap<? extends Map<String, ?>, String>
 reject EnumMap<? extends Number, ?>
 reject EnumMap<? extends Number, String>
 reject EnumMap<? extends Number[], ?>
@@ -693,6 +972,8 @@ reject EnumMap<Box<?>, ?>
 reject EnumMap<Box<?>, String>
 reject EnumMap<Box<Integer>, ?>
 reject EnumMap<Box<Integer>, String>
+reject EnumMap<Cloneable, ?>
+reject EnumMap<Cloneable, String>
 reject EnumMap<Collection, ?>
 reject EnumMap<Collection, String>
 reject EnumMap<Collection<Integer>, ?>
@@ -723,8 +1004,12 @@ reject EnumMap<Foo<String>, ?>
 reject EnumMap<Foo<String>, String>
 reject EnumMap<HashMap, ?>
 reject EnumMap<HashMap, String>
+reject EnumMap<HashMap<Number, ? extends Integer>, ?>
+reject EnumMap<HashMap<Number, ? extends Integer>, String>
 reject EnumMap<HashMap<Number,Integer>, ?>
 reject EnumMap<HashMap<Number,Integer>, String>
+reject EnumMap<HashMap<String, ?>, ?>
+reject EnumMap<HashMap<String, ?>, String>
 reject EnumMap<IntStream, ?>
 reject EnumMap<IntStream, String>
 reject EnumMap<Integer, ?>
@@ -739,16 +1024,30 @@ reject EnumMap<List<? extends String>, ?>
 reject EnumMap<List<? extends String>, String>
 reject EnumMap<List<Integer>, ?>
 reject EnumMap<List<Integer>, String>
+reject EnumMap<List<Integer[]>, ?>
+reject EnumMap<List<Integer[]>, String>
+reject EnumMap<List<List<String>[]>, ?>
+reject EnumMap<List<List<String>[]>, String>
 reject EnumMap<List<Number>, ?>
 reject EnumMap<List<Number>, String>
 reject EnumMap<List<String>, ?>
 reject EnumMap<List<String>, String>
+reject EnumMap<List<String[]>, ?>
+reject EnumMap<List<String[]>, String>
+reject EnumMap<List<int[]>, ?>
+reject EnumMap<List<int[]>, String>
+reject EnumMap<List<long[]>, ?>
+reject EnumMap<List<long[]>, String>
 reject EnumMap<Map, ?>
 reject EnumMap<Map, String>
+reject EnumMap<Map<Integer, ?>, ?>
+reject EnumMap<Map<Integer, ?>, String>
 reject EnumMap<Map<Integer,Integer>, ?>
 reject EnumMap<Map<Integer,Integer>, String>
 reject EnumMap<Map<Number,Number>, ?>
 reject EnumMap<Map<Number,Number>, String>
+reject EnumMap<Map<Object, Integer>, ?>
+reject EnumMap<Map<Object, Integer>, String>
 reject EnumMap<Number, ?>
 reject EnumMap<Number, String>
 reject EnumMap<Number[], ?>
@@ -793,6 +1092,7 @@ reject EnumMap<int[], ?>
 reject EnumMap<int[], String>
 reject EnumSet<? extends ArrayList<String>>
 reject EnumSet<? extends Box<?>>
+accept EnumSet<? extends Cloneable>
 accept EnumSet<? extends Comparable<?>>
 accept EnumSet<? extends Comparable<String>>
 accept EnumSet<? extends Enum<?>>
@@ -800,7 +1100,11 @@ reject EnumSet<? extends Fin>
 reject EnumSet<? extends Foo<?>>
 reject EnumSet<? extends Integer>
 accept EnumSet<? extends List<Integer>>
+accept EnumSet<? extends List<Integer[]>>
 accept EnumSet<? extends List<String>>
+accept EnumSet<? extends List<int[]>>
+accept EnumSet<? extends Map<Integer, Integer>>
+accept EnumSet<? extends Map<String, ?>>
 reject EnumSet<? extends Number>
 reject EnumSet<? extends Number[]>
 reject EnumSet<? extends Open>
@@ -824,6 +1128,7 @@ reject EnumSet<Base>
 reject EnumSet<Box<?>>
 reject EnumSet<Box<Integer>>
 reject EnumSet<Box>
+reject EnumSet<Cloneable>
 reject EnumSet<Collection<Integer>>
 reject EnumSet<Collection>
 reject EnumSet<Comparable<Integer>>
@@ -838,7 +1143,9 @@ reject EnumSet<Fin>
 reject EnumSet<Foo<?>>
 reject EnumSet<Foo<String>>
 reject EnumSet<Foo>
+reject EnumSet<HashMap<Number, ? extends Integer>>
 reject EnumSet<HashMap<Number,Integer>>
+reject EnumSet<HashMap<String, ?>>
 reject EnumSet<HashMap>
 reject EnumSet<IntStream>
 reject EnumSet<Integer>
@@ -846,11 +1153,18 @@ reject EnumSet<Integer[]>
 reject EnumSet<List<? extends Number>>
 reject EnumSet<List<? extends String>>
 reject EnumSet<List<Integer>>
+reject EnumSet<List<Integer[]>>
+reject EnumSet<List<List<String>[]>>
 reject EnumSet<List<Number>>
 reject EnumSet<List<String>>
+reject EnumSet<List<String[]>>
+reject EnumSet<List<int[]>>
+reject EnumSet<List<long[]>>
 reject EnumSet<List>
+reject EnumSet<Map<Integer, ?>>
 reject EnumSet<Map<Integer,Integer>>
 reject EnumSet<Map<Number,Number>>
+reject EnumSet<Map<Object, Integer>>
 reject EnumSet<Map>
 reject EnumSet<Number>
 reject EnumSet<Number[]>
@@ -1199,6 +1513,7 @@ reject Ext<String, Set<Integer>>
 reject Ext<String, String>
 accept Foo<? extends ArrayList<String>>
 accept Foo<? extends Box<?>>
+accept Foo<? extends Cloneable>
 accept Foo<? extends Comparable<?>>
 accept Foo<? extends Comparable<String>>
 accept Foo<? extends Enum<?>>
@@ -1206,7 +1521,11 @@ accept Foo<? extends Fin>
 accept Foo<? extends Foo<?>>
 accept Foo<? extends Integer>
 accept Foo<? extends List<Integer>>
+accept Foo<? extends List<Integer[]>>
 accept Foo<? extends List<String>>
+accept Foo<? extends List<int[]>>
+accept Foo<? extends Map<Integer, Integer>>
+accept Foo<? extends Map<String, ?>>
 accept Foo<? extends Number>
 accept Foo<? extends Number[]>
 accept Foo<? extends Open>
@@ -1230,6 +1549,7 @@ accept Foo<Base>
 accept Foo<Box<?>>
 accept Foo<Box<Integer>>
 accept Foo<Box>
+accept Foo<Cloneable>
 accept Foo<Collection<Integer>>
 accept Foo<Collection>
 accept Foo<Comparable<Integer>>
@@ -1244,7 +1564,9 @@ accept Foo<Fin>
 accept Foo<Foo<?>>
 accept Foo<Foo<String>>
 accept Foo<Foo>
+accept Foo<HashMap<Number, ? extends Integer>>
 accept Foo<HashMap<Number,Integer>>
+accept Foo<HashMap<String, ?>>
 accept Foo<HashMap>
 accept Foo<IntStream>
 accept Foo<Integer>
@@ -1252,11 +1574,18 @@ accept Foo<Integer[]>
 accept Foo<List<? extends Number>>
 accept Foo<List<? extends String>>
 accept Foo<List<Integer>>
+accept Foo<List<Integer[]>>
+accept Foo<List<List<String>[]>>
 accept Foo<List<Number>>
 accept Foo<List<String>>
+accept Foo<List<String[]>>
+accept Foo<List<int[]>>
+accept Foo<List<long[]>>
 accept Foo<List>
+accept Foo<Map<Integer, ?>>
 accept Foo<Map<Integer,Integer>>
 accept Foo<Map<Number,Number>>
+accept Foo<Map<Object, Integer>>
 accept Foo<Map>
 accept Foo<Number>
 accept Foo<Number[]>
@@ -1279,8 +1608,106 @@ accept Foo<Thread.State>
 accept Foo<Thread>
 accept Foo<TimeUnit>
 accept Foo<int[]>
+reject GenericArrayBound<? extends ArrayList<String>>
+accept GenericArrayBound<? extends Box<?>>
+accept GenericArrayBound<? extends Cloneable>
+accept GenericArrayBound<? extends Comparable<?>>
+accept GenericArrayBound<? extends Comparable<String>>
+accept GenericArrayBound<? extends Enum<?>>
+reject GenericArrayBound<? extends Fin>
+accept GenericArrayBound<? extends Foo<?>>
+reject GenericArrayBound<? extends Integer>
+reject GenericArrayBound<? extends List<Integer>>
+reject GenericArrayBound<? extends List<Integer[]>>
+reject GenericArrayBound<? extends List<String>>
+reject GenericArrayBound<? extends List<int[]>>
+accept GenericArrayBound<? extends Map<Integer, Integer>>
+accept GenericArrayBound<? extends Map<String, ?>>
+accept GenericArrayBound<? extends Number>
+reject GenericArrayBound<? extends Number[]>
+accept GenericArrayBound<? extends Open>
+accept GenericArrayBound<? extends RecImpl>
+accept GenericArrayBound<? extends Runnable>
+reject GenericArrayBound<? extends String>
+accept GenericArrayBound<? extends Sub>
+reject GenericArrayBound<? super ArrayList<String>>
+reject GenericArrayBound<? super Integer>
+reject GenericArrayBound<? super Number>
+reject GenericArrayBound<? super RecImpl>
+reject GenericArrayBound<? super String>
+reject GenericArrayBound<? super Sub>
+reject GenericArrayBound<? super TimeUnit>
+accept GenericArrayBound<?>
+reject GenericArrayBound<ArrayList<Integer>>
+reject GenericArrayBound<ArrayList<String>>
+reject GenericArrayBound<ArrayList>
+reject GenericArrayBound<Base<Sub>>
+reject GenericArrayBound<Base>
+reject GenericArrayBound<Box<?>>
+reject GenericArrayBound<Box<Integer>>
+reject GenericArrayBound<Box>
+reject GenericArrayBound<Cloneable>
+reject GenericArrayBound<Collection<Integer>>
+reject GenericArrayBound<Collection>
+reject GenericArrayBound<Comparable<Integer>>
+reject GenericArrayBound<Comparable<Number>>
+reject GenericArrayBound<Comparable<Object>>
+reject GenericArrayBound<Comparable<String>>
+reject GenericArrayBound<Comparable>
+reject GenericArrayBound<Date>
+reject GenericArrayBound<Enum<?>>
+reject GenericArrayBound<Enum>
+reject GenericArrayBound<Fin>
+reject GenericArrayBound<Foo<?>>
+reject GenericArrayBound<Foo<String>>
+reject GenericArrayBound<Foo>
+reject GenericArrayBound<HashMap<Number, ? extends Integer>>
+reject GenericArrayBound<HashMap<Number,Integer>>
+reject GenericArrayBound<HashMap<String, ?>>
+reject GenericArrayBound<HashMap>
+reject GenericArrayBound<IntStream>
+reject GenericArrayBound<Integer>
+reject GenericArrayBound<Integer[]>
+reject GenericArrayBound<List<? extends Number>>
+reject GenericArrayBound<List<? extends String>>
+reject GenericArrayBound<List<Integer>>
+reject GenericArrayBound<List<Integer[]>>
+accept GenericArrayBound<List<List<String>[]>>
+reject GenericArrayBound<List<Number>>
+reject GenericArrayBound<List<String>>
+reject GenericArrayBound<List<String[]>>
+reject GenericArrayBound<List<int[]>>
+reject GenericArrayBound<List<long[]>>
+reject GenericArrayBound<List>
+reject GenericArrayBound<Map<Integer, ?>>
+reject GenericArrayBound<Map<Integer,Integer>>
+reject GenericArrayBound<Map<Number,Number>>
+reject GenericArrayBound<Map<Object, Integer>>
+reject GenericArrayBound<Map>
+reject GenericArrayBound<Number>
+reject GenericArrayBound<Number[]>
+reject GenericArrayBound<Object>
+reject GenericArrayBound<Object[]>
+reject GenericArrayBound<Open>
+reject GenericArrayBound<Rec<RecImpl>>
+reject GenericArrayBound<Rec>
+reject GenericArrayBound<RecImpl>
+reject GenericArrayBound<Runnable>
+reject GenericArrayBound<Set<Integer>>
+reject GenericArrayBound<Set>
+reject GenericArrayBound<StrList>
+reject GenericArrayBound<Stream<String>>
+reject GenericArrayBound<Stream>
+reject GenericArrayBound<String>
+reject GenericArrayBound<Sub>
+reject GenericArrayBound<SubSub>
+reject GenericArrayBound<Thread.State>
+reject GenericArrayBound<Thread>
+reject GenericArrayBound<TimeUnit>
+reject GenericArrayBound<int[]>
 accept Ifc<? extends ArrayList<String>>
 accept Ifc<? extends Box<?>>
+accept Ifc<? extends Cloneable>
 accept Ifc<? extends Comparable<?>>
 accept Ifc<? extends Comparable<String>>
 accept Ifc<? extends Enum<?>>
@@ -1288,7 +1715,11 @@ reject Ifc<? extends Fin>
 accept Ifc<? extends Foo<?>>
 reject Ifc<? extends Integer>
 accept Ifc<? extends List<Integer>>
+accept Ifc<? extends List<Integer[]>>
 accept Ifc<? extends List<String>>
+accept Ifc<? extends List<int[]>>
+accept Ifc<? extends Map<Integer, Integer>>
+accept Ifc<? extends Map<String, ?>>
 accept Ifc<? extends Number>
 reject Ifc<? extends Number[]>
 accept Ifc<? extends Open>
@@ -1312,6 +1743,7 @@ reject Ifc<Base>
 reject Ifc<Box<?>>
 reject Ifc<Box<Integer>>
 reject Ifc<Box>
+reject Ifc<Cloneable>
 reject Ifc<Collection<Integer>>
 reject Ifc<Collection>
 reject Ifc<Comparable<Integer>>
@@ -1326,7 +1758,9 @@ reject Ifc<Fin>
 reject Ifc<Foo<?>>
 reject Ifc<Foo<String>>
 reject Ifc<Foo>
+reject Ifc<HashMap<Number, ? extends Integer>>
 reject Ifc<HashMap<Number,Integer>>
+reject Ifc<HashMap<String, ?>>
 reject Ifc<HashMap>
 reject Ifc<IntStream>
 reject Ifc<Integer>
@@ -1334,11 +1768,18 @@ reject Ifc<Integer[]>
 reject Ifc<List<? extends Number>>
 reject Ifc<List<? extends String>>
 reject Ifc<List<Integer>>
+reject Ifc<List<Integer[]>>
+reject Ifc<List<List<String>[]>>
 reject Ifc<List<Number>>
 reject Ifc<List<String>>
+reject Ifc<List<String[]>>
+reject Ifc<List<int[]>>
+reject Ifc<List<long[]>>
 reject Ifc<List>
+reject Ifc<Map<Integer, ?>>
 reject Ifc<Map<Integer,Integer>>
 reject Ifc<Map<Number,Number>>
+reject Ifc<Map<Object, Integer>>
 reject Ifc<Map>
 reject Ifc<Number>
 reject Ifc<Number[]>
@@ -1363,6 +1804,7 @@ reject Ifc<TimeUnit>
 reject Ifc<int[]>
 accept LS<? extends ArrayList<String>>
 accept LS<? extends Box<?>>
+accept LS<? extends Cloneable>
 accept LS<? extends Comparable<?>>
 accept LS<? extends Comparable<String>>
 accept LS<? extends Enum<?>>
@@ -1370,7 +1812,11 @@ reject LS<? extends Fin>
 accept LS<? extends Foo<?>>
 reject LS<? extends Integer>
 reject LS<? extends List<Integer>>
+reject LS<? extends List<Integer[]>>
 accept LS<? extends List<String>>
+reject LS<? extends List<int[]>>
+accept LS<? extends Map<Integer, Integer>>
+accept LS<? extends Map<String, ?>>
 accept LS<? extends Number>
 reject LS<? extends Number[]>
 accept LS<? extends Open>
@@ -1394,6 +1840,7 @@ reject LS<Base>
 reject LS<Box<?>>
 reject LS<Box<Integer>>
 reject LS<Box>
+reject LS<Cloneable>
 reject LS<Collection<Integer>>
 reject LS<Collection>
 reject LS<Comparable<Integer>>
@@ -1408,7 +1855,9 @@ reject LS<Fin>
 reject LS<Foo<?>>
 reject LS<Foo<String>>
 reject LS<Foo>
+reject LS<HashMap<Number, ? extends Integer>>
 reject LS<HashMap<Number,Integer>>
+reject LS<HashMap<String, ?>>
 reject LS<HashMap>
 reject LS<IntStream>
 reject LS<Integer>
@@ -1416,11 +1865,18 @@ reject LS<Integer[]>
 reject LS<List<? extends Number>>
 reject LS<List<? extends String>>
 reject LS<List<Integer>>
+reject LS<List<Integer[]>>
+reject LS<List<List<String>[]>>
 reject LS<List<Number>>
 accept LS<List<String>>
+reject LS<List<String[]>>
+reject LS<List<int[]>>
+reject LS<List<long[]>>
 reject LS<List>
+reject LS<Map<Integer, ?>>
 reject LS<Map<Integer,Integer>>
 reject LS<Map<Number,Number>>
+reject LS<Map<Object, Integer>>
 reject LS<Map>
 reject LS<Number>
 reject LS<Number[]>
@@ -1767,6 +2223,103 @@ reject Lst<String, Number>
 reject Lst<String, Object>
 reject Lst<String, Set<Integer>>
 reject Lst<String, String>
+accept MapBound<? extends ArrayList<String>>
+accept MapBound<? extends Box<?>>
+accept MapBound<? extends Cloneable>
+accept MapBound<? extends Comparable<?>>
+accept MapBound<? extends Comparable<String>>
+accept MapBound<? extends Enum<?>>
+reject MapBound<? extends Fin>
+accept MapBound<? extends Foo<?>>
+reject MapBound<? extends Integer>
+accept MapBound<? extends List<Integer>>
+accept MapBound<? extends List<Integer[]>>
+accept MapBound<? extends List<String>>
+accept MapBound<? extends List<int[]>>
+reject MapBound<? extends Map<Integer, Integer>>
+accept MapBound<? extends Map<String, ?>>
+accept MapBound<? extends Number>
+reject MapBound<? extends Number[]>
+accept MapBound<? extends Open>
+accept MapBound<? extends RecImpl>
+accept MapBound<? extends Runnable>
+reject MapBound<? extends String>
+accept MapBound<? extends Sub>
+reject MapBound<? super ArrayList<String>>
+reject MapBound<? super Integer>
+reject MapBound<? super Number>
+reject MapBound<? super RecImpl>
+reject MapBound<? super String>
+reject MapBound<? super Sub>
+reject MapBound<? super TimeUnit>
+accept MapBound<?>
+reject MapBound<ArrayList<Integer>>
+reject MapBound<ArrayList<String>>
+reject MapBound<ArrayList>
+reject MapBound<Base<Sub>>
+reject MapBound<Base>
+reject MapBound<Box<?>>
+reject MapBound<Box<Integer>>
+reject MapBound<Box>
+reject MapBound<Cloneable>
+reject MapBound<Collection<Integer>>
+reject MapBound<Collection>
+reject MapBound<Comparable<Integer>>
+reject MapBound<Comparable<Number>>
+reject MapBound<Comparable<Object>>
+reject MapBound<Comparable<String>>
+reject MapBound<Comparable>
+reject MapBound<Date>
+reject MapBound<Enum<?>>
+reject MapBound<Enum>
+reject MapBound<Fin>
+reject MapBound<Foo<?>>
+reject MapBound<Foo<String>>
+reject MapBound<Foo>
+reject MapBound<HashMap<Number, ? extends Integer>>
+reject MapBound<HashMap<Number,Integer>>
+accept MapBound<HashMap<String, ?>>
+reject MapBound<HashMap>
+reject MapBound<IntStream>
+reject MapBound<Integer>
+reject MapBound<Integer[]>
+reject MapBound<List<? extends Number>>
+reject MapBound<List<? extends String>>
+reject MapBound<List<Integer>>
+reject MapBound<List<Integer[]>>
+reject MapBound<List<List<String>[]>>
+reject MapBound<List<Number>>
+reject MapBound<List<String>>
+reject MapBound<List<String[]>>
+reject MapBound<List<int[]>>
+reject MapBound<List<long[]>>
+reject MapBound<List>
+reject MapBound<Map<Integer, ?>>
+reject MapBound<Map<Integer,Integer>>
+reject MapBound<Map<Number,Number>>
+reject MapBound<Map<Object, Integer>>
+reject MapBound<Map>
+reject MapBound<Number>
+reject MapBound<Number[]>
+reject MapBound<Object>
+reject MapBound<Object[]>
+reject MapBound<Open>
+reject MapBound<Rec<RecImpl>>
+reject MapBound<Rec>
+reject MapBound<RecImpl>
+reject MapBound<Runnable>
+reject MapBound<Set<Integer>>
+reject MapBound<Set>
+reject MapBound<StrList>
+reject MapBound<Stream<String>>
+reject MapBound<Stream>
+reject MapBound<String>
+reject MapBound<Sub>
+reject MapBound<SubSub>
+reject MapBound<Thread.State>
+reject MapBound<Thread>
+reject MapBound<TimeUnit>
+reject MapBound<int[]>
 reject Mp<? extends Integer, ? extends Integer>
 accept Mp<? extends Integer, ? extends Number>
 reject Mp<? extends Integer, ? super Integer>
@@ -2093,6 +2646,7 @@ reject Mp<String, Set<Integer>>
 reject Mp<String, String>
 reject Multi<? extends ArrayList<String>>
 reject Multi<? extends Box<?>>
+accept Multi<? extends Cloneable>
 accept Multi<? extends Comparable<?>>
 accept Multi<? extends Comparable<String>>
 reject Multi<? extends Enum<?>>
@@ -2100,7 +2654,11 @@ reject Multi<? extends Fin>
 reject Multi<? extends Foo<?>>
 accept Multi<? extends Integer>
 accept Multi<? extends List<Integer>>
+accept Multi<? extends List<Integer[]>>
 accept Multi<? extends List<String>>
+accept Multi<? extends List<int[]>>
+accept Multi<? extends Map<Integer, Integer>>
+accept Multi<? extends Map<String, ?>>
 accept Multi<? extends Number>
 reject Multi<? extends Number[]>
 reject Multi<? extends Open>
@@ -2124,6 +2682,7 @@ reject Multi<Base>
 reject Multi<Box<?>>
 reject Multi<Box<Integer>>
 reject Multi<Box>
+reject Multi<Cloneable>
 reject Multi<Collection<Integer>>
 reject Multi<Collection>
 reject Multi<Comparable<Integer>>
@@ -2138,7 +2697,9 @@ reject Multi<Fin>
 reject Multi<Foo<?>>
 reject Multi<Foo<String>>
 reject Multi<Foo>
+reject Multi<HashMap<Number, ? extends Integer>>
 reject Multi<HashMap<Number,Integer>>
+reject Multi<HashMap<String, ?>>
 reject Multi<HashMap>
 reject Multi<IntStream>
 accept Multi<Integer>
@@ -2146,11 +2707,18 @@ reject Multi<Integer[]>
 reject Multi<List<? extends Number>>
 reject Multi<List<? extends String>>
 reject Multi<List<Integer>>
+reject Multi<List<Integer[]>>
+reject Multi<List<List<String>[]>>
 reject Multi<List<Number>>
 reject Multi<List<String>>
+reject Multi<List<String[]>>
+reject Multi<List<int[]>>
+reject Multi<List<long[]>>
 reject Multi<List>
+reject Multi<Map<Integer, ?>>
 reject Multi<Map<Integer,Integer>>
 reject Multi<Map<Number,Number>>
+reject Multi<Map<Object, Integer>>
 reject Multi<Map>
 reject Multi<Number>
 reject Multi<Number[]>
@@ -2175,6 +2743,7 @@ reject Multi<TimeUnit>
 reject Multi<int[]>
 accept NBox<? extends ArrayList<String>>
 accept NBox<? extends Box<?>>
+accept NBox<? extends Cloneable>
 accept NBox<? extends Comparable<?>>
 reject NBox<? extends Comparable<String>>
 accept NBox<? extends Enum<?>>
@@ -2182,7 +2751,11 @@ reject NBox<? extends Fin>
 accept NBox<? extends Foo<?>>
 accept NBox<? extends Integer>
 accept NBox<? extends List<Integer>>
+accept NBox<? extends List<Integer[]>>
 accept NBox<? extends List<String>>
+accept NBox<? extends List<int[]>>
+accept NBox<? extends Map<Integer, Integer>>
+accept NBox<? extends Map<String, ?>>
 accept NBox<? extends Number>
 reject NBox<? extends Number[]>
 accept NBox<? extends Open>
@@ -2206,6 +2779,7 @@ reject NBox<Base>
 reject NBox<Box<?>>
 accept NBox<Box<Integer>>
 reject NBox<Box>
+reject NBox<Cloneable>
 reject NBox<Collection<Integer>>
 reject NBox<Collection>
 reject NBox<Comparable<Integer>>
@@ -2220,7 +2794,9 @@ reject NBox<Fin>
 reject NBox<Foo<?>>
 accept NBox<Foo<String>>
 reject NBox<Foo>
+reject NBox<HashMap<Number, ? extends Integer>>
 reject NBox<HashMap<Number,Integer>>
+reject NBox<HashMap<String, ?>>
 reject NBox<HashMap>
 reject NBox<IntStream>
 accept NBox<Integer>
@@ -2228,11 +2804,18 @@ reject NBox<Integer[]>
 reject NBox<List<? extends Number>>
 reject NBox<List<? extends String>>
 reject NBox<List<Integer>>
+reject NBox<List<Integer[]>>
+reject NBox<List<List<String>[]>>
 reject NBox<List<Number>>
 reject NBox<List<String>>
+reject NBox<List<String[]>>
+reject NBox<List<int[]>>
+reject NBox<List<long[]>>
 reject NBox<List>
+reject NBox<Map<Integer, ?>>
 reject NBox<Map<Integer,Integer>>
 reject NBox<Map<Number,Number>>
+reject NBox<Map<Object, Integer>>
 reject NBox<Map>
 reject NBox<Number>
 reject NBox<Number[]>
@@ -2257,6 +2840,7 @@ accept NBox<TimeUnit>
 reject NBox<int[]>
 accept Node<? extends ArrayList<String>>
 accept Node<? extends Box<?>>
+accept Node<? extends Cloneable>
 accept Node<? extends Comparable<?>>
 accept Node<? extends Comparable<String>>
 accept Node<? extends Enum<?>>
@@ -2264,7 +2848,11 @@ reject Node<? extends Fin>
 accept Node<? extends Foo<?>>
 accept Node<? extends Integer>
 accept Node<? extends List<Integer>>
+accept Node<? extends List<Integer[]>>
 accept Node<? extends List<String>>
+accept Node<? extends List<int[]>>
+accept Node<? extends Map<Integer, Integer>>
+accept Node<? extends Map<String, ?>>
 accept Node<? extends Number>
 reject Node<? extends Number[]>
 accept Node<? extends Open>
@@ -2288,6 +2876,7 @@ reject Node<Base>
 reject Node<Box<?>>
 accept Node<Box<Integer>>
 reject Node<Box>
+reject Node<Cloneable>
 reject Node<Collection<Integer>>
 reject Node<Collection>
 reject Node<Comparable<Integer>>
@@ -2302,7 +2891,9 @@ reject Node<Fin>
 reject Node<Foo<?>>
 accept Node<Foo<String>>
 reject Node<Foo>
+reject Node<HashMap<Number, ? extends Integer>>
 reject Node<HashMap<Number,Integer>>
+reject Node<HashMap<String, ?>>
 reject Node<HashMap>
 reject Node<IntStream>
 accept Node<Integer>
@@ -2310,11 +2901,18 @@ reject Node<Integer[]>
 reject Node<List<? extends Number>>
 reject Node<List<? extends String>>
 reject Node<List<Integer>>
+reject Node<List<Integer[]>>
+reject Node<List<List<String>[]>>
 reject Node<List<Number>>
 reject Node<List<String>>
+reject Node<List<String[]>>
+reject Node<List<int[]>>
+reject Node<List<long[]>>
 reject Node<List>
+reject Node<Map<Integer, ?>>
 reject Node<Map<Integer,Integer>>
 reject Node<Map<Number,Number>>
+reject Node<Map<Object, Integer>>
 reject Node<Map>
 reject Node<Number>
 reject Node<Number[]>
@@ -2339,6 +2937,7 @@ accept Node<TimeUnit>
 reject Node<int[]>
 reject Num<? extends ArrayList<String>>
 reject Num<? extends Box<?>>
+accept Num<? extends Cloneable>
 accept Num<? extends Comparable<?>>
 accept Num<? extends Comparable<String>>
 reject Num<? extends Enum<?>>
@@ -2346,7 +2945,11 @@ reject Num<? extends Fin>
 reject Num<? extends Foo<?>>
 accept Num<? extends Integer>
 accept Num<? extends List<Integer>>
+accept Num<? extends List<Integer[]>>
 accept Num<? extends List<String>>
+accept Num<? extends List<int[]>>
+accept Num<? extends Map<Integer, Integer>>
+accept Num<? extends Map<String, ?>>
 accept Num<? extends Number>
 reject Num<? extends Number[]>
 reject Num<? extends Open>
@@ -2370,6 +2973,7 @@ reject Num<Base>
 reject Num<Box<?>>
 reject Num<Box<Integer>>
 reject Num<Box>
+reject Num<Cloneable>
 reject Num<Collection<Integer>>
 reject Num<Collection>
 reject Num<Comparable<Integer>>
@@ -2384,7 +2988,9 @@ reject Num<Fin>
 reject Num<Foo<?>>
 reject Num<Foo<String>>
 reject Num<Foo>
+reject Num<HashMap<Number, ? extends Integer>>
 reject Num<HashMap<Number,Integer>>
+reject Num<HashMap<String, ?>>
 reject Num<HashMap>
 reject Num<IntStream>
 accept Num<Integer>
@@ -2392,11 +2998,18 @@ reject Num<Integer[]>
 reject Num<List<? extends Number>>
 reject Num<List<? extends String>>
 reject Num<List<Integer>>
+reject Num<List<Integer[]>>
+reject Num<List<List<String>[]>>
 reject Num<List<Number>>
 reject Num<List<String>>
+reject Num<List<String[]>>
+reject Num<List<int[]>>
+reject Num<List<long[]>>
 reject Num<List>
+reject Num<Map<Integer, ?>>
 reject Num<Map<Integer,Integer>>
 reject Num<Map<Number,Number>>
+reject Num<Map<Object, Integer>>
 reject Num<Map>
 accept Num<Number>
 reject Num<Number[]>
@@ -3067,8 +3680,106 @@ reject Pair<String, Number>
 reject Pair<String, Object>
 reject Pair<String, Set<Integer>>
 accept Pair<String, String>
+reject PrimitiveArrayBound<? extends ArrayList<String>>
+accept PrimitiveArrayBound<? extends Box<?>>
+accept PrimitiveArrayBound<? extends Cloneable>
+accept PrimitiveArrayBound<? extends Comparable<?>>
+accept PrimitiveArrayBound<? extends Comparable<String>>
+accept PrimitiveArrayBound<? extends Enum<?>>
+reject PrimitiveArrayBound<? extends Fin>
+accept PrimitiveArrayBound<? extends Foo<?>>
+reject PrimitiveArrayBound<? extends Integer>
+reject PrimitiveArrayBound<? extends List<Integer>>
+reject PrimitiveArrayBound<? extends List<Integer[]>>
+reject PrimitiveArrayBound<? extends List<String>>
+accept PrimitiveArrayBound<? extends List<int[]>>
+accept PrimitiveArrayBound<? extends Map<Integer, Integer>>
+accept PrimitiveArrayBound<? extends Map<String, ?>>
+accept PrimitiveArrayBound<? extends Number>
+reject PrimitiveArrayBound<? extends Number[]>
+accept PrimitiveArrayBound<? extends Open>
+accept PrimitiveArrayBound<? extends RecImpl>
+accept PrimitiveArrayBound<? extends Runnable>
+reject PrimitiveArrayBound<? extends String>
+accept PrimitiveArrayBound<? extends Sub>
+reject PrimitiveArrayBound<? super ArrayList<String>>
+reject PrimitiveArrayBound<? super Integer>
+reject PrimitiveArrayBound<? super Number>
+reject PrimitiveArrayBound<? super RecImpl>
+reject PrimitiveArrayBound<? super String>
+reject PrimitiveArrayBound<? super Sub>
+reject PrimitiveArrayBound<? super TimeUnit>
+accept PrimitiveArrayBound<?>
+reject PrimitiveArrayBound<ArrayList<Integer>>
+reject PrimitiveArrayBound<ArrayList<String>>
+reject PrimitiveArrayBound<ArrayList>
+reject PrimitiveArrayBound<Base<Sub>>
+reject PrimitiveArrayBound<Base>
+reject PrimitiveArrayBound<Box<?>>
+reject PrimitiveArrayBound<Box<Integer>>
+reject PrimitiveArrayBound<Box>
+reject PrimitiveArrayBound<Cloneable>
+reject PrimitiveArrayBound<Collection<Integer>>
+reject PrimitiveArrayBound<Collection>
+reject PrimitiveArrayBound<Comparable<Integer>>
+reject PrimitiveArrayBound<Comparable<Number>>
+reject PrimitiveArrayBound<Comparable<Object>>
+reject PrimitiveArrayBound<Comparable<String>>
+reject PrimitiveArrayBound<Comparable>
+reject PrimitiveArrayBound<Date>
+reject PrimitiveArrayBound<Enum<?>>
+reject PrimitiveArrayBound<Enum>
+reject PrimitiveArrayBound<Fin>
+reject PrimitiveArrayBound<Foo<?>>
+reject PrimitiveArrayBound<Foo<String>>
+reject PrimitiveArrayBound<Foo>
+reject PrimitiveArrayBound<HashMap<Number, ? extends Integer>>
+reject PrimitiveArrayBound<HashMap<Number,Integer>>
+reject PrimitiveArrayBound<HashMap<String, ?>>
+reject PrimitiveArrayBound<HashMap>
+reject PrimitiveArrayBound<IntStream>
+reject PrimitiveArrayBound<Integer>
+reject PrimitiveArrayBound<Integer[]>
+reject PrimitiveArrayBound<List<? extends Number>>
+reject PrimitiveArrayBound<List<? extends String>>
+reject PrimitiveArrayBound<List<Integer>>
+reject PrimitiveArrayBound<List<Integer[]>>
+reject PrimitiveArrayBound<List<List<String>[]>>
+reject PrimitiveArrayBound<List<Number>>
+reject PrimitiveArrayBound<List<String>>
+reject PrimitiveArrayBound<List<String[]>>
+accept PrimitiveArrayBound<List<int[]>>
+reject PrimitiveArrayBound<List<long[]>>
+reject PrimitiveArrayBound<List>
+reject PrimitiveArrayBound<Map<Integer, ?>>
+reject PrimitiveArrayBound<Map<Integer,Integer>>
+reject PrimitiveArrayBound<Map<Number,Number>>
+reject PrimitiveArrayBound<Map<Object, Integer>>
+reject PrimitiveArrayBound<Map>
+reject PrimitiveArrayBound<Number>
+reject PrimitiveArrayBound<Number[]>
+reject PrimitiveArrayBound<Object>
+reject PrimitiveArrayBound<Object[]>
+reject PrimitiveArrayBound<Open>
+reject PrimitiveArrayBound<Rec<RecImpl>>
+reject PrimitiveArrayBound<Rec>
+reject PrimitiveArrayBound<RecImpl>
+reject PrimitiveArrayBound<Runnable>
+reject PrimitiveArrayBound<Set<Integer>>
+reject PrimitiveArrayBound<Set>
+reject PrimitiveArrayBound<StrList>
+reject PrimitiveArrayBound<Stream<String>>
+reject PrimitiveArrayBound<Stream>
+reject PrimitiveArrayBound<String>
+reject PrimitiveArrayBound<Sub>
+reject PrimitiveArrayBound<SubSub>
+reject PrimitiveArrayBound<Thread.State>
+reject PrimitiveArrayBound<Thread>
+reject PrimitiveArrayBound<TimeUnit>
+reject PrimitiveArrayBound<int[]>
 reject Rec<? extends ArrayList<String>>
 reject Rec<? extends Box<?>>
+accept Rec<? extends Cloneable>
 accept Rec<? extends Comparable<?>>
 accept Rec<? extends Comparable<String>>
 reject Rec<? extends Enum<?>>
@@ -3076,7 +3787,11 @@ reject Rec<? extends Fin>
 reject Rec<? extends Foo<?>>
 reject Rec<? extends Integer>
 accept Rec<? extends List<Integer>>
+accept Rec<? extends List<Integer[]>>
 accept Rec<? extends List<String>>
+accept Rec<? extends List<int[]>>
+accept Rec<? extends Map<Integer, Integer>>
+accept Rec<? extends Map<String, ?>>
 reject Rec<? extends Number>
 reject Rec<? extends Number[]>
 reject Rec<? extends Open>
@@ -3100,6 +3815,7 @@ reject Rec<Base>
 reject Rec<Box<?>>
 reject Rec<Box<Integer>>
 reject Rec<Box>
+reject Rec<Cloneable>
 reject Rec<Collection<Integer>>
 reject Rec<Collection>
 reject Rec<Comparable<Integer>>
@@ -3114,7 +3830,9 @@ reject Rec<Fin>
 reject Rec<Foo<?>>
 reject Rec<Foo<String>>
 reject Rec<Foo>
+reject Rec<HashMap<Number, ? extends Integer>>
 reject Rec<HashMap<Number,Integer>>
+reject Rec<HashMap<String, ?>>
 reject Rec<HashMap>
 reject Rec<IntStream>
 reject Rec<Integer>
@@ -3122,11 +3840,18 @@ reject Rec<Integer[]>
 reject Rec<List<? extends Number>>
 reject Rec<List<? extends String>>
 reject Rec<List<Integer>>
+reject Rec<List<Integer[]>>
+reject Rec<List<List<String>[]>>
 reject Rec<List<Number>>
 reject Rec<List<String>>
+reject Rec<List<String[]>>
+reject Rec<List<int[]>>
+reject Rec<List<long[]>>
 reject Rec<List>
+reject Rec<Map<Integer, ?>>
 reject Rec<Map<Integer,Integer>>
 reject Rec<Map<Number,Number>>
+reject Rec<Map<Object, Integer>>
 reject Rec<Map>
 reject Rec<Number>
 reject Rec<Number[]>
@@ -3151,6 +3876,7 @@ reject Rec<TimeUnit>
 reject Rec<int[]>
 accept Ser<? extends ArrayList<String>>
 accept Ser<? extends Box<?>>
+accept Ser<? extends Cloneable>
 accept Ser<? extends Comparable<?>>
 accept Ser<? extends Comparable<String>>
 accept Ser<? extends Enum<?>>
@@ -3158,7 +3884,11 @@ reject Ser<? extends Fin>
 accept Ser<? extends Foo<?>>
 accept Ser<? extends Integer>
 accept Ser<? extends List<Integer>>
+accept Ser<? extends List<Integer[]>>
 accept Ser<? extends List<String>>
+accept Ser<? extends List<int[]>>
+accept Ser<? extends Map<Integer, Integer>>
+accept Ser<? extends Map<String, ?>>
 accept Ser<? extends Number>
 accept Ser<? extends Number[]>
 accept Ser<? extends Open>
@@ -3182,6 +3912,7 @@ reject Ser<Base>
 reject Ser<Box<?>>
 reject Ser<Box<Integer>>
 reject Ser<Box>
+reject Ser<Cloneable>
 reject Ser<Collection<Integer>>
 reject Ser<Collection>
 reject Ser<Comparable<Integer>>
@@ -3196,7 +3927,9 @@ reject Ser<Fin>
 reject Ser<Foo<?>>
 reject Ser<Foo<String>>
 reject Ser<Foo>
+accept Ser<HashMap<Number, ? extends Integer>>
 accept Ser<HashMap<Number,Integer>>
+accept Ser<HashMap<String, ?>>
 accept Ser<HashMap>
 reject Ser<IntStream>
 accept Ser<Integer>
@@ -3204,11 +3937,18 @@ accept Ser<Integer[]>
 reject Ser<List<? extends Number>>
 reject Ser<List<? extends String>>
 reject Ser<List<Integer>>
+reject Ser<List<Integer[]>>
+reject Ser<List<List<String>[]>>
 reject Ser<List<Number>>
 reject Ser<List<String>>
+reject Ser<List<String[]>>
+reject Ser<List<int[]>>
+reject Ser<List<long[]>>
 reject Ser<List>
+reject Ser<Map<Integer, ?>>
 reject Ser<Map<Integer,Integer>>
 reject Ser<Map<Number,Number>>
+reject Ser<Map<Object, Integer>>
 reject Ser<Map>
 accept Ser<Number>
 accept Ser<Number[]>
@@ -3879,3 +4619,100 @@ reject SupB<String, Number>
 reject SupB<String, Object>
 reject SupB<String, Set<Integer>>
 accept SupB<String, String>
+accept SuperMapBound<? extends ArrayList<String>>
+accept SuperMapBound<? extends Box<?>>
+accept SuperMapBound<? extends Cloneable>
+accept SuperMapBound<? extends Comparable<?>>
+accept SuperMapBound<? extends Comparable<String>>
+accept SuperMapBound<? extends Enum<?>>
+reject SuperMapBound<? extends Fin>
+accept SuperMapBound<? extends Foo<?>>
+reject SuperMapBound<? extends Integer>
+accept SuperMapBound<? extends List<Integer>>
+accept SuperMapBound<? extends List<Integer[]>>
+accept SuperMapBound<? extends List<String>>
+accept SuperMapBound<? extends List<int[]>>
+accept SuperMapBound<? extends Map<Integer, Integer>>
+reject SuperMapBound<? extends Map<String, ?>>
+accept SuperMapBound<? extends Number>
+reject SuperMapBound<? extends Number[]>
+accept SuperMapBound<? extends Open>
+accept SuperMapBound<? extends RecImpl>
+accept SuperMapBound<? extends Runnable>
+reject SuperMapBound<? extends String>
+accept SuperMapBound<? extends Sub>
+reject SuperMapBound<? super ArrayList<String>>
+reject SuperMapBound<? super Integer>
+reject SuperMapBound<? super Number>
+reject SuperMapBound<? super RecImpl>
+reject SuperMapBound<? super String>
+reject SuperMapBound<? super Sub>
+reject SuperMapBound<? super TimeUnit>
+accept SuperMapBound<?>
+reject SuperMapBound<ArrayList<Integer>>
+reject SuperMapBound<ArrayList<String>>
+reject SuperMapBound<ArrayList>
+reject SuperMapBound<Base<Sub>>
+reject SuperMapBound<Base>
+reject SuperMapBound<Box<?>>
+reject SuperMapBound<Box<Integer>>
+reject SuperMapBound<Box>
+reject SuperMapBound<Cloneable>
+reject SuperMapBound<Collection<Integer>>
+reject SuperMapBound<Collection>
+reject SuperMapBound<Comparable<Integer>>
+reject SuperMapBound<Comparable<Number>>
+reject SuperMapBound<Comparable<Object>>
+reject SuperMapBound<Comparable<String>>
+reject SuperMapBound<Comparable>
+reject SuperMapBound<Date>
+reject SuperMapBound<Enum<?>>
+reject SuperMapBound<Enum>
+reject SuperMapBound<Fin>
+reject SuperMapBound<Foo<?>>
+reject SuperMapBound<Foo<String>>
+reject SuperMapBound<Foo>
+accept SuperMapBound<HashMap<Number, ? extends Integer>>
+accept SuperMapBound<HashMap<Number,Integer>>
+reject SuperMapBound<HashMap<String, ?>>
+reject SuperMapBound<HashMap>
+reject SuperMapBound<IntStream>
+reject SuperMapBound<Integer>
+reject SuperMapBound<Integer[]>
+reject SuperMapBound<List<? extends Number>>
+reject SuperMapBound<List<? extends String>>
+reject SuperMapBound<List<Integer>>
+reject SuperMapBound<List<Integer[]>>
+reject SuperMapBound<List<List<String>[]>>
+reject SuperMapBound<List<Number>>
+reject SuperMapBound<List<String>>
+reject SuperMapBound<List<String[]>>
+reject SuperMapBound<List<int[]>>
+reject SuperMapBound<List<long[]>>
+reject SuperMapBound<List>
+reject SuperMapBound<Map<Integer, ?>>
+accept SuperMapBound<Map<Integer,Integer>>
+accept SuperMapBound<Map<Number,Number>>
+accept SuperMapBound<Map<Object, Integer>>
+reject SuperMapBound<Map>
+reject SuperMapBound<Number>
+reject SuperMapBound<Number[]>
+reject SuperMapBound<Object>
+reject SuperMapBound<Object[]>
+reject SuperMapBound<Open>
+reject SuperMapBound<Rec<RecImpl>>
+reject SuperMapBound<Rec>
+reject SuperMapBound<RecImpl>
+reject SuperMapBound<Runnable>
+reject SuperMapBound<Set<Integer>>
+reject SuperMapBound<Set>
+reject SuperMapBound<StrList>
+reject SuperMapBound<Stream<String>>
+reject SuperMapBound<Stream>
+reject SuperMapBound<String>
+reject SuperMapBound<Sub>
+reject SuperMapBound<SubSub>
+reject SuperMapBound<Thread.State>
+reject SuperMapBound<Thread>
+reject SuperMapBound<TimeUnit>
+reject SuperMapBound<int[]>

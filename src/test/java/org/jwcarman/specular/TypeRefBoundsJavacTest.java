@@ -125,6 +125,18 @@ class TypeRefBoundsJavacTest {
 
   static class Ext<A, B extends Map<A, ? extends A>> {}
 
+  static class ArrayBound<T extends List<? extends Number[]>> {}
+
+  static class GenericArrayBound<T extends List<? extends List<?>[]>> {}
+
+  static class PrimitiveArrayBound<T extends List<? extends int[]>> {}
+
+  static class CloneableBound<T extends Cloneable> {}
+
+  static class MapBound<T extends Map<String, ?>> {}
+
+  static class SuperMapBound<T extends Map<? super Integer, ? extends Number>> {}
+
   static final Map<String, Class<?>> CLASSES =
       Map.ofEntries(
           Map.entry("Node", Node.class),
@@ -146,6 +158,12 @@ class TypeRefBoundsJavacTest {
           Map.entry("Mp", Mp.class),
           Map.entry("Sup", Sup.class),
           Map.entry("Ext", Ext.class),
+          Map.entry("ArrayBound", ArrayBound.class),
+          Map.entry("GenericArrayBound", GenericArrayBound.class),
+          Map.entry("PrimitiveArrayBound", PrimitiveArrayBound.class),
+          Map.entry("CloneableBound", CloneableBound.class),
+          Map.entry("MapBound", MapBound.class),
+          Map.entry("SuperMapBound", SuperMapBound.class),
           Map.entry("EnumSet", EnumSet.class),
           Map.entry("EnumMap", EnumMap.class),
           Map.entry("BaseStream", BaseStream.class));
@@ -352,6 +370,51 @@ class TypeRefBoundsJavacTest {
 
     @Written("Runnable")
     List<Runnable> a58;
+
+    @Written("List<Integer[]>")
+    List<List<Integer[]>> listOfIntegerArrays;
+
+    @Written("List<String[]>")
+    List<List<String[]>> listOfStringArrays;
+
+    @Written("List<int[]>")
+    List<List<int[]>> listOfIntArrays;
+
+    @Written("List<long[]>")
+    List<List<long[]>> listOfLongArrays;
+
+    @Written("List<List<String>[]>")
+    List<List<List<String>[]>> listOfGenericArrays;
+
+    @Written("? extends List<Integer[]>")
+    List<? extends List<Integer[]>> extendsListOfIntegerArrays;
+
+    @Written("? extends List<int[]>")
+    List<? extends List<int[]>> extendsListOfIntArrays;
+
+    @Written("HashMap<String, ?>")
+    List<HashMap<String, ?>> hashMapOfStringToAnything;
+
+    @Written("Map<Integer, ?>")
+    List<Map<Integer, ?>> mapOfIntegerToAnything;
+
+    @Written("Map<Object, Integer>")
+    List<Map<Object, Integer>> mapOfObjectToInteger;
+
+    @Written("HashMap<Number, ? extends Integer>")
+    List<HashMap<Number, ? extends Integer>> hashMapOfNumberToExtendsInteger;
+
+    @Written("? extends Map<String, ?>")
+    List<? extends Map<String, ?>> extendsMapOfStringToAnything;
+
+    @Written("? extends Map<Integer, Integer>")
+    List<? extends Map<Integer, Integer>> extendsMapOfIntegerToInteger;
+
+    @Written("Cloneable")
+    List<Cloneable> cloneable;
+
+    @Written("? extends Cloneable")
+    List<? extends Cloneable> extendsCloneable;
 
     @Written("Set<Integer>")
     List<Set<Integer>> a59;

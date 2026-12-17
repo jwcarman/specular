@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.apache.commons.lang3.reflect.TypeUtils;
 
 /**
  * Whether a parameterized type is well-formed (JLS §4.5): each argument within its parameter's
@@ -293,9 +294,6 @@ final class TypeBounds {
    * an interface meets a class that is not final, and no type argument they share provably differs.
    */
   static boolean castable(Type from, Type to) {
-    if (hasFreeVariables(from) || hasFreeVariables(to)) {
-      return true;
-    }
     Class<?> a = erasure(from);
     Class<?> b = erasure(to);
     if (a.isArray() || b.isArray()) {
@@ -339,15 +337,13 @@ final class TypeBounds {
     if (!(sup instanceof ParameterizedType target)) {
       return false;
     }
-    Optional<Map<TypeVariable<?>, Type>> projected =
-        TypeBindings.of(sub, (Class<?>) target.getRawType());
-    if (projected.isEmpty()) {
-      return false;
-    }
+    // castable() asks only once the erasures are related, so the projection always exists.
+    Map<TypeVariable<?>, Type> projected =
+        TypeBindings.of(sub, (Class<?>) target.getRawType()).orElse(Map.of());
     TypeVariable<?>[] variables = ((Class<?>) target.getRawType()).getTypeParameters();
     Type[] arguments = target.getActualTypeArguments();
     for (int i = 0; i < variables.length; i++) {
-      Type mine = projected.get().get(variables[i]);
+      Type mine = projected.get(variables[i]);
       if (mine != null && distinctArguments(mine, arguments[i])) {
         return true;
       }
@@ -360,9 +356,6 @@ final class TypeBounds {
    * type outside what a wildcard admits. Two wildcards may always overlap.
    */
   private static boolean distinctArguments(Type a, Type b) {
-    if (hasFreeVariables(a) || hasFreeVariables(b)) {
-      return false;
-    }
     if (a instanceof WildcardType && b instanceof WildcardType) {
       return false;
     }
@@ -372,7 +365,7 @@ final class TypeBounds {
     if (b instanceof WildcardType wildcard) {
       return outside(a, wildcard);
     }
-    return !TypeRef.of(a).equals(TypeRef.of(b));
+    return !TypeUtils.equals(a, b);
   }
 
   private static boolean outside(Type type, WildcardType wildcard) {
@@ -407,9 +400,6 @@ final class TypeBounds {
       }
       if (t instanceof Capture capture) {
         return capture.lower != null && isSubtype(s, capture.lower) || viaBounds(s, t);
-      }
-      if (s instanceof WildcardType) {
-        return false;
       }
       // Free variables never get this far: fits() answers for them before asking.
       return s instanceof Capture capture
@@ -511,50 +501,9 @@ final class TypeBounds {
       return same(outer, inner);
     }
 
+    /** Structural equality; a capture equals only itself. */
     private static boolean same(Type a, Type b) {
-      if (a instanceof Capture || b instanceof Capture) {
-        return a == b;
-      }
-      if (a.equals(b)) {
-        return true;
-      }
-      if (containsCapture(a) || containsCapture(b)) {
-        return sameStructure(a, b);
-      }
-      return TypeRef.of(a).equals(TypeRef.of(b));
-    }
-
-    private static boolean sameStructure(Type a, Type b) {
-      if (a instanceof ParameterizedType pa && b instanceof ParameterizedType pb) {
-        Type[] x = pa.getActualTypeArguments();
-        Type[] y = pb.getActualTypeArguments();
-        if (!pa.getRawType().equals(pb.getRawType()) || x.length != y.length) {
-          return false;
-        }
-        for (int i = 0; i < x.length; i++) {
-          if (!same(x[i], y[i])) {
-            return false;
-          }
-        }
-        return true;
-      }
-      if (a instanceof GenericArrayType ga && b instanceof GenericArrayType gb) {
-        return same(ga.getGenericComponentType(), gb.getGenericComponentType());
-      }
-      return false;
-    }
-
-    private static boolean containsCapture(Type type) {
-      if (type instanceof Capture) {
-        return true;
-      }
-      return switch (type) {
-        case ParameterizedType parameterized ->
-            Arrays.stream(parameterized.getActualTypeArguments())
-                .anyMatch(Subtyping::containsCapture);
-        case GenericArrayType array -> containsCapture(array.getGenericComponentType());
-        case null, default -> false;
-      };
+      return TypeUtils.equals(a, b);
     }
   }
 

@@ -65,8 +65,24 @@ class BoundsCorpusGeneratorTest {
   /** Classes taking one argument, tried with every written argument. */
   private static final List<String> ONE =
       List.of(
-          "Node", "Base", "Foo", "Box", "LS", "Num", "Multi", "NBox", "Ser", "Ifc", "Rec",
-          "EnumSet");
+          "Node",
+          "Base",
+          "Foo",
+          "Box",
+          "LS",
+          "Num",
+          "Multi",
+          "NBox",
+          "Ser",
+          "Ifc",
+          "Rec",
+          "EnumSet",
+          "ArrayBound",
+          "GenericArrayBound",
+          "PrimitiveArrayBound",
+          "CloneableBound",
+          "MapBound",
+          "SuperMapBound");
 
   /** Classes taking two arguments, tried with every pair drawn from {@link #PAIRED}. */
   private static final List<String> TWO = List.of("Pair", "PL2", "SupB", "Lst", "Mp", "Sup", "Ext");

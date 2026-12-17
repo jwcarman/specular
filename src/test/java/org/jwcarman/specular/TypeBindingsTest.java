@@ -22,6 +22,7 @@ import java.lang.reflect.TypeVariable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
@@ -101,6 +102,31 @@ class TypeBindingsTest {
       Type wildcard = new SyntheticWildcardType(new Type[0], new Type[] {Integer.class});
 
       assertThat(TypeBindings.of(wildcard, Collection.class)).isEmpty();
+    }
+  }
+
+  @Nested
+  class An_array_class_context {
+
+    @Test
+    void reaches_the_supertypes_every_array_has() {
+      assertThat(TypeBindings.of(String[].class, Object.class)).contains(Map.of());
+    }
+
+    @Test
+    void reaches_no_other_class() {
+      assertThat(TypeBindings.of(String[].class, List.class)).isEmpty();
+    }
+  }
+
+  @Nested
+  class A_type_implementation_it_does_not_know {
+
+    @Test
+    void binds_nothing() {
+      Type foreign = new Type() {};
+
+      assertThat(TypeBindings.of(foreign, List.class)).isEmpty();
     }
   }
 
