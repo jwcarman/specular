@@ -137,27 +137,34 @@ final class TypeBounds {
     if (hasFreeVariables(argument) || hasFreeVariables(required)) {
       return true;
     }
-    if (argument instanceof WildcardType wildcard) {
-      if (wildcard.getLowerBounds().length > 0) {
-        return isSubtype(wildcard.getLowerBounds()[0], required);
-      }
-      Type upper = wildcard.getUpperBounds()[0];
-      if (Object.class.equals(upper)) {
-        return true;
-      }
-      if (conflicting(upper, required)) {
-        return false;
-      }
-      if (required instanceof WildcardType bounded) {
-        // A bound that is itself a wildcard: javac asks that its upper bound lie under U, or, for
-        // `? super L`, that U be castable to L.
-        return bounded.getLowerBounds().length > 0
-            ? castable(upper, bounded.getLowerBounds()[0])
-            : isSubtype(wildUpperBounds(bounded).get(0), upper);
-      }
-      return castable(upper, required);
+    return argument instanceof WildcardType wildcard
+        ? wildcardFits(wildcard, required)
+        : isSubtype(argument, required);
+  }
+
+  /**
+   * A wildcard argument against its substituted bound: {@code ? super L} needs {@code L} within it,
+   * {@code ? extends U} needs {@code U} castable to it.
+   */
+  private static boolean wildcardFits(WildcardType wildcard, Type required) {
+    if (wildcard.getLowerBounds().length > 0) {
+      return isSubtype(wildcard.getLowerBounds()[0], required);
     }
-    return isSubtype(argument, required);
+    Type upper = wildcard.getUpperBounds()[0];
+    if (Object.class.equals(upper)) {
+      return true;
+    }
+    if (conflicting(upper, required)) {
+      return false;
+    }
+    if (required instanceof WildcardType bounded) {
+      // A bound that is itself a wildcard: javac asks that its upper bound lie under U, or, for
+      // `? super L`, that U be castable to L.
+      return bounded.getLowerBounds().length > 0
+          ? castable(upper, bounded.getLowerBounds()[0])
+          : isSubtype(wildUpperBounds(bounded).get(0), upper);
+    }
+    return castable(upper, required);
   }
 
   /**
