@@ -10,7 +10,7 @@ hide:
 
 <p class="jw-hero__tagline">Java generics, resolved. Capture a type with TypeRef, then ask what its fields, methods, and supertypes really are.</p>
 
-Java 21+ · one small API · one dependency
+Java 21+ · one small API · no dependencies
 
 <p class="jw-hero__actions">
   <a class="md-button md-button--primary" href="guides/getting-started/">Get started</a>
@@ -50,10 +50,10 @@ TypeRef.of(StringHandler.class).typeArgument(Handler.class, 0);
 `Envelope<Order>` from its parts, and the result is equal to the same type
 written in source.
 
-**It is small, with one dependency.** Guava's `TypeToken` is the closest peer
+**It is small, with no dependencies.** Guava's `TypeToken` is the closest peer
 and brings all of Guava. Spring's `ResolvableType` is excellent and tied to
-Spring. Specular is `TypeRef` — plus `TypeParameter`, for `where` — and Commons
-Lang.
+Spring. Specular is `TypeRef` — plus `TypeParameter`, for `where` — and nothing
+else.
 
 **References are values.** Two references naming the same type are equal and
 hash alike no matter which `Type` implementation each happens to hold — one

@@ -25,7 +25,7 @@ built, and the third one Guava built. Three implementations of
 
 ## Why that needs saying
 
-The JDK, Specular, Guava, Gson and Commons Lang each implement
+The JDK, Specular, Guava, Gson and Jackson each implement
 `ParameterizedType`. They
 agree on `equals` — the interface's contract is structural — but they compute
 `hashCode` differently. Delegating to the held type's `hashCode` therefore

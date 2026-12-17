@@ -72,7 +72,7 @@ Verified against the versions the build pins: **Gson 2.15.0**, **Jackson 3.3.0**
 generic arrays, substituted wildcards and types with a parameterized owner.
 
 !!! note "These are test-scope dependencies"
-    Specular's only runtime dependency is still Apache Commons Lang. Gson,
+    Specular still has no runtime dependencies. Gson,
     Jackson and Guava are on the test classpath so the compatibility claim above
     is checked by CI rather than asserted in prose.
 

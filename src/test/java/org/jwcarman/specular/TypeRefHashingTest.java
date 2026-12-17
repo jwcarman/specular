@@ -24,7 +24,6 @@ import java.lang.reflect.WildcardType;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.apache.commons.lang3.reflect.TypeUtils;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
 import org.junit.jupiter.api.Nested;
@@ -277,6 +276,11 @@ class TypeRefHashingTest {
   class A_wildcard_with_no_declared_upper_bound {
 
     /** Commons Lang can hand back `upper=[]`, which means `? extends Object`. */
+    /** List of the given argument, built directly so nothing normalises the wildcard first. */
+    private static Type listOf(Type argument) {
+      return new SyntheticParameterizedType(null, List.class, new Type[] {argument});
+    }
+
     private static WildcardType emptyUpperBounds() {
       return new WildcardType() {
         @Override
@@ -293,7 +297,7 @@ class TypeRefHashingTest {
 
     @Test
     void hashes_like_an_explicitly_unbounded_wildcard() {
-      TypeRef<?> sparse = TypeRef.of(TypeUtils.parameterize(List.class, emptyUpperBounds()));
+      TypeRef<?> sparse = TypeRef.of(listOf(emptyUpperBounds()));
       TypeRef<List<?>> captured = new TypeRef<>() {};
 
       assertThat(sparse).isEqualTo(captured).hasSameHashCodeAs(captured);
@@ -304,7 +308,7 @@ class TypeRefHashingTest {
       Map<TypeRef<?>, String> cache = new HashMap<>();
       cache.put(new TypeRef<List<?>>() {}, "registered");
 
-      TypeRef<?> sparse = TypeRef.of(TypeUtils.parameterize(List.class, emptyUpperBounds()));
+      TypeRef<?> sparse = TypeRef.of(listOf(emptyUpperBounds()));
 
       assertThat(cache).containsEntry(sparse, "registered");
     }

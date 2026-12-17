@@ -62,21 +62,42 @@ TypeRef.of(long.class).isAssignableFrom(int.class);   // true
 
 All six methods throw `NullPointerException` for a null argument.
 
-This is worth spelling out because the underlying library treats a null `Type`
-as *the null type*, which is assignable to every reference type — so the
-tempting answer is `true`. For a caller who simply had nothing to pass, a
+This is worth spelling out because a null `Type` could be read as *the null
+type*, which is assignable to every reference type — so the tempting answer is
+`true`. For a caller who simply had nothing to pass, a
 confident "yes" is the worst possible response, so Specular refuses instead.
 
-## What it delegates to
+## The compiler's answer
 
-Assignability is answered by Apache Commons Lang's `TypeUtils.isAssignable`,
-which implements the Java Language Specification's rules for subtyping,
-wildcards and bounds. Specular adds the null policy and the `TypeRef`-shaped
-API around it.
+`target.isAssignableFrom(source)` is `true` exactly when javac compiles
+`Target x = source;` — with or without an unchecked warning. That is assignment
+conversion as the Java Language Specification defines it (§5.2): identity,
+primitive widening, boxing and unboxing, subtyping with wildcards and capture,
+and the unchecked conversion from a raw type.
 
-!!! note "Unresolved variables"
-    A reference still holding a type variable cannot give a meaningful answer —
-    an unresolved variable is treated as unconstrained, so it will appear
-    assignable to almost anything. Check `unresolvedVariables()` first if the
-    reference came from `parameterType`, `returnType`, `fieldType` or
-    `of(Type)`.
+That is checked, not claimed. A test compiles every pair from a pool of 78
+types — primitives, wildcards, arrays, nested generics, owner types, type
+variables — with javac and requires Specular to give the same verdict on all
+6,084 of them.
+
+## Type variables
+
+A type variable is read the way the compiler reads it inside its declaration:
+as one fixed but unknown type. It is assignable to its bounds, and only itself
+is assignable to it.
+
+```java
+class Box<N extends Number> {
+  N value;
+}
+
+TypeRef<?> n = TypeRef.fieldType(Box.class.getDeclaredField("value"));
+
+TypeRef.of(Number.class).isAssignableFrom(n);   // true  — every N is a Number
+n.isAssignableFrom(Integer.class);              // false — N may not be Integer
+```
+
+So `List<Integer>` is not assignable to `List<N>`. To ask about a particular
+`Box`, resolve the member against it first — `TypeRef.fieldType(field, new
+TypeRef<Box<Integer>>() {})` — and `unresolvedVariables()` says whether any
+variable is left.

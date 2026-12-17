@@ -23,15 +23,10 @@ import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import org.apache.commons.lang3.reflect.TypeUtils;
 
 /**
- * Replaces type variables with the types bound to them, throughout a type.
- *
- * <p>This exists because Commons Lang's {@code TypeUtils.unrollVariables} is not a substitution
- * function: it does not descend into a {@link GenericArrayType}, it discards the bounds of a
- * wildcard whose variable it cannot resolve, and it does not rewrite an owner type. Every one of
- * those left a variable sitting in a type that claimed to be resolved.
+ * Replaces type variables with the types bound to them, throughout a type: inside arrays, wildcard
+ * bounds and owner types too, so no variable is left sitting in a type that claims to be resolved.
  *
  * <p>The rules here are the ones the language specifies: every variable is replaced by what it is
  * bound to, all at once, and a variable with no binding stays exactly as it was rather than
@@ -78,7 +73,7 @@ final class TypeSubstitution {
     // There is no array of a wildcard. Widen to an array of its upper bound, the most a reader of
     // the array's elements can rely on: E[] with E := ? extends Number becomes Number[].
     if (component instanceof WildcardType wildcard) {
-      component = TypeUtils.getImplicitUpperBounds(wildcard)[0];
+      component = TypeRef.implicitUpperBounds(wildcard)[0];
     }
     // An array of a non-generic type is a Class in the JDK's model; match that so a substituted
     // array equals the same array captured from source.

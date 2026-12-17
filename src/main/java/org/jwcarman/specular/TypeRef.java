@@ -32,8 +32,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.StringJoiner;
-import org.apache.commons.lang3.ClassUtils;
-import org.apache.commons.lang3.reflect.TypeUtils;
 
 /**
  * A super-type token that captures a generic {@link Type} at compile time via an anonymous
@@ -694,13 +692,13 @@ public abstract class TypeRef<T> {
    *
    * @param other the candidate source type
    * @return {@code true} if assignment-compatible
-   * @throws NullPointerException if {@code other} is null. Commons Lang reads a null {@link Type}
-   *     as the null type, which is assignable to every reference type; answering {@code true} for a
-   *     caller who simply had nothing to pass is worse than saying so.
+   * @throws NullPointerException if {@code other} is null. A null {@link Type} could be read as the
+   *     null type, which is assignable to every reference type; answering {@code true} for a caller
+   *     who simply had nothing to pass is worse than saying so.
    */
   public boolean isAssignableFrom(Type other) {
     Objects.requireNonNull(other, OTHER_MUST_NOT_BE_NULL);
-    return TypeUtils.isAssignable(other, type);
+    return Assignability.isAssignable(other, type);
   }
 
   /**
@@ -738,7 +736,7 @@ public abstract class TypeRef<T> {
    */
   public boolean isAssignableTo(Type other) {
     Objects.requireNonNull(other, OTHER_MUST_NOT_BE_NULL);
-    return TypeUtils.isAssignable(type, other);
+    return Assignability.isAssignable(type, other);
   }
 
   /**
@@ -943,12 +941,8 @@ public abstract class TypeRef<T> {
    * @return the wrapper reference, or this reference if it is not primitive
    */
   public TypeRef<T> wrap() {
-    if (void.class.equals(type)) {
-      // Commons Lang maps void to itself; Void is its wrapper as far as reflection is concerned.
-      return new TypeRef<T>(Void.class) {};
-    }
     if (type instanceof Class<?> clazz && clazz.isPrimitive()) {
-      return new TypeRef<T>(ClassUtils.primitiveToWrapper(clazz)) {};
+      return new TypeRef<T>(Primitives.wrapper(clazz)) {};
     }
     return this;
   }
@@ -960,11 +954,8 @@ public abstract class TypeRef<T> {
    * @return the primitive reference, or this reference if it is not a wrapper
    */
   public TypeRef<T> unwrap() {
-    if (type instanceof Class<?> clazz && ClassUtils.isPrimitiveWrapper(clazz)) {
-      return new TypeRef<T>(ClassUtils.wrapperToPrimitive(clazz)) {};
-    }
-    if (Void.class.equals(type)) {
-      return new TypeRef<T>(void.class) {};
+    if (type instanceof Class<?> clazz && Primitives.primitive(clazz) != null) {
+      return new TypeRef<T>(Primitives.primitive(clazz)) {};
     }
     return this;
   }
@@ -993,7 +984,7 @@ public abstract class TypeRef<T> {
    */
   public List<TypeRef<?>> upperBounds() {
     return switch (type) {
-      case WildcardType wildcard -> refs(TypeUtils.getImplicitUpperBounds(wildcard));
+      case WildcardType wildcard -> refs(implicitUpperBounds(wildcard));
       case TypeVariable<?> variable -> refs(variable.getBounds());
       default -> List.of();
     };
@@ -1038,7 +1029,7 @@ public abstract class TypeRef<T> {
    *     #erasure()} answers for those
    */
   public Class<T> rawClass() {
-    return Optional.ofNullable(TypeUtils.getRawType(type, null))
+    return Optional.ofNullable(rawClassOf(type))
         .map(TypeRef::<T>uncheckedTypeToken)
         .orElseThrow(() ->
             new IllegalArgumentException("Type has no single erased class: " + type.getTypeName()));
@@ -1159,7 +1150,65 @@ public abstract class TypeRef<T> {
   public boolean equals(Object o) {
     if (this == o) return true;
     if (!(o instanceof TypeRef<?> other)) return false;
-    return TypeUtils.equals(type, other.type);
+    return equal(type, other.type);
+  }
+
+  /**
+   * Structural equality across {@link Type} implementations: the JDK's, this library's, any other.
+   * A wildcard with no upper bound equals {@code ? extends Object}.
+   */
+  static boolean equal(Type a, Type b) {
+    return switch (a) {
+      case null -> b == null;
+      case ParameterizedType x ->
+          b instanceof ParameterizedType y
+              && equal(x.getRawType(), y.getRawType())
+              && equal(x.getOwnerType(), y.getOwnerType())
+              && equalAll(x.getActualTypeArguments(), y.getActualTypeArguments());
+      case GenericArrayType x ->
+          b instanceof GenericArrayType y
+              && equal(x.getGenericComponentType(), y.getGenericComponentType());
+      case WildcardType x ->
+          b instanceof WildcardType y
+              && equalAll(implicitUpperBounds(x), implicitUpperBounds(y))
+              && equalAll(x.getLowerBounds(), y.getLowerBounds());
+      default -> a.equals(b);
+    };
+  }
+
+  private static boolean equalAll(Type[] a, Type[] b) {
+    if (a.length != b.length) {
+      return false;
+    }
+    for (int i = 0; i < a.length; i++) {
+      if (!equal(a[i], b[i])) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /** A wildcard's upper bounds, with an absent bound read as {@code Object}. */
+  static Type[] implicitUpperBounds(WildcardType wildcard) {
+    Type[] bounds = wildcard.getUpperBounds();
+    return bounds.length == 0 ? new Type[] {Object.class} : bounds;
+  }
+
+  /**
+   * The class a type erases to when it names exactly one: itself for a class, the raw class of a
+   * parameterized type, an array of its component's for a generic array; {@code null} for a type
+   * variable, a wildcard or an array of either.
+   */
+  private static Class<?> rawClassOf(Type type) {
+    return switch (type) {
+      case Class<?> clazz -> clazz;
+      case ParameterizedType parameterized -> rawClassOf(parameterized.getRawType());
+      case GenericArrayType array -> {
+        Class<?> component = rawClassOf(array.getGenericComponentType());
+        yield component == null ? null : component.arrayType();
+      }
+      default -> null;
+    };
   }
 
   /**
@@ -1167,9 +1216,9 @@ public abstract class TypeRef<T> {
    * implementation's own {@code hashCode}.
    *
    * <p>A reference can hold a type from any number of implementations: one reflected by the JDK,
-   * one built by this library, one produced by Commons Lang while resolving variables. Those
-   * implementations agree on equality but not on hashing, so delegating would leave two equal
-   * references hashing differently — and unable to find each other in a hash-based collection.
+   * one built by this library, one built by another library. Those implementations agree on
+   * equality but not on hashing, so delegating would leave two equal references hashing differently
+   * — and unable to find each other in a hash-based collection.
    *
    * @return a hash derived from the structure of the captured type
    */
@@ -1191,9 +1240,7 @@ public abstract class TypeRef<T> {
       // An empty upper-bound array means `? extends Object`, and equality reads it that way.
       // Hashing has to agree, or two equal references hash apart.
       case WildcardType wildcard ->
-          Objects.hash(
-              hashAll(TypeUtils.getImplicitUpperBounds(wildcard)),
-              hashAll(TypeUtils.getImplicitLowerBounds(wildcard)));
+          Objects.hash(hashAll(implicitUpperBounds(wildcard)), hashAll(wildcard.getLowerBounds()));
       case TypeVariable<?> variable ->
           Objects.hash(variable.getName(), variable.getGenericDeclaration());
       default -> type.getTypeName().hashCode();

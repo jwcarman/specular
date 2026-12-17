@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.Parameter;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.DisplayNameGenerator;
@@ -30,6 +31,10 @@ class TypeRefRawClassTest {
 
   interface Handler<T> {
     void handle(T value);
+  }
+
+  static class Holder<T> {
+    T[] items;
   }
 
   @Nested
@@ -61,6 +66,25 @@ class TypeRefRawClassTest {
       assertThatThrownBy(unresolved::rawClass)
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("T");
+    }
+
+    @Test
+    void of_a_generic_array_is_an_array_of_its_components_class() {
+      assertThat(new TypeRef<List<String>[]>() {}.rawClass()).isEqualTo(List[].class);
+    }
+
+    @Test
+    void throws_for_an_array_of_a_type_variable() throws NoSuchFieldException {
+      TypeRef<?> items = TypeRef.fieldType(Holder.class.getDeclaredField("items"));
+
+      assertThatThrownBy(items::rawClass).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void throws_for_a_wildcard() {
+      TypeRef<?> wildcard = new TypeRef<List<?>>() {}.typeArguments().get(0);
+
+      assertThatThrownBy(wildcard::rawClass).isInstanceOf(IllegalArgumentException.class);
     }
   }
 }

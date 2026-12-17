@@ -32,11 +32,11 @@ import java.util.Set;
 /**
  * Works out what a type binds a class's type variables to, one level of the hierarchy at a time.
  *
- * <p>Commons Lang's {@code TypeUtils.getTypeArguments} returns one flat map for the whole walk, in
- * which a value may name a variable that is also a key. Telling apart a variable the walk has yet
- * to resolve from one the context itself supplied is then impossible: in {@code Pair<B, A>} the
- * context hands {@code Pair}'s own variables back as answers. Here each level's supertype is
- * substituted with the bindings of the level below, once, so every value in the result is final.
+ * <p>One flat map for the whole walk would let a value name a variable that is also a key. Telling
+ * apart a variable the walk has yet to resolve from one the context itself supplied is then
+ * impossible: in {@code Pair<B, A>} the context hands {@code Pair}'s own variables back as answers.
+ * Here each level's supertype is substituted with the bindings of the level below, once, so every
+ * value in the result is final.
  *
  * <p>A raw type binds nothing, and its supertypes are raw too (JLS §4.8): from a raw type on, the
  * walk erases rather than let the raw class's own variables flow upward as if they were answers.
