@@ -21,7 +21,7 @@ import java.util.Set;
 /** The primitive types, their wrappers, and which primitives widen to which (JLS §5.1.2). */
 final class Primitives {
 
-  private static final Map<Class<?>, Class<?>> WRAPPERS =
+  private static final Map<Class<?>, Class<?>> BOXED =
       Map.of(
           boolean.class, Boolean.class,
           byte.class, Byte.class,
@@ -33,7 +33,7 @@ final class Primitives {
           double.class, Double.class,
           void.class, Void.class);
 
-  private static final Map<Class<?>, Class<?>> PRIMITIVES =
+  private static final Map<Class<?>, Class<?>> UNBOXED =
       Map.of(
           Boolean.class, boolean.class,
           Byte.class, byte.class,
@@ -58,14 +58,14 @@ final class Primitives {
 
   /** The wrapper of a primitive ({@code Void} for {@code void}); {@code null} for anything else. */
   static Class<?> wrapper(Class<?> primitive) {
-    return WRAPPERS.get(primitive);
+    return BOXED.get(primitive);
   }
 
   /**
    * The primitive a wrapper holds ({@code void} for {@code Void}); {@code null} for anything else.
    */
   static Class<?> primitive(Class<?> wrapper) {
-    return PRIMITIVES.get(wrapper);
+    return UNBOXED.get(wrapper);
   }
 
   /** Whether {@code from} converts to {@code to} by identity or widening primitive conversion. */

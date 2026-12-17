@@ -355,7 +355,7 @@ final class TypeBounds {
     if (b instanceof WildcardType wildcard) {
       return outside(a, wildcard);
     }
-    return !TypeRef.equal(a, b);
+    return !TypeRef.sameType(a, b);
   }
 
   /**
@@ -404,10 +404,10 @@ final class TypeBounds {
 
     static final Subtyping UNCHECKED = new Subtyping(true);
 
-    private final boolean unchecked;
+    private final boolean allowsUnchecked;
 
-    private Subtyping(boolean unchecked) {
-      this.unchecked = unchecked;
+    private Subtyping(boolean allowsUnchecked) {
+      this.allowsUnchecked = allowsUnchecked;
     }
 
     /*
@@ -480,7 +480,7 @@ final class TypeBounds {
           Type mine = projected.get().get(variables[i]);
           // Missing means s reaches t only through a raw type: an unchecked conversion.
           if (mine == null) {
-            return unchecked;
+            return allowsUnchecked;
           }
           if (!contains(arguments[i], mine)) {
             return false;
@@ -519,7 +519,7 @@ final class TypeBounds {
 
     /** Structural equality; a capture equals only itself. */
     private static boolean same(Type a, Type b) {
-      return TypeRef.equal(a, b);
+      return TypeRef.sameType(a, b);
     }
   }
 

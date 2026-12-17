@@ -71,12 +71,18 @@ class TypeRefEqualityTest {
 
     @Test
     void differ_when_their_components_differ() {
-      assertThat(new TypeRef<List<String>[]>() {}).isNotEqualTo(new TypeRef<List<Integer>[]>() {});
+      TypeRef<?> strings = new TypeRef<List<String>[]>() {};
+      TypeRef<?> integers = new TypeRef<List<Integer>[]>() {};
+
+      assertThat(strings).isNotEqualTo(integers);
     }
 
     @Test
     void never_equal_a_class() {
-      assertThat(new TypeRef<List<String>[]>() {}).isNotEqualTo(TypeRef.of(List[].class));
+      TypeRef<?> generic = new TypeRef<List<String>[]>() {};
+      TypeRef<?> erased = TypeRef.of(List[].class);
+
+      assertThat(generic).isNotEqualTo(erased);
     }
   }
 

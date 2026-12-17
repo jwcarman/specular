@@ -275,12 +275,12 @@ class TypeRefHashingTest {
   @Nested
   class A_wildcard_with_no_declared_upper_bound {
 
-    /** Commons Lang can hand back `upper=[]`, which means `? extends Object`. */
     /** List of the given argument, built directly so nothing normalises the wildcard first. */
     private static Type listOf(Type argument) {
       return new SyntheticParameterizedType(null, List.class, new Type[] {argument});
     }
 
+    /** A wildcard reporting {@code upper=[]}, which means {@code ? extends Object}. */
     private static WildcardType emptyUpperBounds() {
       return new WildcardType() {
         @Override

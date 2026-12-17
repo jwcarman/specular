@@ -1150,38 +1150,38 @@ public abstract class TypeRef<T> {
   public boolean equals(Object o) {
     if (this == o) return true;
     if (!(o instanceof TypeRef<?> other)) return false;
-    return equal(type, other.type);
+    return sameType(type, other.type);
   }
 
   /**
    * Structural equality across {@link Type} implementations: the JDK's, this library's, any other.
    * A wildcard with no upper bound equals {@code ? extends Object}.
    */
-  static boolean equal(Type a, Type b) {
+  static boolean sameType(Type a, Type b) {
     return switch (a) {
       case null -> b == null;
       case ParameterizedType x ->
           b instanceof ParameterizedType y
-              && equal(x.getRawType(), y.getRawType())
-              && equal(x.getOwnerType(), y.getOwnerType())
-              && equalAll(x.getActualTypeArguments(), y.getActualTypeArguments());
+              && sameType(x.getRawType(), y.getRawType())
+              && sameType(x.getOwnerType(), y.getOwnerType())
+              && sameTypes(x.getActualTypeArguments(), y.getActualTypeArguments());
       case GenericArrayType x ->
           b instanceof GenericArrayType y
-              && equal(x.getGenericComponentType(), y.getGenericComponentType());
+              && sameType(x.getGenericComponentType(), y.getGenericComponentType());
       case WildcardType x ->
           b instanceof WildcardType y
-              && equalAll(implicitUpperBounds(x), implicitUpperBounds(y))
-              && equalAll(x.getLowerBounds(), y.getLowerBounds());
+              && sameTypes(implicitUpperBounds(x), implicitUpperBounds(y))
+              && sameTypes(x.getLowerBounds(), y.getLowerBounds());
       default -> a.equals(b);
     };
   }
 
-  private static boolean equalAll(Type[] a, Type[] b) {
+  private static boolean sameTypes(Type[] a, Type[] b) {
     if (a.length != b.length) {
       return false;
     }
     for (int i = 0; i < a.length; i++) {
-      if (!equal(a[i], b[i])) {
+      if (!sameType(a[i], b[i])) {
         return false;
       }
     }
