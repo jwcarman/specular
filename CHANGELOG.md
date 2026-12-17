@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
 ### Fixed
 
 - **Resolving a member against a context that names the declaring class's own variables gave the wrong type or threw.** With `class Pair<A, B> { A first; Pair<B, A> swapped; }`, resolving `first` against `swapped`'s type threw `IllegalStateException` ("bound through a cycle") instead of answering `B`; with `Node<T, U>` and a field `Node<U, String> next`, `T` resolved to `String` instead of `U`. Bindings are now worked out one level of the hierarchy at a time and applied once, all together, so a context's arguments are never re-substituted. This affects `parameterType`, `returnType`, `fieldType`, `typeArgument` and `supertype`.
@@ -21,7 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `TypeRef.supertype` and `TypeRef.typeArgument(Class, int)` take `Class<?>` instead of `Class<? super T>`, so they work on the `TypeRef<?>` that `fieldType`, `parameterType` and `returnType` return — previously that did not compile. A class the reference does not extend still gives `IllegalArgumentException` and `Optional.empty()` respectively. Source and binary compatible.
 - `TypeRef.parameterized` and `TypeRef.where` reject a type argument outside its parameter's bound with `IllegalArgumentException`, accepting exactly the parameterized types javac accepts: `EnumSet<String>` and the raw `EnumSet<Enum>` fail, `EnumSet<TimeUnit>` passes, and wildcard arguments are checked as javac checks them. A test holds the check to javac's own verdict on 8,207 declarations, and an opt-in generator regenerates those verdicts from javac. Mutation testing (PIT, in the opt-in `pitest` profile) kills every mutant of the library. An argument naming a type variable is accepted, as it may yet be bound to something that fits.
 - The module descriptor no longer names `org.junit.platform.commons`. Surefire runs the tests on the class path, where the qualified `opens` had no effect; it only leaked a test concern into the published descriptor and raised a compiler warning.
-
 - `TypeRef.arrayOf` rejects a wildcard component with `IllegalArgumentException`; an array of `?` is not a Java type.
 - `TypeRef.where` no longer throws `IllegalStateException` when the argument names the variable being substituted: the substitution is applied once, so `T` replaced by `List<T>` gives `List<T>`.
 - `TypeRef.supertype` and `TypeRef.typeArgument` answer with a type variable when that is what the reference binds. A template `ArrayList<E>` projected onto `List` gives `List<E>` (previously a raw `List`), and `typeArgument(List.class, 0)` gives `E` (previously empty). A raw reference still projects raw and answers empty.
@@ -151,7 +152,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Java 25+
 - Apache Commons Lang 3 (runtime)
 
-[Unreleased]: https://github.com/jwcarman/specular/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/jwcarman/specular/compare/0.5.0...HEAD
+[0.5.0]: https://github.com/jwcarman/specular/releases/tag/0.5.0
 [0.4.0]: https://github.com/jwcarman/specular/releases/tag/0.4.0
 [0.3.0]: https://github.com/jwcarman/specular/releases/tag/0.3.0
 [0.2.0]: https://github.com/jwcarman/specular/releases/tag/0.2.0

@@ -23,7 +23,7 @@ General-purpose reflection utilities for Java. One class — `TypeRef<T>`, with 
 <dependency>
     <groupId>org.jwcarman</groupId>
     <artifactId>specular</artifactId>
-    <version>0.4.0</version>
+    <version>0.5.0</version>
 </dependency>
 ```
 
