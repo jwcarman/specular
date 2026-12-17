@@ -26,7 +26,6 @@ import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -266,8 +265,9 @@ public abstract class TypeRef<T> {
    * @throws NullPointerException if {@code raw}, {@code arguments} or any argument is null
    * @throws IllegalArgumentException if {@code raw} declares no type parameters, if the number of
    *     arguments does not match the number it declares, if an argument is a primitive type, or if
-   *     an argument is provably outside its parameter's bound ({@code EnumSet<String>}); raw
-   *     arguments and those holding a wildcard or variable are not checked
+   *     an argument is outside its parameter's bound — judged as javac judges it, so {@code
+   *     EnumSet<String>} and the raw {@code EnumSet<Enum>} are both rejected. An argument that
+   *     names a type variable is accepted, since it may yet be bound to something that fits
    */
   public static <T> TypeRef<T> parameterized(Class<? super T> raw, TypeRef<?>... arguments) {
     return new TypeRef<T>(parameterizedType(raw, arguments)) {};
@@ -298,46 +298,8 @@ public abstract class TypeRef<T> {
       }
       types[i] = argument;
     }
-    checkBounds(raw, types);
+    TypeBounds.check(raw, types);
     return new SyntheticParameterizedType(raw, types);
-  }
-
-  /**
-   * Rejects an argument provably outside its parameter's bound — {@code EnumSet<String>}. The check
-   * is conservative: an argument that is a wildcard or names a variable is left alone, since its
-   * fit depends on what it is later bound to, and so is a bound that only resolves to a wildcard.
-   * Raw arguments ({@code EnumSet<Enum>}) pass, as Commons Lang's assignability allows the
-   * unchecked conversion; the compiler would reject some of them.
-   */
-  private static void checkBounds(Class<?> raw, Type[] arguments) {
-    TypeVariable<?>[] variables = raw.getTypeParameters();
-    Map<TypeVariable<?>, Type> bindings = new HashMap<>();
-    for (int i = 0; i < variables.length; i++) {
-      bindings.put(variables[i], arguments[i]);
-    }
-    for (int i = 0; i < variables.length; i++) {
-      Type argument = arguments[i];
-      if (argument instanceof WildcardType || hasVariables(argument)) {
-        continue;
-      }
-      for (Type bound : variables[i].getBounds()) {
-        Type required = TypeSubstitution.substitute(bound, bindings);
-        if (!hasVariables(required) && !TypeUtils.isAssignable(argument, required)) {
-          throw new IllegalArgumentException(
-              argument.getTypeName()
-                  + " is not within the bound of "
-                  + variables[i].getName()
-                  + ": "
-                  + required.getTypeName());
-        }
-      }
-    }
-  }
-
-  private static boolean hasVariables(Type type) {
-    Set<TypeVariable<?>> found = new LinkedHashSet<>();
-    collectVariables(type, found);
-    return !found.isEmpty();
   }
 
   /**
@@ -592,7 +554,9 @@ public abstract class TypeRef<T> {
    *     argument}
    * @throws NullPointerException if {@code parameter} or {@code argument} is null
    * @throws IllegalArgumentException if this reference does not mention {@code parameter}'s
-   *     variable, or if {@code argument} names a primitive type
+   *     variable, if {@code argument} names a primitive type, or if {@code argument} is outside the
+   *     variable's bound or leaves the result with an argument outside its parameter's bound
+   *     ({@code EnumSet<E>} with {@code E} replaced by {@code String})
    */
   public <X> TypeRef<T> where(TypeParameter<X> parameter, TypeRef<X> argument) {
     Objects.requireNonNull(parameter, PARAMETER_MUST_NOT_BE_NULL);
@@ -610,8 +574,38 @@ public abstract class TypeRef<T> {
               + " to substitute"
               + (unresolved.isEmpty() ? "" : " (it has " + names(unresolved) + ")"));
     }
-    return new TypeRef<T>(
-        TypeSubstitution.substitute(type, Map.of(parameter.variable, argument.type))) {};
+    TypeBounds.checkVariable(parameter.variable, argument.type, Map.of());
+    Type substituted = TypeSubstitution.substitute(type, Map.of(parameter.variable, argument.type));
+    checkWellFormed(substituted);
+    return new TypeRef<T>(substituted) {};
+  }
+
+  /** Checks every parameterized type within {@code type} against its class's bounds. */
+  private static void checkWellFormed(Type type) {
+    switch (type) {
+      case ParameterizedType parameterized -> {
+        if (parameterized.getOwnerType() != null) {
+          checkWellFormed(parameterized.getOwnerType());
+        }
+        for (Type argument : parameterized.getActualTypeArguments()) {
+          checkWellFormed(argument);
+        }
+        TypeBounds.check(
+            (Class<?>) parameterized.getRawType(), parameterized.getActualTypeArguments());
+      }
+      case GenericArrayType array -> checkWellFormed(array.getGenericComponentType());
+      case WildcardType wildcard -> {
+        for (Type bound : wildcard.getUpperBounds()) {
+          checkWellFormed(bound);
+        }
+        for (Type bound : wildcard.getLowerBounds()) {
+          checkWellFormed(bound);
+        }
+      }
+      case null, default -> {
+        // A class or a variable carries no arguments of its own.
+      }
+    }
   }
 
   /**

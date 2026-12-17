@@ -102,11 +102,14 @@ static <K, V> TypeRef<Map<K, V>> mapOf(TypeRef<K> key, TypeRef<V> value) {
 }
 ```
 
-Two guards keep this honest:
+Three guards keep this honest:
 
 - Substituting a variable the template does not mention is rejected outright.
   It is always a mistake, and the message names the variables that *are*
   available.
+- An argument outside its variable's bound is rejected, as is a substitution that
+  would leave any argument in the template outside its bound —
+  `EnumSet<E>` with `E` replaced by `String` fails here, not later.
 - `resolved()` throws if any variable is still unresolved. Filling some slots and
   forgetting the rest would otherwise produce a reference whose compile-time
   type claims to be concrete while the type it holds is not.
@@ -140,10 +143,10 @@ TypeRef<Envelope<String>> ref =
     The class literal is a witness for `T`: because a raw type is a supertype of
     each of its parameterizations, the compiler will reject
     `TypeRef<List<String>> r = parameterized(Set.class, element)`. Arity is
-    checked, primitive arguments are rejected, and so is an argument that is
-    provably outside its parameter's bound — `EnumSet<String>`. The bound check
-    is conservative: a raw argument (`EnumSet<Enum>`), or one that holds a
-    wildcard or a variable, is let through rather than guessed at.
+    checked, primitive arguments are rejected, and so is an argument outside its
+    parameter's bound. Bounds are judged as javac judges them: `EnumSet<String>`
+    fails, and so does the raw `EnumSet<Enum>`, which the compiler would also
+    refuse.
 
     It cannot check the **identity and order** of the arguments, or `T` naming a
     *subtype* of the raw class — `TypeRef<ArrayList<String>>` built from

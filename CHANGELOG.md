@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Java 21 is the baseline** (was 25). Nothing in the library needed more; CI now builds and tests on 21 and 25.
 - `TypeRef.supertype` and `TypeRef.typeArgument(Class, int)` take `Class<?>` instead of `Class<? super T>`, so they work on the `TypeRef<?>` that `fieldType`, `parameterType` and `returnType` return — previously that did not compile. A class the reference does not extend still gives `IllegalArgumentException` and `Optional.empty()` respectively. Source and binary compatible.
-- `TypeRef.parameterized` rejects an argument provably outside its parameter's bound, such as `EnumSet<String>`, with `IllegalArgumentException`. The check is conservative: raw arguments (`EnumSet<Enum>`), arguments that hold a wildcard or name a variable, and bounds that resolve only to a wildcard are let through.
+- `TypeRef.parameterized` and `TypeRef.where` reject a type argument outside its parameter's bound with `IllegalArgumentException`, accepting exactly the parameterized types javac accepts: `EnumSet<String>` and the raw `EnumSet<Enum>` fail, `EnumSet<TimeUnit>` passes, and wildcard arguments are checked as javac checks them. A test holds the check to javac's own verdict on 3,649 declarations. An argument naming a type variable is accepted, as it may yet be bound to something that fits.
 - The module descriptor no longer names `org.junit.platform.commons`. Surefire runs the tests on the class path, where the qualified `opens` had no effect; it only leaked a test concern into the published descriptor and raised a compiler warning.
 
 - `TypeRef.arrayOf` rejects a wildcard component with `IllegalArgumentException`; an array of `?` is not a Java type.
