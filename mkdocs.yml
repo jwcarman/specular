@@ -30,6 +30,9 @@ validation:
 
 theme:
   name: material
+  # The header is ink in both schemes, so it takes the light-on-dark mark.
+  logo: assets/logo/glint-small-dark.svg
+  favicon: assets/logo/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

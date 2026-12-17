@@ -57,6 +57,12 @@
   }
 }
 
+/* The logo above the title: the glint and its reflection. */
+.md-typeset .jw-hero__logo {
+  margin: 0 0 0.25rem;
+  line-height: 0;
+}
+
 /* A compact two-column comparison used on the alternatives page. */
 .jw-compare {
   display: grid;
