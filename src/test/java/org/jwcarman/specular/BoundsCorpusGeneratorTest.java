@@ -46,7 +46,7 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
  * {@code parameterized} to. It is skipped unless asked for:
  *
  * <pre>
- * mvn test -Dtest=BoundsCorpusGenerator -Dspecular.regenerateBounds=true
+ * mvn test -Dtest=BoundsCorpusGeneratorTest -Dspecular.regenerateBounds=true
  * </pre>
  *
  * <p>Each declaration is a field of a parameterized type, built from the fixtures and the written
@@ -57,7 +57,7 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
  * compiled on its own.
  */
 @EnabledIfSystemProperty(named = "specular.regenerateBounds", matches = "true")
-class BoundsCorpusGenerator {
+class BoundsCorpusGeneratorTest {
 
   private static final Path CORPUS =
       Path.of("src/test/resources/org/jwcarman/specular/bounds-javac.txt");
@@ -138,14 +138,14 @@ class BoundsCorpusGenerator {
 
     List<String> lines = new ArrayList<>();
     lines.add(
-        "# javac's verdict on each declaration, from BoundsCorpusGenerator with javac "
+        "# javac's verdict on each declaration, from BoundsCorpusGeneratorTest with javac "
             + Runtime.version()
             + ".");
     lines.add(
         "# A type that javac rejects must make TypeRef.parameterized throw; one it accepts"
             + " must not.");
     lines.add(
-        "# Regenerate: mvn test -Dtest=BoundsCorpusGenerator -Dspecular.regenerateBounds=true");
+        "# Regenerate: mvn test -Dtest=BoundsCorpusGeneratorTest -Dspecular.regenerateBounds=true");
     UNDECIDED.forEach(
         d -> lines.add("# javac crashes on this even alone, so it is left out: " + d));
     verdicts.entrySet().stream()
@@ -156,7 +156,7 @@ class BoundsCorpusGenerator {
     Files.write(CORPUS, lines, StandardCharsets.UTF_8);
 
     assertThat(verdicts).hasSize(declarations.size() - UNDECIDED.size());
-    assertThat(verdicts.values()).contains(true, false);
+    assertThat(verdicts).containsValues(true, false);
   }
 
   /** Every declaration of the grid, in the written form {@code bounds-javac.txt} uses. */

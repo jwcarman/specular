@@ -51,9 +51,9 @@ import org.junit.jupiter.api.Test;
  * types with javac's verdict on each — whether a field of that type compiles — and every one must
  * get the same answer here: a type javac rejects throws, a type it accepts does not.
  *
- * <p>{@link BoundsCorpusGenerator} writes the file by asking javac about every declaration; run it
- * to regenerate the verdicts, or after adding a fixture class or an argument field here to grow the
- * corpus.
+ * <p>{@link BoundsCorpusGeneratorTest} writes the file by asking javac about every declaration; run
+ * it to regenerate the verdicts, or after adding a fixture class or an argument field here to grow
+ * the corpus.
  */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TypeRefBoundsJavacTest {
