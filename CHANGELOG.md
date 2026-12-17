@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **No more runtime dependencies.** Apache Commons Lang is gone; Specular needs only `java.base`. Nothing in the public API changes. If your code uses Commons Lang and was getting it through Specular, declare it yourself.
 - **`isAssignableFrom` and `isAssignableTo` give javac's answer.** They are `true` exactly when javac compiles `Target x = source;`, with or without an unchecked warning, and a test holds them to javac's verdict on 6,084 type pairs. Two kinds of answer change:
-  - A type variable is one fixed, unknown type, as it is inside its declaration: assignable to its bounds, and only itself assignable to it. `List<Integer>` is no longer assignable to `List<N>`, nor `List<N>` to `List<Integer>`; before, a variable counted as unconstrained.
+  - A type variable used as a type argument is one fixed, unknown type, as it already was on its own. `List<Integer>` is no longer assignable to `List<N>`, nor `List<N>` to `List<Integer>`; before, a variable inside a type argument matched anything. A bare variable is unchanged: `Integer` to `N` was already rejected, and `N` to `Number` accepted.
   - A generic array such as `List<String>[]` is assignable to `Cloneable` and `Serializable`, as every array is.
 
 ### Documentation
