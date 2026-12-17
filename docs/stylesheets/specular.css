@@ -1,66 +1,33 @@
 /*
- * Specular's signature element: a type name and its reflection.
- *
- * The shared jwcarman theme lives next to this file in jwcarman.css and carries
- * nothing project-specific. This file holds only the mirror.
+ * Specular's own styles. The shared jwcarman theme lives next to this file in jwcarman.css and
+ * carries nothing project-specific.
  */
 
-.jw-mirror {
-  margin: 2rem auto 2.25rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: clamp(0.95rem, 2.6vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  user-select: none;
+/*
+ * The glint beside the title, set as in the lockup: its brackets sit on the title's baseline
+ * and its reflection hangs below, outside the title's box. The mark's viewBox is 120 units
+ * square with the brackets' foot at y=58; the lockup sets the word at 54 units, so one em of
+ * the title is 54 units of the mark.
+ */
+.md-typeset .jw-hero h1:has(.jw-hero__mark) {
+  display: flex;
+  align-items: baseline;
+  /* room for the reflection before the tagline */
+  padding-bottom: 0.75em;
 }
 
-.jw-mirror__face {
-  color: var(--jw-cobalt);
-}
-
-/* The reflection: flipped, faded, and fading further as it falls away. */
-.jw-mirror__glass {
-  display: block;
-  margin-top: 0.15em;
-  transform: scaleY(-1);
-  background: linear-gradient(
-    to top,
-    var(--jw-cobalt) 0%,
-    color-mix(in srgb, var(--jw-cobalt) 22%, transparent) 65%,
-    transparent 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  opacity: 0.55;
-}
-
-[data-md-color-scheme="slate"] .jw-mirror__face {
-  color: var(--jw-cobalt-soft);
-}
-
-[data-md-color-scheme="slate"] .jw-mirror__glass {
-  background: linear-gradient(
-    to top,
-    var(--jw-cobalt-soft) 0%,
-    color-mix(in srgb, var(--jw-cobalt-soft) 22%, transparent) 65%,
-    transparent 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .jw-mirror__glass {
-    transition: opacity 200ms ease;
-  }
-}
-
-/* The logo above the title: the glint and its reflection. */
-.md-typeset .jw-hero__logo {
-  margin: 0 0 0.25rem;
-  line-height: 0;
+.md-typeset .jw-hero__mark {
+  height: 2.222em; /* 120 / 54 */
+  width: auto;
+  /*
+   * Flexbox puts the image's bottom edge on the baseline; move it down by the 62 units below
+   * the brackets' foot, and take as much off the top margin so the title's box does not grow.
+   * The left trims the 20.5 units before the brackets' stroke, so they line up with the text
+   * below; the right trims the mark's 24-unit margin to the lockup's gap.
+   */
+  position: relative;
+  top: 1.148em; /* 62 / 54 */
+  margin: -1.148em -0.07em 0 -0.38em; /* 20.5 / 54 at the left */
 }
 
 /* A compact two-column comparison used on the alternatives page. */
