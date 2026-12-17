@@ -13,7 +13,7 @@ choice for every project. Here is where it fits.
 | Builds types at run time | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Usable as a map key | ✅ | ✅ | ✅ | ❌ (no `equals`) | ✅ |
 | Dependency weight | Commons Lang | all of Guava | Spring Core | Jackson | CDI API |
-| Surface area | one class | large | large | one class | one class |
+| Surface area | `TypeRef` + `TypeParameter` | large | large | one class | one class |
 
 ## Use Guava's `TypeToken` if
 

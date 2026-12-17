@@ -10,7 +10,7 @@ hide:
 
 <p class="jw-hero__tagline">General-purpose reflection utilities for Java.</p>
 
-Java 25+ · one class · one dependency
+Java 21+ · one small API · one dependency
 
 <div class="jw-mirror" role="img" aria-label="TypeRef of List of String, shown with its reflection">
   <span class="jw-mirror__face">TypeRef&lt;List&lt;String&gt;&gt;</span>
@@ -50,9 +50,15 @@ TypeRef.of(StringHandler.class).typeArgument(Handler.class, 0);
 // Optional[TypeRef<String>]
 ```
 
-**It is one class and one dependency.** Guava's `TypeToken` is the closest peer
+**It builds types, too.** When a type is only known at run time, `listOf`,
+`mapOf`, `arrayOf` and `where` assemble `List<Order>` or your own
+`Envelope<Order>` from its parts, and the result is equal to the same type
+written in source.
+
+**It is small, with one dependency.** Guava's `TypeToken` is the closest peer
 and brings all of Guava. Spring's `ResolvableType` is excellent and tied to
-Spring. Specular is `TypeRef` plus Commons Lang.
+Spring. Specular is `TypeRef` — plus `TypeParameter`, for `where` — and Commons
+Lang.
 
 **References are values.** Two references naming the same type are equal and
 hash alike no matter which `Type` implementation each happens to hold — one

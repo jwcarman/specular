@@ -32,10 +32,10 @@ TypeRef.of(StringHandler.class)
 // Optional[TypeRef<String>]
 ```
 
-The `Class<? super T>` bound means the compiler rejects asking about a class
-that is not a supertype of your reference — as long as it knows `T`. For a raw
-or wildcard reference it cannot, and then the answer is `Optional.empty()`
-rather than an exception.
+Both take any class, so they work on the `TypeRef<?>` that `fieldType`,
+`parameterType` and `returnType` return. Asking about a class the reference
+does not extend gives `Optional.empty()` from `typeArgument` and an
+`IllegalArgumentException` from `supertype`.
 
 ## The whole supertype, not just one argument
 
@@ -104,7 +104,7 @@ class is *itself* generic, the literal has already discarded its arguments:
 class Base<T> { public T get() { ... } }
 class Sub<X> extends Base<X> { }
 
-TypeRef.returnType(get, Sub.class).type();   // T — Sub.class never held the argument
+TypeRef.returnType(get, Sub.class).type();   // X — Sub.class never held an argument for it
 ```
 
 Pass a reference instead and the variable resolves all the way:
@@ -120,9 +120,8 @@ TypeRef.fieldType(items, new TypeRef<Sub<Map<String, Integer>>>() {});
 // TypeRef<List<Map<String, Integer>>>
 ```
 
-This is the same resolution the instance methods have always done — `typeArgument`
-and `supertype` accept a parameterized receiver — now available to the member
-factories too.
+It is the same resolution `typeArgument` and `supertype` do on a parameterized
+reference.
 
 !!! note "Passing null"
     Because the context is overloaded on `Class` and `TypeRef`, a bare `null`
@@ -181,13 +180,22 @@ stays bounded by it — `List<? extends T>` does not quietly widen to `List<?>` 
 so what comes back always describes the same set of types the declaration did.
 
 The same is true of a method's own type variables, which no class context can
-bind.
+bind. For those, `erasure()` gives the class the compiler itself would use — the
+erasure of the variable's first bound — and `upperBounds()` the bounds
+themselves; [Recipes](recipes.md#bind-a-generic-methods-own-type-variables)
+walks through it.
 
-**The answer is empty.** `typeArgument` reports `Optional.empty()` rather than
-handing back a reference to a dangling variable:
+**The answer is empty, or a variable.** A raw type binds nothing, so
+`typeArgument` reports `Optional.empty()` rather than inventing an answer. A
+reference that binds the argument to a variable — a `where` template — answers
+with that variable, which is exactly what it binds:
 
 ```java
 TypeRef.of(ArrayList.class).typeArgument(List.class, 0);   // Optional.empty()
+
+static <E> TypeRef<ArrayList<E>> template() { return new TypeRef<ArrayList<E>>() {}; }
+template().typeArgument(List.class, 0);                     // Optional[TypeRef<E>]
+template().supertype(List.class);                           // TypeRef<List<E>>
 ```
 
 Either way you can check what a reference still carries:
@@ -200,7 +208,8 @@ ref.unresolvedVariables();   // [X]
 
 A reference holding an unresolved variable cannot report a raw class —
 `rawClass()` throws — and its assignability answers are not meaningful. Check
-before you rely on it.
+before you rely on it, or use `erasure()`, which always answers: the erasure of
+a variable is the erasure of its first bound.
 
 ## Claiming a type reflection cannot know
 

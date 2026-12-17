@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/jwcarman/specular/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/specular/actions/workflows/maven.yml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Java](https://img.shields.io/badge/Java-25%2B-orange)](https://openjdk.org/)
+[![Java](https://img.shields.io/badge/Java-21%2B-orange)](https://openjdk.org/)
 [![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman/specular)](https://central.sonatype.com/artifact/org.jwcarman/specular)
 [![javadoc](https://javadoc.io/badge2/org.jwcarman/specular/javadoc.svg)](https://javadoc.io/doc/org.jwcarman/specular)
 
@@ -12,7 +12,7 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 
-General-purpose reflection utilities for Java. A single class — `TypeRef<T>` — wraps `java.lang.reflect.Type` with a super-type-token constructor, generic-aware assignability, full type-variable resolution against a subtype hierarchy, and ergonomic type-argument extraction.
+General-purpose reflection utilities for Java. One class — `TypeRef<T>`, with `TypeParameter<T>` as its helper for `where` — wraps `java.lang.reflect.Type` with a super-type-token constructor, generic-aware assignability, full type-variable resolution against a subtype hierarchy, and ergonomic type-argument extraction.
 
 **📖 Documentation: [jwcarman.org/specular](https://jwcarman.org/specular/) · API reference: [javadoc.io](https://javadoc.io/doc/org.jwcarman/specular)**
 
@@ -116,12 +116,21 @@ want to check without throwing.
 ```java
 Type     type()      // the captured Type (may be Class or ParameterizedType)
 Class<T> rawClass()  // erased raw class — e.g. Map.class for Map<String,Integer>
+Class<?> erasure()   // JLS erasure, never throws — Object for <T>, Number for <N extends Number>
+
+boolean isArray()  isPrimitive()  isParameterized()  isWildcard()  isTypeVariable()  isRaw()
+
+TypeRef<T>           wrap()      // int -> Integer, void -> Void; anything else unchanged
+TypeRef<T>           unwrap()    // Integer -> int, Void -> void; anything else unchanged
+Optional<TypeRef<?>> ownerType() // Outer<String> for Outer<String>.Inner
+List<TypeRef<?>>     upperBounds(), lowerBounds()  // of a wildcard or type variable
 ```
 
 `rawClass()` returns `Class<T>`, not `Class<?>`, so you can narrow a value with the checked
 `Class.cast` instead of writing an unchecked cast at the call site. The library's single
 unchecked cast is isolated and documented in one method. It throws `IllegalArgumentException`
-for a type with no single erased class, such as an unresolved type variable.
+for a type with no single erased class, such as an unresolved type variable or `E[]`; use
+`erasure()` when the type may hold one.
 
 ### Reflection-driven factories
 
@@ -137,11 +146,11 @@ The `context`-aware overloads substitute type variables inherited from generic s
 ### Type-variable resolution
 
 ```java
-Optional<TypeRef<?>> typeArgument(Class<? super T> definingClass, int index)
-TypeRef<?>           supertype(Class<? super T> supertype)
+Optional<TypeRef<?>> typeArgument(Class<?> definingClass, int index)
+TypeRef<?>           supertype(Class<?> supertype)
 ```
 
-`typeArgument` pulls out a single bound type argument. `supertype` returns the fully-parameterized form of a supertype in this type's hierarchy, transitively. The `<? super T>` bound is enforced at compile time — you can't ask about a class unrelated to your TypeRef.
+`typeArgument` pulls out a single bound type argument. `supertype` returns the fully-parameterized form of a supertype in this type's hierarchy, transitively. Both take any class, so they work on the `TypeRef<?>` the reflection-driven factories return: asking about a class the type does not extend gives `Optional.empty()` from `typeArgument` and `IllegalArgumentException` from `supertype`.
 
 ```java
 TypeRef.of(StringHandler.class).typeArgument(Handler.class, 0);
@@ -178,11 +187,11 @@ Delegates to Apache Commons Lang `TypeUtils.isAssignable`, honoring Java's invar
 - **Spring `ResolvableType`** — Spring-only, tightly coupled to the framework.
 - **CDI `TypeLiteral<T>`** — CDI-only.
 
-Specular aims to be the minimal, framework-neutral option: one class, commons-lang3 as the only runtime dep.
+Specular aims to be the minimal, framework-neutral option: one small API, commons-lang3 as the only runtime dep.
 
 ## Requirements
 
-- Java 25+
+- Java 21+
 - Apache Commons Lang 3 (runtime)
 
 ## License

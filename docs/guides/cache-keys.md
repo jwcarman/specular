@@ -16,16 +16,17 @@ registry.put(new TypeRef<List<Integer>>() {}, "registered");
 
 registry.get(TypeRef.listOf(TypeRef.of(Integer.class)));          // "registered"
 registry.get(TypeRef.returnType(method, IntegerBox.class));       // "registered"
-registry.get(TypeRef.of(StringHolder.class).supertype(List.class)); // as applicable
+registry.get(TypeRef.of(guavaToken.getType()));                  // "registered"
 ```
 
-All three of those hold a *different* `Type` implementation — one reflected by
-the JDK, one built by Specular, one produced by Commons Lang while resolving
-variables. They still find each other.
+The key was reflected by the JDK; the first two lookups hold a type Specular
+built, and the third one Guava built. Three implementations of
+`ParameterizedType`, and they still find each other.
 
 ## Why that needs saying
 
-The JDK, Commons Lang and Specular each implement `ParameterizedType`. They
+The JDK, Specular, Guava, Gson and Commons Lang each implement
+`ParameterizedType`. They
 agree on `equals` — the interface's contract is structural — but they compute
 `hashCode` differently. Delegating to the held type's `hashCode` therefore
 produces two references that are `equals` yet hash apart, which is a violation

@@ -14,8 +14,14 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 21 is the baseline the library compiles for; 25 is the current LTS and runs the analysis.
+        java: [ '21', '25' ]
+    name: test (Java ${{ matrix.java }})
     permissions:
       contents: read
       # lets the job request a GitHub OIDC token for secretless SonarQube Cloud analysis
@@ -26,10 +32,10 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Set up JDK 25
+    - name: Set up JDK ${{ matrix.java }}
       uses: actions/setup-java@v6
       with:
-        java-version: '25'
+        java-version: ${{ matrix.java }}
         distribution: 'liberica'
         cache: maven
 
@@ -39,6 +45,7 @@ jobs:
     - name: Authenticate to SonarQube Cloud
       id: auth
       if: >-
+        matrix.java == '25' &&
         github.actor != 'dependabot[bot]' &&
         (github.event_name != 'pull_request' ||
          github.event.pull_request.head.repo.full_name == github.repository)
@@ -51,3 +58,14 @@ jobs:
         else
           mvn -Pci -B verify
         fi
+
+  # The "Protect main" ruleset requires a check named `build`. Matrix legs report as
+  # `test (Java 21)` and `test (Java 25)`, so this job stands in for them: it passes only when
+  # every leg passed, and keeps the required check stable however the matrix changes.
+  build:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every Java version to pass
+        run: test "${{ needs.test.result }}" = "success"

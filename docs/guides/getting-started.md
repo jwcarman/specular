@@ -10,7 +10,7 @@
 </dependency>
 ```
 
-Java 25 or newer. The only runtime dependency is Apache Commons Lang 3.
+Java 21 or newer. The only runtime dependency is Apache Commons Lang 3.
 
 On the module path, Specular is `org.jwcarman.specular`:
 
@@ -78,7 +78,14 @@ ref.type();            // the java.lang.reflect.Type
 ref.rawClass();        // List.class, typed as Class<List<String>>
 ref.typeArguments();   // [TypeRef<String>]
 ref.componentType();   // Optional.empty() — not an array
+ref.isParameterized(); // true
 ```
+
+Each kind of type has a check — `isParameterized`, `isArray`, `isPrimitive`,
+`isWildcard`, `isTypeVariable`, `isRaw` — and the questions that go with it:
+`componentType()` for an array, `upperBounds()` and `lowerBounds()` for a
+wildcard or variable, `ownerType()` for an inner class, `wrap()` and `unwrap()`
+for primitives. [Recipes](recipes.md#look-before-you-leap) has the full table.
 
 `rawClass()` returns `Class<T>` rather than `Class<?>`, so you can narrow a value
 with the checked `Class.cast` instead of writing an unchecked cast:
@@ -140,6 +147,8 @@ happens when a variable cannot be resolved.
   building one when the type is only known at run time.
 - [Resolving Type Variables](resolving.md) — parameters, return types, fields
   and hierarchies.
+- [Recipes](recipes.md) — resolving a handler's types, unwrapping element
+  types, primitives, and a generic method's own variables.
 - [Using References as Keys](cache-keys.md) — the registry pattern, and the
   equality contract that makes it work.
 - [Choosing a Library](alternatives.md) — honest comparison with Guava, Spring,
