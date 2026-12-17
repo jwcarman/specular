@@ -264,6 +264,12 @@
                                 <artifactId>pitest-history-plugin</artifactId>
                                 <version>0.0.1</version>
                             </dependency>
+                            <!-- Publishes the score for the README badge; CI adds the stryker-dashboard format -->
+                            <dependency>
+                                <groupId>it.mulders.stryker</groupId>
+                                <artifactId>pit-dashboard-reporter</artifactId>
+                                <version>0.3.23</version>
+                            </dependency>
                         </dependencies>
                         <configuration>
                             <targetClasses>
