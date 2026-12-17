@@ -27,7 +27,7 @@
     <packaging>jar</packaging>
 
     <name>Specular</name>
-    <description>General-purpose reflection utilities for Java</description>
+    <description>Java generics, resolved. Capture a type with TypeRef, then ask what its fields, methods, and supertypes really are.</description>
     <url>https://github.com/jwcarman/specular</url>
     <inceptionYear>2026</inceptionYear>
 

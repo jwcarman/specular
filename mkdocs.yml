@@ -15,7 +15,7 @@
 #
 
 site_name: Specular
-site_description: General-purpose reflection utilities for Java.
+site_description: Java generics, resolved. Capture a type with TypeRef, then ask what its fields, methods, and supertypes really are.
 site_url: https://jwcarman.org/specular/
 repo_url: https://github.com/jwcarman/specular
 repo_name: jwcarman/specular
