@@ -155,8 +155,9 @@ class BoundsCorpusGeneratorTest {
         .forEach(e -> lines.add((e.getValue() ? "accept " : "reject ") + e.getKey()));
     Files.write(CORPUS, lines, StandardCharsets.UTF_8);
 
-    assertThat(verdicts).hasSize(declarations.size() - UNDECIDED.size());
-    assertThat(verdicts).containsValues(true, false);
+    assertThat(verdicts)
+        .hasSize(declarations.size() - UNDECIDED.size())
+        .containsValues(true, false);
   }
 
   /** Every declaration of the grid, in the written form {@code bounds-javac.txt} uses. */
