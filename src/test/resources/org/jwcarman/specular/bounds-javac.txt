@@ -1,6 +1,6 @@
-# javac's verdict on each declaration, from BoundsCorpusGenerator with javac 25.0.5.1+5-LTS.
+# javac's verdict on each declaration, from BoundsCorpusGeneratorTest with javac 25.0.5.1+5-LTS.
 # A type that javac rejects must make TypeRef.parameterized throw; one it accepts must not.
-# Regenerate: mvn test -Dtest=BoundsCorpusGenerator -Dspecular.regenerateBounds=true
+# Regenerate: mvn test -Dtest=BoundsCorpusGeneratorTest -Dspecular.regenerateBounds=true
 # javac crashes on this even alone, so it is left out: Chain<? super Integer, ?, ? extends Number>
 reject Base<? extends ArrayList<String>>
 reject Base<? extends Box<?>>
