@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -148,6 +149,58 @@ class TypeRefAssignableTest {
       TypeRef<List<String>> target = new TypeRef<>() {};
       TypeRef<ArrayList<String>> source = new TypeRef<>() {};
       assertThat(target.isAssignableFrom(source)).isTrue();
+    }
+  }
+
+  @Nested
+  class A_wildcard {
+
+    private final Type extendsNumber = argumentOf(new TypeRef<List<? extends Number>>() {});
+    private final Type extendsInteger = argumentOf(new TypeRef<List<? extends Integer>>() {});
+    private final Type superInteger = argumentOf(new TypeRef<List<? super Integer>>() {});
+
+    private static Type argumentOf(TypeRef<?> list) {
+      return list.typeArguments().get(0).type();
+    }
+
+    @Test
+    void as_the_target_accepts_a_type_within_its_bounds() {
+      assertThat(TypeRef.of(extendsNumber).isAssignableFrom(Integer.class)).isTrue();
+    }
+
+    @Test
+    void as_the_target_rejects_a_type_outside_its_bounds() {
+      assertThat(TypeRef.of(extendsNumber).isAssignableFrom(String.class)).isFalse();
+    }
+
+    @Test
+    void as_the_source_is_assignable_to_its_upper_bound() {
+      assertThat(TypeRef.of(Number.class).isAssignableFrom(extendsInteger)).isTrue();
+    }
+
+    @Test
+    void as_the_source_is_captured_so_its_bound_can_meet_a_parameterized_target() {
+      Type extendsListOfString = argumentOf(new TypeRef<List<? extends List<String>>>() {});
+
+      assertThat(new TypeRef<Collection<String>>() {}.isAssignableFrom(extendsListOfString))
+          .isTrue();
+    }
+
+    @Test
+    void as_the_source_keeps_the_type_arguments_of_an_array_bound() {
+      Type extendsArrayOfListOfInteger =
+          argumentOf(new TypeRef<List<? extends List<Integer>[]>>() {});
+
+      assertThat(new TypeRef<List<String>[]>() {}.isAssignableFrom(extendsArrayOfListOfInteger))
+          .isFalse();
+      assertThat(new TypeRef<List<Integer>[]>() {}.isAssignableFrom(extendsArrayOfListOfInteger))
+          .isTrue();
+    }
+
+    @Test
+    void as_the_source_with_only_a_lower_bound_is_assignable_only_to_object() {
+      assertThat(TypeRef.of(Number.class).isAssignableFrom(superInteger)).isFalse();
+      assertThat(TypeRef.of(Object.class).isAssignableFrom(superInteger)).isTrue();
     }
   }
 

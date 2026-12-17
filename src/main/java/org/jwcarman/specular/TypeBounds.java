@@ -26,7 +26,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import org.apache.commons.lang3.reflect.TypeUtils;
 
 /**
  * Whether a parameterized type is well-formed (JLS §4.5): each argument within its parameter's
@@ -225,9 +224,22 @@ final class TypeBounds {
   private static boolean isSubtype(Type s, Type t) {
     if (t instanceof WildcardType wildcard) {
       return wildcard.getLowerBounds().length > 0
-          && new Subtyping().isSubtype(s, wildcard.getLowerBounds()[0]);
+          && Subtyping.STRICT.isSubtype(s, wildcard.getLowerBounds()[0]);
     }
-    return new Subtyping().isSubtype(s, t);
+    return Subtyping.STRICT.isSubtype(s, t);
+  }
+
+  /**
+   * Whether a value of reference type {@code s} can be assigned to {@code t}: subtyping, or an
+   * unchecked conversion from a raw type. A wildcard {@code s} stands for whatever it captures; a
+   * wildcard {@code t} accepts whatever lies within its bounds.
+   */
+  static boolean isAssignableReference(Type s, Type t) {
+    Type source = s instanceof WildcardType wildcard ? new Capture(wildcard) : s;
+    if (t instanceof WildcardType wildcard) {
+      return Subtyping.STRICT.contains(wildcard, source);
+    }
+    return Subtyping.UNCHECKED.isSubtype(source, t);
   }
 
   /**
@@ -343,7 +355,7 @@ final class TypeBounds {
     if (b instanceof WildcardType wildcard) {
       return outside(a, wildcard);
     }
-    return !TypeUtils.equals(a, b);
+    return !TypeRef.sameType(a, b);
   }
 
   /**
@@ -377,11 +389,26 @@ final class TypeBounds {
   }
 
   // --------------------------------------------------------------------------------------------
-  // Subtyping (JLS §4.10), strict: no unchecked conversion
+  // Subtyping (JLS §4.10)
   // --------------------------------------------------------------------------------------------
 
-  /** One subtyping question, with the pairs already under consideration to cut cycles. */
+  /**
+   * One subtyping question. Bound checks ask it strictly; assignment also allows an unchecked
+   * conversion from a raw type, at the top level and through array components only: inside a type
+   * argument, a raw type is just another type.
+   */
   private static final class Subtyping {
+
+    /** Holding no state, each mode is shared. */
+    static final Subtyping STRICT = new Subtyping(false);
+
+    static final Subtyping UNCHECKED = new Subtyping(true);
+
+    private final boolean allowsUnchecked;
+
+    private Subtyping(boolean allowsUnchecked) {
+      this.allowsUnchecked = allowsUnchecked;
+    }
 
     /*
      * Every step either moves into a smaller part of t, or trades a capture in s for its bound;
@@ -393,10 +420,15 @@ final class TypeBounds {
         // A capture as the supertype: s lies under it when s lies under its lower bound.
         return capture.lower != null && isSubtype(s, capture.lower);
       }
-      // Free variables never get this far: fits() answers for them before asking.
-      return s instanceof Capture capture
-          ? anyUpper(capture.upperBounds(), t)
-          : isSubtypeOfTarget(s, t);
+      if (s instanceof Capture capture) {
+        return anyUpper(capture.upperBounds(), t);
+      }
+      // A bound check meets no variable here: fits() answers for them before asking.
+      if (s instanceof TypeVariable<?> variable) {
+        return same(s, t) || anyUpper(List.of(variable.getBounds()), t);
+      }
+      // Only the variable itself, or something bounded by it, lies under a type variable.
+      return !(t instanceof TypeVariable<?>) && isSubtypeOfTarget(s, t);
     }
 
     private boolean anyUpper(List<Type> bounds, Type t) {
@@ -447,7 +479,10 @@ final class TypeBounds {
         for (int i = 0; i < variables.length; i++) {
           Type mine = projected.get().get(variables[i]);
           // Missing means s reaches t only through a raw type: an unchecked conversion.
-          if (mine == null || !contains(arguments[i], mine)) {
+          if (mine == null) {
+            return allowsUnchecked;
+          }
+          if (!contains(arguments[i], mine)) {
             return false;
           }
         }
@@ -466,25 +501,25 @@ final class TypeBounds {
       return new SyntheticParameterizedType(parameterized.getOwnerType(), raw, captured);
     }
 
-    /** Type argument containment (JLS §4.5.1). */
+    /** Type argument containment (JLS §4.5.1), always strict. */
     private boolean contains(Type outer, Type inner) {
       // inner is never a wildcard: s was captured before it was projected, and a supertype as
       // declared has no wildcard arguments of its own.
       if (outer instanceof WildcardType wildcard) {
         for (Type upper : wildUpperBounds(wildcard)) {
-          if (!isSubtype(inner, upper)) {
+          if (!STRICT.isSubtype(inner, upper)) {
             return false;
           }
         }
         Type lower = lowerBound(wildcard);
-        return lower == null || isSubtype(lower, inner);
+        return lower == null || STRICT.isSubtype(lower, inner);
       }
       return same(outer, inner);
     }
 
     /** Structural equality; a capture equals only itself. */
     private static boolean same(Type a, Type b) {
-      return TypeUtils.equals(a, b);
+      return TypeRef.sameType(a, b);
     }
   }
 

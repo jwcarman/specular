@@ -10,7 +10,7 @@
 </dependency>
 ```
 
-Java 21 or newer. The only runtime dependency is Apache Commons Lang 3.
+Java 21 or newer, and nothing else: Specular has no runtime dependencies.
 
 On the module path, Specular is `org.jwcarman.specular`:
 

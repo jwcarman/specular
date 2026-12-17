@@ -12,7 +12,7 @@ choice for every project. Here is where it fits.
 | Generic-aware assignability | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Builds types at run time | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Usable as a map key | ✅ | ✅ | ✅ | ❌ (no `equals`) | ✅ |
-| Dependency weight | Commons Lang | all of Guava | Spring Core | Jackson | CDI API |
+| Dependency weight | none | all of Guava | Spring Core | Jackson | CDI API |
 | Surface area | `TypeRef` + `TypeParameter` | large | large | one class | one class |
 
 ## Use Guava's `TypeToken` if
@@ -49,7 +49,7 @@ You are passing a type to CDI. Same shape as Jackson's: capture only.
 
 You are writing a **library** that needs to reason about generic types and does
 not want to hand its users a framework dependency. That is the case it was built
-for: one class, one small dependency, no opinion about how your application is
+for: one class, no dependencies, no opinion about how your application is
 assembled.
 
 It is also a reasonable pick in an application that needs type resolution
@@ -64,4 +64,4 @@ honest advice is to use it.
 
 What Specular offers in exchange is a surface small enough to read in one
 sitting, failure modes that surface where the mistake is made rather than three
-frames later, and no transitive dependency beyond Commons Lang.
+frames later, and no transitive dependencies at all.

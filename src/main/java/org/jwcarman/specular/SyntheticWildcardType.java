@@ -25,9 +25,9 @@ import java.util.StringJoiner;
  * substitution rather than discarded.
  *
  * <p>Bounds are normalised the way the JDK models them: the upper bounds of an unbounded or
- * lower-bounded wildcard are {@code [Object.class]}, never empty. Commons Lang can produce a
- * wildcard with an empty upper-bound array, which is equal to {@code ? extends Object} but does not
- * look like it; normalising here keeps equality and hashing in step.
+ * lower-bounded wildcard are {@code [Object.class]}, never empty. Another implementation can
+ * produce a wildcard with an empty upper-bound array, which is equal to {@code ? extends Object}
+ * but does not look like it; normalising here keeps equality and hashing in step.
  *
  * <p>Package-private: an implementation detail of substitution, handed to callers as the {@link
  * WildcardType} interface.
