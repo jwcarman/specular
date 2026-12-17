@@ -12,11 +12,6 @@ hide:
 
 Java 21+ · one small API · one dependency
 
-<div class="jw-mirror" role="img" aria-label="TypeRef of List of String, shown with its reflection">
-  <span class="jw-mirror__face">TypeRef&lt;List&lt;String&gt;&gt;</span>
-  <span class="jw-mirror__glass" aria-hidden="true">TypeRef&lt;List&lt;String&gt;&gt;</span>
-</div>
-
 <p class="jw-hero__actions">
   <a class="md-button md-button--primary" href="guides/getting-started/">Get started</a>
   <a class="md-button" href="https://github.com/jwcarman/specular">View on GitHub</a>
