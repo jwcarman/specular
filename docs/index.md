@@ -80,7 +80,7 @@ away. A half-substituted template is an error at the point you build it.
 <dependency>
     <groupId>org.jwcarman</groupId>
     <artifactId>specular</artifactId>
-    <version>0.5.0</version>
+    <version>0.6.0</version>
 </dependency>
 ```
 
