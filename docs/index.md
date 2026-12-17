@@ -6,6 +6,11 @@ hide:
 
 <div class="jw-hero" markdown>
 
+<p class="jw-hero__logo">
+  <img src="assets/logo/glint.svg#only-light" alt="" width="112" height="112">
+  <img src="assets/logo/glint-dark.svg#only-dark" alt="" width="112" height="112">
+</p>
+
 # Specular
 
 <p class="jw-hero__tagline">General-purpose reflection utilities for Java.</p>
