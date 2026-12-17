@@ -8,7 +8,7 @@ hide:
 
 # Specular
 
-<p class="jw-hero__tagline">General-purpose reflection utilities for Java.</p>
+<p class="jw-hero__tagline">Java generics, resolved. Capture a type with TypeRef, then ask what its fields, methods, and supertypes really are.</p>
 
 Java 21+ · one small API · one dependency
 
