@@ -1,24 +1,31 @@
-# javac's verdict on each declaration: compiled one per file where javac's batch run crashed.
+# javac's verdict on each declaration, from BoundsCorpusGenerator with javac 25.0.5.1+5-LTS.
 # A type that javac rejects must make TypeRef.parameterized throw; one it accepts must not.
+# Regenerate: mvn test -Dtest=BoundsCorpusGenerator -Dspecular.regenerateBounds=true
+# javac crashes on this even alone, so it is left out: Chain<? super Integer, ?, ? extends Number>
 reject Base<? extends ArrayList<String>>
 reject Base<? extends Box<?>>
 accept Base<? extends Comparable<?>>
 accept Base<? extends Comparable<String>>
+reject Base<? extends Enum<?>>
 reject Base<? extends Fin>
 reject Base<? extends Foo<?>>
 reject Base<? extends Integer>
 accept Base<? extends List<Integer>>
+accept Base<? extends List<String>>
 reject Base<? extends Number>
 reject Base<? extends Number[]>
 reject Base<? extends Open>
+reject Base<? extends RecImpl>
 accept Base<? extends Runnable>
 reject Base<? extends String>
 accept Base<? extends Sub>
 reject Base<? super ArrayList<String>>
 reject Base<? super Integer>
 reject Base<? super Number>
+reject Base<? super RecImpl>
 reject Base<? super String>
 accept Base<? super Sub>
+reject Base<? super TimeUnit>
 accept Base<?>
 reject Base<ArrayList<Integer>>
 reject Base<ArrayList<String>>
@@ -28,7 +35,11 @@ reject Base<Base>
 reject Base<Box<?>>
 reject Base<Box<Integer>>
 reject Base<Box>
+reject Base<Collection<Integer>>
+reject Base<Collection>
 reject Base<Comparable<Integer>>
+reject Base<Comparable<Number>>
+reject Base<Comparable<Object>>
 reject Base<Comparable<String>>
 reject Base<Comparable>
 reject Base<Date>
@@ -38,94 +49,311 @@ reject Base<Fin>
 reject Base<Foo<?>>
 reject Base<Foo<String>>
 reject Base<Foo>
+reject Base<HashMap<Number,Integer>>
+reject Base<HashMap>
+reject Base<IntStream>
 reject Base<Integer>
 reject Base<Integer[]>
+reject Base<List<? extends Number>>
 reject Base<List<? extends String>>
+reject Base<List<Integer>>
+reject Base<List<Number>>
 reject Base<List<String>>
 reject Base<List>
+reject Base<Map<Integer,Integer>>
+reject Base<Map<Number,Number>>
+reject Base<Map>
 reject Base<Number>
 reject Base<Number[]>
 reject Base<Object>
 reject Base<Object[]>
 reject Base<Open>
+reject Base<Rec<RecImpl>>
+reject Base<Rec>
+reject Base<RecImpl>
 reject Base<Runnable>
+reject Base<Set<Integer>>
+reject Base<Set>
 reject Base<StrList>
+reject Base<Stream<String>>
+reject Base<Stream>
 reject Base<String>
 accept Base<Sub>
 reject Base<SubSub>
+reject Base<Thread.State>
 reject Base<Thread>
 reject Base<TimeUnit>
 reject Base<int[]>
+accept BaseStream<?, ? extends ArrayList<String>>
+accept BaseStream<?, ? extends Box<?>>
+accept BaseStream<?, ? extends Comparable<?>>
+accept BaseStream<?, ? extends Comparable<String>>
 accept BaseStream<?, ? extends Enum<?>>
+reject BaseStream<?, ? extends Fin>
+accept BaseStream<?, ? extends Foo<?>>
+reject BaseStream<?, ? extends Integer>
+accept BaseStream<?, ? extends List<Integer>>
+accept BaseStream<?, ? extends List<String>>
+accept BaseStream<?, ? extends Number>
+reject BaseStream<?, ? extends Number[]>
+accept BaseStream<?, ? extends Open>
 accept BaseStream<?, ? extends RecImpl>
+accept BaseStream<?, ? extends Runnable>
 reject BaseStream<?, ? extends String>
+accept BaseStream<?, ? extends Sub>
+reject BaseStream<?, ? super ArrayList<String>>
+reject BaseStream<?, ? super Integer>
+reject BaseStream<?, ? super Number>
 reject BaseStream<?, ? super RecImpl>
+reject BaseStream<?, ? super String>
+reject BaseStream<?, ? super Sub>
 reject BaseStream<?, ? super TimeUnit>
 accept BaseStream<?, ?>
+reject BaseStream<?, ArrayList<Integer>>
+reject BaseStream<?, ArrayList<String>>
+reject BaseStream<?, ArrayList>
+reject BaseStream<?, Base<Sub>>
+reject BaseStream<?, Base>
+reject BaseStream<?, Box<?>>
+reject BaseStream<?, Box<Integer>>
+reject BaseStream<?, Box>
+reject BaseStream<?, Collection<Integer>>
+reject BaseStream<?, Collection>
+reject BaseStream<?, Comparable<Integer>>
+reject BaseStream<?, Comparable<Number>>
+reject BaseStream<?, Comparable<Object>>
+reject BaseStream<?, Comparable<String>>
+reject BaseStream<?, Comparable>
+reject BaseStream<?, Date>
 reject BaseStream<?, Enum<?>>
+reject BaseStream<?, Enum>
+reject BaseStream<?, Fin>
+reject BaseStream<?, Foo<?>>
+reject BaseStream<?, Foo<String>>
+reject BaseStream<?, Foo>
+reject BaseStream<?, HashMap<Number,Integer>>
+reject BaseStream<?, HashMap>
 accept BaseStream<?, IntStream>
+reject BaseStream<?, Integer>
+reject BaseStream<?, Integer[]>
+reject BaseStream<?, List<? extends Number>>
+reject BaseStream<?, List<? extends String>>
+reject BaseStream<?, List<Integer>>
+reject BaseStream<?, List<Number>>
+reject BaseStream<?, List<String>>
+reject BaseStream<?, List>
+reject BaseStream<?, Map<Integer,Integer>>
+reject BaseStream<?, Map<Number,Number>>
+reject BaseStream<?, Map>
+reject BaseStream<?, Number>
+reject BaseStream<?, Number[]>
 reject BaseStream<?, Object>
+reject BaseStream<?, Object[]>
+reject BaseStream<?, Open>
 reject BaseStream<?, Rec<RecImpl>>
 reject BaseStream<?, Rec>
 reject BaseStream<?, RecImpl>
+reject BaseStream<?, Runnable>
+reject BaseStream<?, Set<Integer>>
+reject BaseStream<?, Set>
+reject BaseStream<?, StrList>
 accept BaseStream<?, Stream<String>>
 reject BaseStream<?, Stream>
 reject BaseStream<?, String>
+reject BaseStream<?, Sub>
+reject BaseStream<?, SubSub>
 reject BaseStream<?, Thread.State>
+reject BaseStream<?, Thread>
 reject BaseStream<?, TimeUnit>
+reject BaseStream<?, int[]>
+accept BaseStream<Integer, ? extends ArrayList<String>>
+accept BaseStream<Integer, ? extends Box<?>>
+accept BaseStream<Integer, ? extends Comparable<?>>
+accept BaseStream<Integer, ? extends Comparable<String>>
 accept BaseStream<Integer, ? extends Enum<?>>
+reject BaseStream<Integer, ? extends Fin>
+accept BaseStream<Integer, ? extends Foo<?>>
+reject BaseStream<Integer, ? extends Integer>
+accept BaseStream<Integer, ? extends List<Integer>>
+accept BaseStream<Integer, ? extends List<String>>
+accept BaseStream<Integer, ? extends Number>
+reject BaseStream<Integer, ? extends Number[]>
+accept BaseStream<Integer, ? extends Open>
 accept BaseStream<Integer, ? extends RecImpl>
+accept BaseStream<Integer, ? extends Runnable>
 reject BaseStream<Integer, ? extends String>
+accept BaseStream<Integer, ? extends Sub>
+reject BaseStream<Integer, ? super ArrayList<String>>
+reject BaseStream<Integer, ? super Integer>
+reject BaseStream<Integer, ? super Number>
 reject BaseStream<Integer, ? super RecImpl>
+reject BaseStream<Integer, ? super String>
+reject BaseStream<Integer, ? super Sub>
 reject BaseStream<Integer, ? super TimeUnit>
 accept BaseStream<Integer, ?>
+reject BaseStream<Integer, ArrayList<Integer>>
+reject BaseStream<Integer, ArrayList<String>>
+reject BaseStream<Integer, ArrayList>
+reject BaseStream<Integer, Base<Sub>>
+reject BaseStream<Integer, Base>
+reject BaseStream<Integer, Box<?>>
+reject BaseStream<Integer, Box<Integer>>
+reject BaseStream<Integer, Box>
+reject BaseStream<Integer, Collection<Integer>>
+reject BaseStream<Integer, Collection>
+reject BaseStream<Integer, Comparable<Integer>>
+reject BaseStream<Integer, Comparable<Number>>
+reject BaseStream<Integer, Comparable<Object>>
+reject BaseStream<Integer, Comparable<String>>
+reject BaseStream<Integer, Comparable>
+reject BaseStream<Integer, Date>
 reject BaseStream<Integer, Enum<?>>
+reject BaseStream<Integer, Enum>
+reject BaseStream<Integer, Fin>
+reject BaseStream<Integer, Foo<?>>
+reject BaseStream<Integer, Foo<String>>
+reject BaseStream<Integer, Foo>
+reject BaseStream<Integer, HashMap<Number,Integer>>
+reject BaseStream<Integer, HashMap>
 accept BaseStream<Integer, IntStream>
+reject BaseStream<Integer, Integer>
+reject BaseStream<Integer, Integer[]>
+reject BaseStream<Integer, List<? extends Number>>
+reject BaseStream<Integer, List<? extends String>>
+reject BaseStream<Integer, List<Integer>>
+reject BaseStream<Integer, List<Number>>
+reject BaseStream<Integer, List<String>>
+reject BaseStream<Integer, List>
+reject BaseStream<Integer, Map<Integer,Integer>>
+reject BaseStream<Integer, Map<Number,Number>>
+reject BaseStream<Integer, Map>
+reject BaseStream<Integer, Number>
+reject BaseStream<Integer, Number[]>
 reject BaseStream<Integer, Object>
+reject BaseStream<Integer, Object[]>
+reject BaseStream<Integer, Open>
 reject BaseStream<Integer, Rec<RecImpl>>
 reject BaseStream<Integer, Rec>
 reject BaseStream<Integer, RecImpl>
+reject BaseStream<Integer, Runnable>
+reject BaseStream<Integer, Set<Integer>>
+reject BaseStream<Integer, Set>
+reject BaseStream<Integer, StrList>
 reject BaseStream<Integer, Stream<String>>
 reject BaseStream<Integer, Stream>
 reject BaseStream<Integer, String>
+reject BaseStream<Integer, Sub>
+reject BaseStream<Integer, SubSub>
 reject BaseStream<Integer, Thread.State>
+reject BaseStream<Integer, Thread>
 reject BaseStream<Integer, TimeUnit>
+reject BaseStream<Integer, int[]>
+accept BaseStream<String, ? extends ArrayList<String>>
+accept BaseStream<String, ? extends Box<?>>
+accept BaseStream<String, ? extends Comparable<?>>
+accept BaseStream<String, ? extends Comparable<String>>
 accept BaseStream<String, ? extends Enum<?>>
+reject BaseStream<String, ? extends Fin>
+accept BaseStream<String, ? extends Foo<?>>
+reject BaseStream<String, ? extends Integer>
+accept BaseStream<String, ? extends List<Integer>>
+accept BaseStream<String, ? extends List<String>>
+accept BaseStream<String, ? extends Number>
+reject BaseStream<String, ? extends Number[]>
+accept BaseStream<String, ? extends Open>
 accept BaseStream<String, ? extends RecImpl>
+accept BaseStream<String, ? extends Runnable>
 reject BaseStream<String, ? extends String>
+accept BaseStream<String, ? extends Sub>
+reject BaseStream<String, ? super ArrayList<String>>
+reject BaseStream<String, ? super Integer>
+reject BaseStream<String, ? super Number>
 reject BaseStream<String, ? super RecImpl>
+reject BaseStream<String, ? super String>
+reject BaseStream<String, ? super Sub>
 reject BaseStream<String, ? super TimeUnit>
 accept BaseStream<String, ?>
+reject BaseStream<String, ArrayList<Integer>>
+reject BaseStream<String, ArrayList<String>>
+reject BaseStream<String, ArrayList>
+reject BaseStream<String, Base<Sub>>
+reject BaseStream<String, Base>
+reject BaseStream<String, Box<?>>
+reject BaseStream<String, Box<Integer>>
+reject BaseStream<String, Box>
+reject BaseStream<String, Collection<Integer>>
+reject BaseStream<String, Collection>
+reject BaseStream<String, Comparable<Integer>>
+reject BaseStream<String, Comparable<Number>>
+reject BaseStream<String, Comparable<Object>>
+reject BaseStream<String, Comparable<String>>
+reject BaseStream<String, Comparable>
+reject BaseStream<String, Date>
 reject BaseStream<String, Enum<?>>
+reject BaseStream<String, Enum>
+reject BaseStream<String, Fin>
+reject BaseStream<String, Foo<?>>
+reject BaseStream<String, Foo<String>>
+reject BaseStream<String, Foo>
+reject BaseStream<String, HashMap<Number,Integer>>
+reject BaseStream<String, HashMap>
 reject BaseStream<String, IntStream>
+reject BaseStream<String, Integer>
+reject BaseStream<String, Integer[]>
+reject BaseStream<String, List<? extends Number>>
+reject BaseStream<String, List<? extends String>>
+reject BaseStream<String, List<Integer>>
+reject BaseStream<String, List<Number>>
+reject BaseStream<String, List<String>>
+reject BaseStream<String, List>
+reject BaseStream<String, Map<Integer,Integer>>
+reject BaseStream<String, Map<Number,Number>>
+reject BaseStream<String, Map>
+reject BaseStream<String, Number>
+reject BaseStream<String, Number[]>
 reject BaseStream<String, Object>
+reject BaseStream<String, Object[]>
+reject BaseStream<String, Open>
 reject BaseStream<String, Rec<RecImpl>>
 reject BaseStream<String, Rec>
 reject BaseStream<String, RecImpl>
+reject BaseStream<String, Runnable>
+reject BaseStream<String, Set<Integer>>
+reject BaseStream<String, Set>
+reject BaseStream<String, StrList>
 accept BaseStream<String, Stream<String>>
 reject BaseStream<String, Stream>
 reject BaseStream<String, String>
+reject BaseStream<String, Sub>
+reject BaseStream<String, SubSub>
 reject BaseStream<String, Thread.State>
+reject BaseStream<String, Thread>
 reject BaseStream<String, TimeUnit>
+reject BaseStream<String, int[]>
 reject Box<? extends ArrayList<String>>
 reject Box<? extends Box<?>>
 accept Box<? extends Comparable<?>>
 accept Box<? extends Comparable<String>>
+reject Box<? extends Enum<?>>
 reject Box<? extends Fin>
 reject Box<? extends Foo<?>>
 accept Box<? extends Integer>
 accept Box<? extends List<Integer>>
+accept Box<? extends List<String>>
 accept Box<? extends Number>
 reject Box<? extends Number[]>
 reject Box<? extends Open>
+reject Box<? extends RecImpl>
 accept Box<? extends Runnable>
 reject Box<? extends String>
 reject Box<? extends Sub>
 reject Box<? super ArrayList<String>>
 accept Box<? super Integer>
 accept Box<? super Number>
+reject Box<? super RecImpl>
 reject Box<? super String>
 reject Box<? super Sub>
+reject Box<? super TimeUnit>
 accept Box<?>
 reject Box<ArrayList<Integer>>
 reject Box<ArrayList<String>>
@@ -135,7 +363,11 @@ reject Box<Base>
 reject Box<Box<?>>
 reject Box<Box<Integer>>
 reject Box<Box>
+reject Box<Collection<Integer>>
+reject Box<Collection>
 reject Box<Comparable<Integer>>
+reject Box<Comparable<Number>>
+reject Box<Comparable<Object>>
 reject Box<Comparable<String>>
 reject Box<Comparable>
 reject Box<Date>
@@ -145,21 +377,38 @@ reject Box<Fin>
 reject Box<Foo<?>>
 reject Box<Foo<String>>
 reject Box<Foo>
+reject Box<HashMap<Number,Integer>>
+reject Box<HashMap>
+reject Box<IntStream>
 accept Box<Integer>
 reject Box<Integer[]>
+reject Box<List<? extends Number>>
 reject Box<List<? extends String>>
+reject Box<List<Integer>>
+reject Box<List<Number>>
 reject Box<List<String>>
 reject Box<List>
+reject Box<Map<Integer,Integer>>
+reject Box<Map<Number,Number>>
+reject Box<Map>
 accept Box<Number>
 reject Box<Number[]>
 reject Box<Object>
 reject Box<Object[]>
 reject Box<Open>
+reject Box<Rec<RecImpl>>
+reject Box<Rec>
+reject Box<RecImpl>
 reject Box<Runnable>
+reject Box<Set<Integer>>
+reject Box<Set>
 reject Box<StrList>
+reject Box<Stream<String>>
+reject Box<Stream>
 reject Box<String>
 reject Box<Sub>
 reject Box<SubSub>
+reject Box<Thread.State>
 reject Box<Thread>
 reject Box<TimeUnit>
 reject Box<int[]>
@@ -211,7 +460,6 @@ accept Chain<? super Integer, ? super Integer, ?>
 accept Chain<? super Integer, ? super Integer, Integer>
 reject Chain<? super Integer, ? super Integer, Number>
 reject Chain<? super Integer, ? super Integer, Object>
-reject Chain<? super Integer, ?, ? extends Number>
 reject Chain<? super Integer, ?, ? super Integer>
 accept Chain<? super Integer, ?, ?>
 reject Chain<? super Integer, ?, Integer>
@@ -379,40 +627,170 @@ accept Chain<Object, Object, ?>
 accept Chain<Object, Object, Integer>
 accept Chain<Object, Object, Number>
 accept Chain<Object, Object, Object>
+reject EnumMap<? extends ArrayList<String>, ?>
+reject EnumMap<? extends ArrayList<String>, String>
+reject EnumMap<? extends Box<?>, ?>
+reject EnumMap<? extends Box<?>, String>
+accept EnumMap<? extends Comparable<?>, ?>
+accept EnumMap<? extends Comparable<?>, String>
+accept EnumMap<? extends Comparable<String>, ?>
+accept EnumMap<? extends Comparable<String>, String>
 accept EnumMap<? extends Enum<?>, ?>
 accept EnumMap<? extends Enum<?>, String>
+reject EnumMap<? extends Fin, ?>
+reject EnumMap<? extends Fin, String>
+reject EnumMap<? extends Foo<?>, ?>
+reject EnumMap<? extends Foo<?>, String>
+reject EnumMap<? extends Integer, ?>
+reject EnumMap<? extends Integer, String>
+accept EnumMap<? extends List<Integer>, ?>
+accept EnumMap<? extends List<Integer>, String>
+accept EnumMap<? extends List<String>, ?>
+accept EnumMap<? extends List<String>, String>
+reject EnumMap<? extends Number, ?>
+reject EnumMap<? extends Number, String>
+reject EnumMap<? extends Number[], ?>
+reject EnumMap<? extends Number[], String>
+reject EnumMap<? extends Open, ?>
+reject EnumMap<? extends Open, String>
 reject EnumMap<? extends RecImpl, ?>
 reject EnumMap<? extends RecImpl, String>
+accept EnumMap<? extends Runnable, ?>
+accept EnumMap<? extends Runnable, String>
 reject EnumMap<? extends String, ?>
 reject EnumMap<? extends String, String>
+reject EnumMap<? extends Sub, ?>
+reject EnumMap<? extends Sub, String>
+reject EnumMap<? super ArrayList<String>, ?>
+reject EnumMap<? super ArrayList<String>, String>
+reject EnumMap<? super Integer, ?>
+reject EnumMap<? super Integer, String>
+reject EnumMap<? super Number, ?>
+reject EnumMap<? super Number, String>
 reject EnumMap<? super RecImpl, ?>
 reject EnumMap<? super RecImpl, String>
+reject EnumMap<? super String, ?>
+reject EnumMap<? super String, String>
+reject EnumMap<? super Sub, ?>
+reject EnumMap<? super Sub, String>
 accept EnumMap<? super TimeUnit, ?>
 accept EnumMap<? super TimeUnit, String>
 accept EnumMap<?, ?>
 accept EnumMap<?, String>
+reject EnumMap<ArrayList, ?>
+reject EnumMap<ArrayList, String>
+reject EnumMap<ArrayList<Integer>, ?>
+reject EnumMap<ArrayList<Integer>, String>
+reject EnumMap<ArrayList<String>, ?>
+reject EnumMap<ArrayList<String>, String>
+reject EnumMap<Base, ?>
+reject EnumMap<Base, String>
+reject EnumMap<Base<Sub>, ?>
+reject EnumMap<Base<Sub>, String>
+reject EnumMap<Box, ?>
+reject EnumMap<Box, String>
+reject EnumMap<Box<?>, ?>
+reject EnumMap<Box<?>, String>
+reject EnumMap<Box<Integer>, ?>
+reject EnumMap<Box<Integer>, String>
+reject EnumMap<Collection, ?>
+reject EnumMap<Collection, String>
+reject EnumMap<Collection<Integer>, ?>
+reject EnumMap<Collection<Integer>, String>
+reject EnumMap<Comparable, ?>
+reject EnumMap<Comparable, String>
+reject EnumMap<Comparable<Integer>, ?>
+reject EnumMap<Comparable<Integer>, String>
+reject EnumMap<Comparable<Number>, ?>
+reject EnumMap<Comparable<Number>, String>
+reject EnumMap<Comparable<Object>, ?>
+reject EnumMap<Comparable<Object>, String>
+reject EnumMap<Comparable<String>, ?>
+reject EnumMap<Comparable<String>, String>
+reject EnumMap<Date, ?>
+reject EnumMap<Date, String>
+reject EnumMap<Enum, ?>
+reject EnumMap<Enum, String>
 reject EnumMap<Enum<?>, ?>
 reject EnumMap<Enum<?>, String>
+reject EnumMap<Fin, ?>
+reject EnumMap<Fin, String>
+reject EnumMap<Foo, ?>
+reject EnumMap<Foo, String>
+reject EnumMap<Foo<?>, ?>
+reject EnumMap<Foo<?>, String>
+reject EnumMap<Foo<String>, ?>
+reject EnumMap<Foo<String>, String>
+reject EnumMap<HashMap, ?>
+reject EnumMap<HashMap, String>
+reject EnumMap<HashMap<Number,Integer>, ?>
+reject EnumMap<HashMap<Number,Integer>, String>
 reject EnumMap<IntStream, ?>
 reject EnumMap<IntStream, String>
+reject EnumMap<Integer, ?>
+reject EnumMap<Integer, String>
+reject EnumMap<Integer[], ?>
+reject EnumMap<Integer[], String>
+reject EnumMap<List, ?>
+reject EnumMap<List, String>
+reject EnumMap<List<? extends Number>, ?>
+reject EnumMap<List<? extends Number>, String>
+reject EnumMap<List<? extends String>, ?>
+reject EnumMap<List<? extends String>, String>
+reject EnumMap<List<Integer>, ?>
+reject EnumMap<List<Integer>, String>
+reject EnumMap<List<Number>, ?>
+reject EnumMap<List<Number>, String>
+reject EnumMap<List<String>, ?>
+reject EnumMap<List<String>, String>
+reject EnumMap<Map, ?>
+reject EnumMap<Map, String>
+reject EnumMap<Map<Integer,Integer>, ?>
+reject EnumMap<Map<Integer,Integer>, String>
+reject EnumMap<Map<Number,Number>, ?>
+reject EnumMap<Map<Number,Number>, String>
+reject EnumMap<Number, ?>
+reject EnumMap<Number, String>
+reject EnumMap<Number[], ?>
+reject EnumMap<Number[], String>
 reject EnumMap<Object, ?>
 reject EnumMap<Object, String>
+reject EnumMap<Object[], ?>
+reject EnumMap<Object[], String>
+reject EnumMap<Open, ?>
+reject EnumMap<Open, String>
 reject EnumMap<Rec, ?>
 reject EnumMap<Rec, String>
 reject EnumMap<Rec<RecImpl>, ?>
 reject EnumMap<Rec<RecImpl>, String>
 reject EnumMap<RecImpl, ?>
 reject EnumMap<RecImpl, String>
+reject EnumMap<Runnable, ?>
+reject EnumMap<Runnable, String>
+reject EnumMap<Set, ?>
+reject EnumMap<Set, String>
+reject EnumMap<Set<Integer>, ?>
+reject EnumMap<Set<Integer>, String>
+reject EnumMap<StrList, ?>
+reject EnumMap<StrList, String>
 reject EnumMap<Stream, ?>
 reject EnumMap<Stream, String>
 reject EnumMap<Stream<String>, ?>
 reject EnumMap<Stream<String>, String>
 reject EnumMap<String, ?>
 reject EnumMap<String, String>
+reject EnumMap<Sub, ?>
+reject EnumMap<Sub, String>
+reject EnumMap<SubSub, ?>
+reject EnumMap<SubSub, String>
+reject EnumMap<Thread, ?>
+reject EnumMap<Thread, String>
 accept EnumMap<Thread.State, ?>
 accept EnumMap<Thread.State, String>
 accept EnumMap<TimeUnit, ?>
 accept EnumMap<TimeUnit, String>
+reject EnumMap<int[], ?>
+reject EnumMap<int[], String>
 reject EnumSet<? extends ArrayList<String>>
 reject EnumSet<? extends Box<?>>
 accept EnumSet<? extends Comparable<?>>
@@ -422,6 +800,7 @@ reject EnumSet<? extends Fin>
 reject EnumSet<? extends Foo<?>>
 reject EnumSet<? extends Integer>
 accept EnumSet<? extends List<Integer>>
+accept EnumSet<? extends List<String>>
 reject EnumSet<? extends Number>
 reject EnumSet<? extends Number[]>
 reject EnumSet<? extends Open>
@@ -445,7 +824,11 @@ reject EnumSet<Base>
 reject EnumSet<Box<?>>
 reject EnumSet<Box<Integer>>
 reject EnumSet<Box>
+reject EnumSet<Collection<Integer>>
+reject EnumSet<Collection>
 reject EnumSet<Comparable<Integer>>
+reject EnumSet<Comparable<Number>>
+reject EnumSet<Comparable<Object>>
 reject EnumSet<Comparable<String>>
 reject EnumSet<Comparable>
 reject EnumSet<Date>
@@ -455,12 +838,20 @@ reject EnumSet<Fin>
 reject EnumSet<Foo<?>>
 reject EnumSet<Foo<String>>
 reject EnumSet<Foo>
+reject EnumSet<HashMap<Number,Integer>>
+reject EnumSet<HashMap>
 reject EnumSet<IntStream>
 reject EnumSet<Integer>
 reject EnumSet<Integer[]>
+reject EnumSet<List<? extends Number>>
 reject EnumSet<List<? extends String>>
+reject EnumSet<List<Integer>>
+reject EnumSet<List<Number>>
 reject EnumSet<List<String>>
 reject EnumSet<List>
+reject EnumSet<Map<Integer,Integer>>
+reject EnumSet<Map<Number,Number>>
+reject EnumSet<Map>
 reject EnumSet<Number>
 reject EnumSet<Number[]>
 reject EnumSet<Object>
@@ -470,6 +861,8 @@ reject EnumSet<Rec<RecImpl>>
 reject EnumSet<Rec>
 reject EnumSet<RecImpl>
 reject EnumSet<Runnable>
+reject EnumSet<Set<Integer>>
+reject EnumSet<Set>
 reject EnumSet<StrList>
 reject EnumSet<Stream<String>>
 reject EnumSet<Stream>
@@ -481,485 +874,325 @@ reject EnumSet<Thread>
 accept EnumSet<TimeUnit>
 reject EnumSet<int[]>
 reject Ext<? extends Integer, ? extends Integer>
-accept Ext<? extends Integer, ? extends List<String>>
 accept Ext<? extends Integer, ? extends Number>
 reject Ext<? extends Integer, ? super Integer>
+reject Ext<? extends Integer, ? super Number>
 accept Ext<? extends Integer, ?>
-reject Ext<? extends Integer, ArrayList<String>>
-reject Ext<? extends Integer, Collection<Integer>>
-reject Ext<? extends Integer, Collection>
+reject Ext<? extends Integer, ArrayList<Integer>>
+reject Ext<? extends Integer, Comparable<Integer>>
 reject Ext<? extends Integer, Comparable<Number>>
-reject Ext<? extends Integer, Comparable<Object>>
-reject Ext<? extends Integer, HashMap<Number,Integer>>
 reject Ext<? extends Integer, Integer>
+reject Ext<? extends Integer, List<? extends Number>>
 reject Ext<? extends Integer, List<Integer>>
-reject Ext<? extends Integer, List<String>>
+reject Ext<? extends Integer, List<Number>>
 reject Ext<? extends Integer, List>
 accept Ext<? extends Integer, Map<Integer,Integer>>
-reject Ext<? extends Integer, Map<Number,Number>>
-reject Ext<? extends Integer, Map>
 reject Ext<? extends Integer, Number>
 reject Ext<? extends Integer, Object>
 reject Ext<? extends Integer, Set<Integer>>
 reject Ext<? extends Integer, String>
-reject Ext<? extends List<String>, ? extends Integer>
-accept Ext<? extends List<String>, ? extends List<String>>
-accept Ext<? extends List<String>, ? extends Number>
-reject Ext<? extends List<String>, ? super Integer>
-accept Ext<? extends List<String>, ?>
-reject Ext<? extends List<String>, ArrayList<String>>
-reject Ext<? extends List<String>, Collection<Integer>>
-reject Ext<? extends List<String>, Collection>
-reject Ext<? extends List<String>, Comparable<Number>>
-reject Ext<? extends List<String>, Comparable<Object>>
-reject Ext<? extends List<String>, HashMap<Number,Integer>>
-reject Ext<? extends List<String>, Integer>
-reject Ext<? extends List<String>, List<Integer>>
-reject Ext<? extends List<String>, List<String>>
-reject Ext<? extends List<String>, List>
-reject Ext<? extends List<String>, Map<Integer,Integer>>
-reject Ext<? extends List<String>, Map<Number,Number>>
-reject Ext<? extends List<String>, Map>
-reject Ext<? extends List<String>, Number>
-reject Ext<? extends List<String>, Object>
-reject Ext<? extends List<String>, Set<Integer>>
-reject Ext<? extends List<String>, String>
 reject Ext<? extends Number, ? extends Integer>
-accept Ext<? extends Number, ? extends List<String>>
 accept Ext<? extends Number, ? extends Number>
 reject Ext<? extends Number, ? super Integer>
+reject Ext<? extends Number, ? super Number>
 accept Ext<? extends Number, ?>
-reject Ext<? extends Number, ArrayList<String>>
-reject Ext<? extends Number, Collection<Integer>>
-reject Ext<? extends Number, Collection>
+reject Ext<? extends Number, ArrayList<Integer>>
+reject Ext<? extends Number, Comparable<Integer>>
 reject Ext<? extends Number, Comparable<Number>>
-reject Ext<? extends Number, Comparable<Object>>
-accept Ext<? extends Number, HashMap<Number,Integer>>
 reject Ext<? extends Number, Integer>
+reject Ext<? extends Number, List<? extends Number>>
 reject Ext<? extends Number, List<Integer>>
-reject Ext<? extends Number, List<String>>
+reject Ext<? extends Number, List<Number>>
 reject Ext<? extends Number, List>
 accept Ext<? extends Number, Map<Integer,Integer>>
-accept Ext<? extends Number, Map<Number,Number>>
-reject Ext<? extends Number, Map>
 reject Ext<? extends Number, Number>
 reject Ext<? extends Number, Object>
 reject Ext<? extends Number, Set<Integer>>
 reject Ext<? extends Number, String>
 reject Ext<? super Integer, ? extends Integer>
-accept Ext<? super Integer, ? extends List<String>>
 accept Ext<? super Integer, ? extends Number>
 reject Ext<? super Integer, ? super Integer>
+reject Ext<? super Integer, ? super Number>
 accept Ext<? super Integer, ?>
-reject Ext<? super Integer, ArrayList<String>>
-reject Ext<? super Integer, Collection<Integer>>
-reject Ext<? super Integer, Collection>
+reject Ext<? super Integer, ArrayList<Integer>>
+reject Ext<? super Integer, Comparable<Integer>>
 reject Ext<? super Integer, Comparable<Number>>
-reject Ext<? super Integer, Comparable<Object>>
-accept Ext<? super Integer, HashMap<Number,Integer>>
 reject Ext<? super Integer, Integer>
+reject Ext<? super Integer, List<? extends Number>>
 reject Ext<? super Integer, List<Integer>>
-reject Ext<? super Integer, List<String>>
+reject Ext<? super Integer, List<Number>>
 reject Ext<? super Integer, List>
 accept Ext<? super Integer, Map<Integer,Integer>>
-accept Ext<? super Integer, Map<Number,Number>>
-reject Ext<? super Integer, Map>
 reject Ext<? super Integer, Number>
 reject Ext<? super Integer, Object>
 reject Ext<? super Integer, Set<Integer>>
 reject Ext<? super Integer, String>
+reject Ext<? super Number, ? extends Integer>
+accept Ext<? super Number, ? extends Number>
+reject Ext<? super Number, ? super Integer>
+reject Ext<? super Number, ? super Number>
+accept Ext<? super Number, ?>
+reject Ext<? super Number, ArrayList<Integer>>
+reject Ext<? super Number, Comparable<Integer>>
+reject Ext<? super Number, Comparable<Number>>
+reject Ext<? super Number, Integer>
+reject Ext<? super Number, List<? extends Number>>
+reject Ext<? super Number, List<Integer>>
+reject Ext<? super Number, List<Number>>
+reject Ext<? super Number, List>
+reject Ext<? super Number, Map<Integer,Integer>>
+reject Ext<? super Number, Number>
+reject Ext<? super Number, Object>
+reject Ext<? super Number, Set<Integer>>
+reject Ext<? super Number, String>
 reject Ext<?, ? extends Integer>
-accept Ext<?, ? extends List<String>>
 accept Ext<?, ? extends Number>
 reject Ext<?, ? super Integer>
+reject Ext<?, ? super Number>
 accept Ext<?, ?>
-reject Ext<?, ArrayList<String>>
-reject Ext<?, Collection<Integer>>
-reject Ext<?, Collection>
+reject Ext<?, ArrayList<Integer>>
+reject Ext<?, Comparable<Integer>>
 reject Ext<?, Comparable<Number>>
-reject Ext<?, Comparable<Object>>
-accept Ext<?, HashMap<Number,Integer>>
 reject Ext<?, Integer>
+reject Ext<?, List<? extends Number>>
 reject Ext<?, List<Integer>>
-reject Ext<?, List<String>>
+reject Ext<?, List<Number>>
 reject Ext<?, List>
 accept Ext<?, Map<Integer,Integer>>
-accept Ext<?, Map<Number,Number>>
-reject Ext<?, Map>
 reject Ext<?, Number>
 reject Ext<?, Object>
 reject Ext<?, Set<Integer>>
 reject Ext<?, String>
-reject Ext<ArrayList<String>, ? extends Integer>
-accept Ext<ArrayList<String>, ? extends List<String>>
-accept Ext<ArrayList<String>, ? extends Number>
-reject Ext<ArrayList<String>, ? super Integer>
-accept Ext<ArrayList<String>, ?>
-reject Ext<ArrayList<String>, ArrayList<String>>
-reject Ext<ArrayList<String>, Collection<Integer>>
-reject Ext<ArrayList<String>, Collection>
-reject Ext<ArrayList<String>, Comparable<Number>>
-reject Ext<ArrayList<String>, Comparable<Object>>
-reject Ext<ArrayList<String>, HashMap<Number,Integer>>
-reject Ext<ArrayList<String>, Integer>
-reject Ext<ArrayList<String>, List<Integer>>
-reject Ext<ArrayList<String>, List<String>>
-reject Ext<ArrayList<String>, List>
-reject Ext<ArrayList<String>, Map<Integer,Integer>>
-reject Ext<ArrayList<String>, Map<Number,Number>>
-reject Ext<ArrayList<String>, Map>
-reject Ext<ArrayList<String>, Number>
-reject Ext<ArrayList<String>, Object>
-reject Ext<ArrayList<String>, Set<Integer>>
-reject Ext<ArrayList<String>, String>
-reject Ext<Collection, ? extends Integer>
-accept Ext<Collection, ? extends List<String>>
-accept Ext<Collection, ? extends Number>
-reject Ext<Collection, ? super Integer>
-accept Ext<Collection, ?>
-reject Ext<Collection, ArrayList<String>>
-reject Ext<Collection, Collection<Integer>>
-reject Ext<Collection, Collection>
-reject Ext<Collection, Comparable<Number>>
-reject Ext<Collection, Comparable<Object>>
-reject Ext<Collection, HashMap<Number,Integer>>
-reject Ext<Collection, Integer>
-reject Ext<Collection, List<Integer>>
-reject Ext<Collection, List<String>>
-reject Ext<Collection, List>
-reject Ext<Collection, Map<Integer,Integer>>
-reject Ext<Collection, Map<Number,Number>>
-reject Ext<Collection, Map>
-reject Ext<Collection, Number>
-reject Ext<Collection, Object>
-reject Ext<Collection, Set<Integer>>
-reject Ext<Collection, String>
-reject Ext<Collection<Integer>, ? extends Integer>
-accept Ext<Collection<Integer>, ? extends List<String>>
-accept Ext<Collection<Integer>, ? extends Number>
-reject Ext<Collection<Integer>, ? super Integer>
-accept Ext<Collection<Integer>, ?>
-reject Ext<Collection<Integer>, ArrayList<String>>
-reject Ext<Collection<Integer>, Collection<Integer>>
-reject Ext<Collection<Integer>, Collection>
-reject Ext<Collection<Integer>, Comparable<Number>>
-reject Ext<Collection<Integer>, Comparable<Object>>
-reject Ext<Collection<Integer>, HashMap<Number,Integer>>
-reject Ext<Collection<Integer>, Integer>
-reject Ext<Collection<Integer>, List<Integer>>
-reject Ext<Collection<Integer>, List<String>>
-reject Ext<Collection<Integer>, List>
-reject Ext<Collection<Integer>, Map<Integer,Integer>>
-reject Ext<Collection<Integer>, Map<Number,Number>>
-reject Ext<Collection<Integer>, Map>
-reject Ext<Collection<Integer>, Number>
-reject Ext<Collection<Integer>, Object>
-reject Ext<Collection<Integer>, Set<Integer>>
-reject Ext<Collection<Integer>, String>
+reject Ext<ArrayList<Integer>, ? extends Integer>
+accept Ext<ArrayList<Integer>, ? extends Number>
+reject Ext<ArrayList<Integer>, ? super Integer>
+reject Ext<ArrayList<Integer>, ? super Number>
+accept Ext<ArrayList<Integer>, ?>
+reject Ext<ArrayList<Integer>, ArrayList<Integer>>
+reject Ext<ArrayList<Integer>, Comparable<Integer>>
+reject Ext<ArrayList<Integer>, Comparable<Number>>
+reject Ext<ArrayList<Integer>, Integer>
+reject Ext<ArrayList<Integer>, List<? extends Number>>
+reject Ext<ArrayList<Integer>, List<Integer>>
+reject Ext<ArrayList<Integer>, List<Number>>
+reject Ext<ArrayList<Integer>, List>
+reject Ext<ArrayList<Integer>, Map<Integer,Integer>>
+reject Ext<ArrayList<Integer>, Number>
+reject Ext<ArrayList<Integer>, Object>
+reject Ext<ArrayList<Integer>, Set<Integer>>
+reject Ext<ArrayList<Integer>, String>
+reject Ext<Comparable<Integer>, ? extends Integer>
+accept Ext<Comparable<Integer>, ? extends Number>
+reject Ext<Comparable<Integer>, ? super Integer>
+reject Ext<Comparable<Integer>, ? super Number>
+accept Ext<Comparable<Integer>, ?>
+reject Ext<Comparable<Integer>, ArrayList<Integer>>
+reject Ext<Comparable<Integer>, Comparable<Integer>>
+reject Ext<Comparable<Integer>, Comparable<Number>>
+reject Ext<Comparable<Integer>, Integer>
+reject Ext<Comparable<Integer>, List<? extends Number>>
+reject Ext<Comparable<Integer>, List<Integer>>
+reject Ext<Comparable<Integer>, List<Number>>
+reject Ext<Comparable<Integer>, List>
+reject Ext<Comparable<Integer>, Map<Integer,Integer>>
+reject Ext<Comparable<Integer>, Number>
+reject Ext<Comparable<Integer>, Object>
+reject Ext<Comparable<Integer>, Set<Integer>>
+reject Ext<Comparable<Integer>, String>
 reject Ext<Comparable<Number>, ? extends Integer>
-accept Ext<Comparable<Number>, ? extends List<String>>
 accept Ext<Comparable<Number>, ? extends Number>
 reject Ext<Comparable<Number>, ? super Integer>
+reject Ext<Comparable<Number>, ? super Number>
 accept Ext<Comparable<Number>, ?>
-reject Ext<Comparable<Number>, ArrayList<String>>
-reject Ext<Comparable<Number>, Collection<Integer>>
-reject Ext<Comparable<Number>, Collection>
+reject Ext<Comparable<Number>, ArrayList<Integer>>
+reject Ext<Comparable<Number>, Comparable<Integer>>
 reject Ext<Comparable<Number>, Comparable<Number>>
-reject Ext<Comparable<Number>, Comparable<Object>>
-reject Ext<Comparable<Number>, HashMap<Number,Integer>>
 reject Ext<Comparable<Number>, Integer>
+reject Ext<Comparable<Number>, List<? extends Number>>
 reject Ext<Comparable<Number>, List<Integer>>
-reject Ext<Comparable<Number>, List<String>>
+reject Ext<Comparable<Number>, List<Number>>
 reject Ext<Comparable<Number>, List>
 reject Ext<Comparable<Number>, Map<Integer,Integer>>
-reject Ext<Comparable<Number>, Map<Number,Number>>
-reject Ext<Comparable<Number>, Map>
 reject Ext<Comparable<Number>, Number>
 reject Ext<Comparable<Number>, Object>
 reject Ext<Comparable<Number>, Set<Integer>>
 reject Ext<Comparable<Number>, String>
-reject Ext<Comparable<Object>, ? extends Integer>
-accept Ext<Comparable<Object>, ? extends List<String>>
-accept Ext<Comparable<Object>, ? extends Number>
-reject Ext<Comparable<Object>, ? super Integer>
-accept Ext<Comparable<Object>, ?>
-reject Ext<Comparable<Object>, ArrayList<String>>
-reject Ext<Comparable<Object>, Collection<Integer>>
-reject Ext<Comparable<Object>, Collection>
-reject Ext<Comparable<Object>, Comparable<Number>>
-reject Ext<Comparable<Object>, Comparable<Object>>
-reject Ext<Comparable<Object>, HashMap<Number,Integer>>
-reject Ext<Comparable<Object>, Integer>
-reject Ext<Comparable<Object>, List<Integer>>
-reject Ext<Comparable<Object>, List<String>>
-reject Ext<Comparable<Object>, List>
-reject Ext<Comparable<Object>, Map<Integer,Integer>>
-reject Ext<Comparable<Object>, Map<Number,Number>>
-reject Ext<Comparable<Object>, Map>
-reject Ext<Comparable<Object>, Number>
-reject Ext<Comparable<Object>, Object>
-reject Ext<Comparable<Object>, Set<Integer>>
-reject Ext<Comparable<Object>, String>
-reject Ext<HashMap<Number,Integer>, ? extends Integer>
-accept Ext<HashMap<Number,Integer>, ? extends List<String>>
-accept Ext<HashMap<Number,Integer>, ? extends Number>
-reject Ext<HashMap<Number,Integer>, ? super Integer>
-accept Ext<HashMap<Number,Integer>, ?>
-reject Ext<HashMap<Number,Integer>, ArrayList<String>>
-reject Ext<HashMap<Number,Integer>, Collection<Integer>>
-reject Ext<HashMap<Number,Integer>, Collection>
-reject Ext<HashMap<Number,Integer>, Comparable<Number>>
-reject Ext<HashMap<Number,Integer>, Comparable<Object>>
-reject Ext<HashMap<Number,Integer>, HashMap<Number,Integer>>
-reject Ext<HashMap<Number,Integer>, Integer>
-reject Ext<HashMap<Number,Integer>, List<Integer>>
-reject Ext<HashMap<Number,Integer>, List<String>>
-reject Ext<HashMap<Number,Integer>, List>
-reject Ext<HashMap<Number,Integer>, Map<Integer,Integer>>
-reject Ext<HashMap<Number,Integer>, Map<Number,Number>>
-reject Ext<HashMap<Number,Integer>, Map>
-reject Ext<HashMap<Number,Integer>, Number>
-reject Ext<HashMap<Number,Integer>, Object>
-reject Ext<HashMap<Number,Integer>, Set<Integer>>
-reject Ext<HashMap<Number,Integer>, String>
 reject Ext<Integer, ? extends Integer>
-accept Ext<Integer, ? extends List<String>>
 accept Ext<Integer, ? extends Number>
 reject Ext<Integer, ? super Integer>
+reject Ext<Integer, ? super Number>
 accept Ext<Integer, ?>
-reject Ext<Integer, ArrayList<String>>
-reject Ext<Integer, Collection<Integer>>
-reject Ext<Integer, Collection>
+reject Ext<Integer, ArrayList<Integer>>
+reject Ext<Integer, Comparable<Integer>>
 reject Ext<Integer, Comparable<Number>>
-reject Ext<Integer, Comparable<Object>>
-reject Ext<Integer, HashMap<Number,Integer>>
 reject Ext<Integer, Integer>
+reject Ext<Integer, List<? extends Number>>
 reject Ext<Integer, List<Integer>>
-reject Ext<Integer, List<String>>
+reject Ext<Integer, List<Number>>
 reject Ext<Integer, List>
 accept Ext<Integer, Map<Integer,Integer>>
-reject Ext<Integer, Map<Number,Number>>
-reject Ext<Integer, Map>
 reject Ext<Integer, Number>
 reject Ext<Integer, Object>
 reject Ext<Integer, Set<Integer>>
 reject Ext<Integer, String>
 reject Ext<List, ? extends Integer>
-accept Ext<List, ? extends List<String>>
 accept Ext<List, ? extends Number>
 reject Ext<List, ? super Integer>
+reject Ext<List, ? super Number>
 accept Ext<List, ?>
-reject Ext<List, ArrayList<String>>
-reject Ext<List, Collection<Integer>>
-reject Ext<List, Collection>
+reject Ext<List, ArrayList<Integer>>
+reject Ext<List, Comparable<Integer>>
 reject Ext<List, Comparable<Number>>
-reject Ext<List, Comparable<Object>>
-reject Ext<List, HashMap<Number,Integer>>
 reject Ext<List, Integer>
+reject Ext<List, List<? extends Number>>
 reject Ext<List, List<Integer>>
-reject Ext<List, List<String>>
+reject Ext<List, List<Number>>
 reject Ext<List, List>
 reject Ext<List, Map<Integer,Integer>>
-reject Ext<List, Map<Number,Number>>
-reject Ext<List, Map>
 reject Ext<List, Number>
 reject Ext<List, Object>
 reject Ext<List, Set<Integer>>
 reject Ext<List, String>
+reject Ext<List<? extends Number>, ? extends Integer>
+accept Ext<List<? extends Number>, ? extends Number>
+reject Ext<List<? extends Number>, ? super Integer>
+reject Ext<List<? extends Number>, ? super Number>
+accept Ext<List<? extends Number>, ?>
+reject Ext<List<? extends Number>, ArrayList<Integer>>
+reject Ext<List<? extends Number>, Comparable<Integer>>
+reject Ext<List<? extends Number>, Comparable<Number>>
+reject Ext<List<? extends Number>, Integer>
+reject Ext<List<? extends Number>, List<? extends Number>>
+reject Ext<List<? extends Number>, List<Integer>>
+reject Ext<List<? extends Number>, List<Number>>
+reject Ext<List<? extends Number>, List>
+reject Ext<List<? extends Number>, Map<Integer,Integer>>
+reject Ext<List<? extends Number>, Number>
+reject Ext<List<? extends Number>, Object>
+reject Ext<List<? extends Number>, Set<Integer>>
+reject Ext<List<? extends Number>, String>
 reject Ext<List<Integer>, ? extends Integer>
-accept Ext<List<Integer>, ? extends List<String>>
 accept Ext<List<Integer>, ? extends Number>
 reject Ext<List<Integer>, ? super Integer>
+reject Ext<List<Integer>, ? super Number>
 accept Ext<List<Integer>, ?>
-reject Ext<List<Integer>, ArrayList<String>>
-reject Ext<List<Integer>, Collection<Integer>>
-reject Ext<List<Integer>, Collection>
+reject Ext<List<Integer>, ArrayList<Integer>>
+reject Ext<List<Integer>, Comparable<Integer>>
 reject Ext<List<Integer>, Comparable<Number>>
-reject Ext<List<Integer>, Comparable<Object>>
-reject Ext<List<Integer>, HashMap<Number,Integer>>
 reject Ext<List<Integer>, Integer>
+reject Ext<List<Integer>, List<? extends Number>>
 reject Ext<List<Integer>, List<Integer>>
-reject Ext<List<Integer>, List<String>>
+reject Ext<List<Integer>, List<Number>>
 reject Ext<List<Integer>, List>
 reject Ext<List<Integer>, Map<Integer,Integer>>
-reject Ext<List<Integer>, Map<Number,Number>>
-reject Ext<List<Integer>, Map>
 reject Ext<List<Integer>, Number>
 reject Ext<List<Integer>, Object>
 reject Ext<List<Integer>, Set<Integer>>
 reject Ext<List<Integer>, String>
-reject Ext<List<String>, ? extends Integer>
-accept Ext<List<String>, ? extends List<String>>
-accept Ext<List<String>, ? extends Number>
-reject Ext<List<String>, ? super Integer>
-accept Ext<List<String>, ?>
-reject Ext<List<String>, ArrayList<String>>
-reject Ext<List<String>, Collection<Integer>>
-reject Ext<List<String>, Collection>
-reject Ext<List<String>, Comparable<Number>>
-reject Ext<List<String>, Comparable<Object>>
-reject Ext<List<String>, HashMap<Number,Integer>>
-reject Ext<List<String>, Integer>
-reject Ext<List<String>, List<Integer>>
-reject Ext<List<String>, List<String>>
-reject Ext<List<String>, List>
-reject Ext<List<String>, Map<Integer,Integer>>
-reject Ext<List<String>, Map<Number,Number>>
-reject Ext<List<String>, Map>
-reject Ext<List<String>, Number>
-reject Ext<List<String>, Object>
-reject Ext<List<String>, Set<Integer>>
-reject Ext<List<String>, String>
-reject Ext<Map, ? extends Integer>
-accept Ext<Map, ? extends List<String>>
-accept Ext<Map, ? extends Number>
-reject Ext<Map, ? super Integer>
-accept Ext<Map, ?>
-reject Ext<Map, ArrayList<String>>
-reject Ext<Map, Collection<Integer>>
-reject Ext<Map, Collection>
-reject Ext<Map, Comparable<Number>>
-reject Ext<Map, Comparable<Object>>
-reject Ext<Map, HashMap<Number,Integer>>
-reject Ext<Map, Integer>
-reject Ext<Map, List<Integer>>
-reject Ext<Map, List<String>>
-reject Ext<Map, List>
-reject Ext<Map, Map<Integer,Integer>>
-reject Ext<Map, Map<Number,Number>>
-reject Ext<Map, Map>
-reject Ext<Map, Number>
-reject Ext<Map, Object>
-reject Ext<Map, Set<Integer>>
-reject Ext<Map, String>
+reject Ext<List<Number>, ? extends Integer>
+accept Ext<List<Number>, ? extends Number>
+reject Ext<List<Number>, ? super Integer>
+reject Ext<List<Number>, ? super Number>
+accept Ext<List<Number>, ?>
+reject Ext<List<Number>, ArrayList<Integer>>
+reject Ext<List<Number>, Comparable<Integer>>
+reject Ext<List<Number>, Comparable<Number>>
+reject Ext<List<Number>, Integer>
+reject Ext<List<Number>, List<? extends Number>>
+reject Ext<List<Number>, List<Integer>>
+reject Ext<List<Number>, List<Number>>
+reject Ext<List<Number>, List>
+reject Ext<List<Number>, Map<Integer,Integer>>
+reject Ext<List<Number>, Number>
+reject Ext<List<Number>, Object>
+reject Ext<List<Number>, Set<Integer>>
+reject Ext<List<Number>, String>
 reject Ext<Map<Integer,Integer>, ? extends Integer>
-accept Ext<Map<Integer,Integer>, ? extends List<String>>
 accept Ext<Map<Integer,Integer>, ? extends Number>
 reject Ext<Map<Integer,Integer>, ? super Integer>
+reject Ext<Map<Integer,Integer>, ? super Number>
 accept Ext<Map<Integer,Integer>, ?>
-reject Ext<Map<Integer,Integer>, ArrayList<String>>
-reject Ext<Map<Integer,Integer>, Collection<Integer>>
-reject Ext<Map<Integer,Integer>, Collection>
+reject Ext<Map<Integer,Integer>, ArrayList<Integer>>
+reject Ext<Map<Integer,Integer>, Comparable<Integer>>
 reject Ext<Map<Integer,Integer>, Comparable<Number>>
-reject Ext<Map<Integer,Integer>, Comparable<Object>>
-reject Ext<Map<Integer,Integer>, HashMap<Number,Integer>>
 reject Ext<Map<Integer,Integer>, Integer>
+reject Ext<Map<Integer,Integer>, List<? extends Number>>
 reject Ext<Map<Integer,Integer>, List<Integer>>
-reject Ext<Map<Integer,Integer>, List<String>>
+reject Ext<Map<Integer,Integer>, List<Number>>
 reject Ext<Map<Integer,Integer>, List>
 reject Ext<Map<Integer,Integer>, Map<Integer,Integer>>
-reject Ext<Map<Integer,Integer>, Map<Number,Number>>
-reject Ext<Map<Integer,Integer>, Map>
 reject Ext<Map<Integer,Integer>, Number>
 reject Ext<Map<Integer,Integer>, Object>
 reject Ext<Map<Integer,Integer>, Set<Integer>>
 reject Ext<Map<Integer,Integer>, String>
-reject Ext<Map<Number,Number>, ? extends Integer>
-accept Ext<Map<Number,Number>, ? extends List<String>>
-accept Ext<Map<Number,Number>, ? extends Number>
-reject Ext<Map<Number,Number>, ? super Integer>
-accept Ext<Map<Number,Number>, ?>
-reject Ext<Map<Number,Number>, ArrayList<String>>
-reject Ext<Map<Number,Number>, Collection<Integer>>
-reject Ext<Map<Number,Number>, Collection>
-reject Ext<Map<Number,Number>, Comparable<Number>>
-reject Ext<Map<Number,Number>, Comparable<Object>>
-reject Ext<Map<Number,Number>, HashMap<Number,Integer>>
-reject Ext<Map<Number,Number>, Integer>
-reject Ext<Map<Number,Number>, List<Integer>>
-reject Ext<Map<Number,Number>, List<String>>
-reject Ext<Map<Number,Number>, List>
-reject Ext<Map<Number,Number>, Map<Integer,Integer>>
-reject Ext<Map<Number,Number>, Map<Number,Number>>
-reject Ext<Map<Number,Number>, Map>
-reject Ext<Map<Number,Number>, Number>
-reject Ext<Map<Number,Number>, Object>
-reject Ext<Map<Number,Number>, Set<Integer>>
-reject Ext<Map<Number,Number>, String>
 reject Ext<Number, ? extends Integer>
-accept Ext<Number, ? extends List<String>>
 accept Ext<Number, ? extends Number>
 reject Ext<Number, ? super Integer>
+reject Ext<Number, ? super Number>
 accept Ext<Number, ?>
-reject Ext<Number, ArrayList<String>>
-reject Ext<Number, Collection<Integer>>
-reject Ext<Number, Collection>
+reject Ext<Number, ArrayList<Integer>>
+reject Ext<Number, Comparable<Integer>>
 reject Ext<Number, Comparable<Number>>
-reject Ext<Number, Comparable<Object>>
-accept Ext<Number, HashMap<Number,Integer>>
 reject Ext<Number, Integer>
+reject Ext<Number, List<? extends Number>>
 reject Ext<Number, List<Integer>>
-reject Ext<Number, List<String>>
+reject Ext<Number, List<Number>>
 reject Ext<Number, List>
 reject Ext<Number, Map<Integer,Integer>>
-accept Ext<Number, Map<Number,Number>>
-reject Ext<Number, Map>
 reject Ext<Number, Number>
 reject Ext<Number, Object>
 reject Ext<Number, Set<Integer>>
 reject Ext<Number, String>
 reject Ext<Object, ? extends Integer>
-accept Ext<Object, ? extends List<String>>
 accept Ext<Object, ? extends Number>
 reject Ext<Object, ? super Integer>
+reject Ext<Object, ? super Number>
 accept Ext<Object, ?>
-reject Ext<Object, ArrayList<String>>
-reject Ext<Object, Collection<Integer>>
-reject Ext<Object, Collection>
+reject Ext<Object, ArrayList<Integer>>
+reject Ext<Object, Comparable<Integer>>
 reject Ext<Object, Comparable<Number>>
-reject Ext<Object, Comparable<Object>>
-reject Ext<Object, HashMap<Number,Integer>>
 reject Ext<Object, Integer>
+reject Ext<Object, List<? extends Number>>
 reject Ext<Object, List<Integer>>
-reject Ext<Object, List<String>>
+reject Ext<Object, List<Number>>
 reject Ext<Object, List>
 reject Ext<Object, Map<Integer,Integer>>
-reject Ext<Object, Map<Number,Number>>
-reject Ext<Object, Map>
 reject Ext<Object, Number>
 reject Ext<Object, Object>
 reject Ext<Object, Set<Integer>>
 reject Ext<Object, String>
 reject Ext<Set<Integer>, ? extends Integer>
-accept Ext<Set<Integer>, ? extends List<String>>
 accept Ext<Set<Integer>, ? extends Number>
 reject Ext<Set<Integer>, ? super Integer>
+reject Ext<Set<Integer>, ? super Number>
 accept Ext<Set<Integer>, ?>
-reject Ext<Set<Integer>, ArrayList<String>>
-reject Ext<Set<Integer>, Collection<Integer>>
-reject Ext<Set<Integer>, Collection>
+reject Ext<Set<Integer>, ArrayList<Integer>>
+reject Ext<Set<Integer>, Comparable<Integer>>
 reject Ext<Set<Integer>, Comparable<Number>>
-reject Ext<Set<Integer>, Comparable<Object>>
-reject Ext<Set<Integer>, HashMap<Number,Integer>>
 reject Ext<Set<Integer>, Integer>
+reject Ext<Set<Integer>, List<? extends Number>>
 reject Ext<Set<Integer>, List<Integer>>
-reject Ext<Set<Integer>, List<String>>
+reject Ext<Set<Integer>, List<Number>>
 reject Ext<Set<Integer>, List>
 reject Ext<Set<Integer>, Map<Integer,Integer>>
-reject Ext<Set<Integer>, Map<Number,Number>>
-reject Ext<Set<Integer>, Map>
 reject Ext<Set<Integer>, Number>
 reject Ext<Set<Integer>, Object>
 reject Ext<Set<Integer>, Set<Integer>>
 reject Ext<Set<Integer>, String>
 reject Ext<String, ? extends Integer>
-accept Ext<String, ? extends List<String>>
 accept Ext<String, ? extends Number>
 reject Ext<String, ? super Integer>
+reject Ext<String, ? super Number>
 accept Ext<String, ?>
-reject Ext<String, ArrayList<String>>
-reject Ext<String, Collection<Integer>>
-reject Ext<String, Collection>
+reject Ext<String, ArrayList<Integer>>
+reject Ext<String, Comparable<Integer>>
 reject Ext<String, Comparable<Number>>
-reject Ext<String, Comparable<Object>>
-reject Ext<String, HashMap<Number,Integer>>
 reject Ext<String, Integer>
+reject Ext<String, List<? extends Number>>
 reject Ext<String, List<Integer>>
-reject Ext<String, List<String>>
+reject Ext<String, List<Number>>
 reject Ext<String, List>
 reject Ext<String, Map<Integer,Integer>>
-reject Ext<String, Map<Number,Number>>
-reject Ext<String, Map>
 reject Ext<String, Number>
 reject Ext<String, Object>
 reject Ext<String, Set<Integer>>
@@ -968,21 +1201,26 @@ accept Foo<? extends ArrayList<String>>
 accept Foo<? extends Box<?>>
 accept Foo<? extends Comparable<?>>
 accept Foo<? extends Comparable<String>>
+accept Foo<? extends Enum<?>>
 accept Foo<? extends Fin>
 accept Foo<? extends Foo<?>>
 accept Foo<? extends Integer>
 accept Foo<? extends List<Integer>>
+accept Foo<? extends List<String>>
 accept Foo<? extends Number>
 accept Foo<? extends Number[]>
 accept Foo<? extends Open>
+accept Foo<? extends RecImpl>
 accept Foo<? extends Runnable>
 accept Foo<? extends String>
 accept Foo<? extends Sub>
 accept Foo<? super ArrayList<String>>
 accept Foo<? super Integer>
 accept Foo<? super Number>
+accept Foo<? super RecImpl>
 accept Foo<? super String>
 accept Foo<? super Sub>
+accept Foo<? super TimeUnit>
 accept Foo<?>
 accept Foo<ArrayList<Integer>>
 accept Foo<ArrayList<String>>
@@ -992,7 +1230,11 @@ accept Foo<Base>
 accept Foo<Box<?>>
 accept Foo<Box<Integer>>
 accept Foo<Box>
+accept Foo<Collection<Integer>>
+accept Foo<Collection>
 accept Foo<Comparable<Integer>>
+accept Foo<Comparable<Number>>
+accept Foo<Comparable<Object>>
 accept Foo<Comparable<String>>
 accept Foo<Comparable>
 accept Foo<Date>
@@ -1002,21 +1244,38 @@ accept Foo<Fin>
 accept Foo<Foo<?>>
 accept Foo<Foo<String>>
 accept Foo<Foo>
+accept Foo<HashMap<Number,Integer>>
+accept Foo<HashMap>
+accept Foo<IntStream>
 accept Foo<Integer>
 accept Foo<Integer[]>
+accept Foo<List<? extends Number>>
 accept Foo<List<? extends String>>
+accept Foo<List<Integer>>
+accept Foo<List<Number>>
 accept Foo<List<String>>
 accept Foo<List>
+accept Foo<Map<Integer,Integer>>
+accept Foo<Map<Number,Number>>
+accept Foo<Map>
 accept Foo<Number>
 accept Foo<Number[]>
 accept Foo<Object>
 accept Foo<Object[]>
 accept Foo<Open>
+accept Foo<Rec<RecImpl>>
+accept Foo<Rec>
+accept Foo<RecImpl>
 accept Foo<Runnable>
+accept Foo<Set<Integer>>
+accept Foo<Set>
 accept Foo<StrList>
+accept Foo<Stream<String>>
+accept Foo<Stream>
 accept Foo<String>
 accept Foo<Sub>
 accept Foo<SubSub>
+accept Foo<Thread.State>
 accept Foo<Thread>
 accept Foo<TimeUnit>
 accept Foo<int[]>
@@ -1024,21 +1283,26 @@ accept Ifc<? extends ArrayList<String>>
 accept Ifc<? extends Box<?>>
 accept Ifc<? extends Comparable<?>>
 accept Ifc<? extends Comparable<String>>
+accept Ifc<? extends Enum<?>>
 reject Ifc<? extends Fin>
 accept Ifc<? extends Foo<?>>
 reject Ifc<? extends Integer>
 accept Ifc<? extends List<Integer>>
+accept Ifc<? extends List<String>>
 accept Ifc<? extends Number>
 reject Ifc<? extends Number[]>
 accept Ifc<? extends Open>
+accept Ifc<? extends RecImpl>
 accept Ifc<? extends Runnable>
 reject Ifc<? extends String>
 accept Ifc<? extends Sub>
 reject Ifc<? super ArrayList<String>>
 reject Ifc<? super Integer>
 reject Ifc<? super Number>
+reject Ifc<? super RecImpl>
 reject Ifc<? super String>
 reject Ifc<? super Sub>
+reject Ifc<? super TimeUnit>
 accept Ifc<?>
 reject Ifc<ArrayList<Integer>>
 reject Ifc<ArrayList<String>>
@@ -1048,7 +1312,11 @@ reject Ifc<Base>
 reject Ifc<Box<?>>
 reject Ifc<Box<Integer>>
 reject Ifc<Box>
+reject Ifc<Collection<Integer>>
+reject Ifc<Collection>
 reject Ifc<Comparable<Integer>>
+reject Ifc<Comparable<Number>>
+reject Ifc<Comparable<Object>>
 reject Ifc<Comparable<String>>
 reject Ifc<Comparable>
 reject Ifc<Date>
@@ -1058,21 +1326,38 @@ reject Ifc<Fin>
 reject Ifc<Foo<?>>
 reject Ifc<Foo<String>>
 reject Ifc<Foo>
+reject Ifc<HashMap<Number,Integer>>
+reject Ifc<HashMap>
+reject Ifc<IntStream>
 reject Ifc<Integer>
 reject Ifc<Integer[]>
+reject Ifc<List<? extends Number>>
 reject Ifc<List<? extends String>>
+reject Ifc<List<Integer>>
+reject Ifc<List<Number>>
 reject Ifc<List<String>>
 reject Ifc<List>
+reject Ifc<Map<Integer,Integer>>
+reject Ifc<Map<Number,Number>>
+reject Ifc<Map>
 reject Ifc<Number>
 reject Ifc<Number[]>
 reject Ifc<Object>
 reject Ifc<Object[]>
 reject Ifc<Open>
+reject Ifc<Rec<RecImpl>>
+reject Ifc<Rec>
+reject Ifc<RecImpl>
 accept Ifc<Runnable>
+reject Ifc<Set<Integer>>
+reject Ifc<Set>
 reject Ifc<StrList>
+reject Ifc<Stream<String>>
+reject Ifc<Stream>
 reject Ifc<String>
 reject Ifc<Sub>
 reject Ifc<SubSub>
+reject Ifc<Thread.State>
 accept Ifc<Thread>
 reject Ifc<TimeUnit>
 reject Ifc<int[]>
@@ -1080,21 +1365,26 @@ accept LS<? extends ArrayList<String>>
 accept LS<? extends Box<?>>
 accept LS<? extends Comparable<?>>
 accept LS<? extends Comparable<String>>
+accept LS<? extends Enum<?>>
 reject LS<? extends Fin>
 accept LS<? extends Foo<?>>
 reject LS<? extends Integer>
 reject LS<? extends List<Integer>>
+accept LS<? extends List<String>>
 accept LS<? extends Number>
 reject LS<? extends Number[]>
 accept LS<? extends Open>
+accept LS<? extends RecImpl>
 accept LS<? extends Runnable>
 reject LS<? extends String>
 accept LS<? extends Sub>
 accept LS<? super ArrayList<String>>
 reject LS<? super Integer>
 reject LS<? super Number>
+reject LS<? super RecImpl>
 reject LS<? super String>
 reject LS<? super Sub>
+reject LS<? super TimeUnit>
 accept LS<?>
 reject LS<ArrayList<Integer>>
 accept LS<ArrayList<String>>
@@ -1104,7 +1394,11 @@ reject LS<Base>
 reject LS<Box<?>>
 reject LS<Box<Integer>>
 reject LS<Box>
+reject LS<Collection<Integer>>
+reject LS<Collection>
 reject LS<Comparable<Integer>>
+reject LS<Comparable<Number>>
+reject LS<Comparable<Object>>
 reject LS<Comparable<String>>
 reject LS<Comparable>
 reject LS<Date>
@@ -1114,988 +1408,685 @@ reject LS<Fin>
 reject LS<Foo<?>>
 reject LS<Foo<String>>
 reject LS<Foo>
+reject LS<HashMap<Number,Integer>>
+reject LS<HashMap>
+reject LS<IntStream>
 reject LS<Integer>
 reject LS<Integer[]>
+reject LS<List<? extends Number>>
 reject LS<List<? extends String>>
+reject LS<List<Integer>>
+reject LS<List<Number>>
 accept LS<List<String>>
 reject LS<List>
+reject LS<Map<Integer,Integer>>
+reject LS<Map<Number,Number>>
+reject LS<Map>
 reject LS<Number>
 reject LS<Number[]>
 reject LS<Object>
 reject LS<Object[]>
 reject LS<Open>
+reject LS<Rec<RecImpl>>
+reject LS<Rec>
+reject LS<RecImpl>
 reject LS<Runnable>
+reject LS<Set<Integer>>
+reject LS<Set>
 accept LS<StrList>
+reject LS<Stream<String>>
+reject LS<Stream>
 reject LS<String>
 reject LS<Sub>
 reject LS<SubSub>
+reject LS<Thread.State>
 reject LS<Thread>
 reject LS<TimeUnit>
 reject LS<int[]>
 reject Lst<? extends Integer, ? extends Integer>
-reject Lst<? extends Integer, ? extends List<String>>
 accept Lst<? extends Integer, ? extends Number>
 reject Lst<? extends Integer, ? super Integer>
+reject Lst<? extends Integer, ? super Number>
 accept Lst<? extends Integer, ?>
-reject Lst<? extends Integer, ArrayList<String>>
-reject Lst<? extends Integer, Collection<Integer>>
-reject Lst<? extends Integer, Collection>
+accept Lst<? extends Integer, ArrayList<Integer>>
+reject Lst<? extends Integer, Comparable<Integer>>
 reject Lst<? extends Integer, Comparable<Number>>
-reject Lst<? extends Integer, Comparable<Object>>
-reject Lst<? extends Integer, HashMap<Number,Integer>>
 reject Lst<? extends Integer, Integer>
+reject Lst<? extends Integer, List<? extends Number>>
 accept Lst<? extends Integer, List<Integer>>
-reject Lst<? extends Integer, List<String>>
+reject Lst<? extends Integer, List<Number>>
 reject Lst<? extends Integer, List>
 reject Lst<? extends Integer, Map<Integer,Integer>>
-reject Lst<? extends Integer, Map<Number,Number>>
-reject Lst<? extends Integer, Map>
 reject Lst<? extends Integer, Number>
 reject Lst<? extends Integer, Object>
 reject Lst<? extends Integer, Set<Integer>>
 reject Lst<? extends Integer, String>
-reject Lst<? extends List<String>, ? extends Integer>
-reject Lst<? extends List<String>, ? extends List<String>>
-accept Lst<? extends List<String>, ? extends Number>
-reject Lst<? extends List<String>, ? super Integer>
-accept Lst<? extends List<String>, ?>
-reject Lst<? extends List<String>, ArrayList<String>>
-reject Lst<? extends List<String>, Collection<Integer>>
-reject Lst<? extends List<String>, Collection>
-reject Lst<? extends List<String>, Comparable<Number>>
-reject Lst<? extends List<String>, Comparable<Object>>
-reject Lst<? extends List<String>, HashMap<Number,Integer>>
-reject Lst<? extends List<String>, Integer>
-reject Lst<? extends List<String>, List<Integer>>
-reject Lst<? extends List<String>, List<String>>
-reject Lst<? extends List<String>, List>
-reject Lst<? extends List<String>, Map<Integer,Integer>>
-reject Lst<? extends List<String>, Map<Number,Number>>
-reject Lst<? extends List<String>, Map>
-reject Lst<? extends List<String>, Number>
-reject Lst<? extends List<String>, Object>
-reject Lst<? extends List<String>, Set<Integer>>
-reject Lst<? extends List<String>, String>
 reject Lst<? extends Number, ? extends Integer>
-reject Lst<? extends Number, ? extends List<String>>
 accept Lst<? extends Number, ? extends Number>
 reject Lst<? extends Number, ? super Integer>
+reject Lst<? extends Number, ? super Number>
 accept Lst<? extends Number, ?>
-reject Lst<? extends Number, ArrayList<String>>
-reject Lst<? extends Number, Collection<Integer>>
-reject Lst<? extends Number, Collection>
+accept Lst<? extends Number, ArrayList<Integer>>
+reject Lst<? extends Number, Comparable<Integer>>
 reject Lst<? extends Number, Comparable<Number>>
-reject Lst<? extends Number, Comparable<Object>>
-reject Lst<? extends Number, HashMap<Number,Integer>>
 reject Lst<? extends Number, Integer>
+accept Lst<? extends Number, List<? extends Number>>
 accept Lst<? extends Number, List<Integer>>
-reject Lst<? extends Number, List<String>>
+accept Lst<? extends Number, List<Number>>
 reject Lst<? extends Number, List>
 reject Lst<? extends Number, Map<Integer,Integer>>
-reject Lst<? extends Number, Map<Number,Number>>
-reject Lst<? extends Number, Map>
 reject Lst<? extends Number, Number>
 reject Lst<? extends Number, Object>
 reject Lst<? extends Number, Set<Integer>>
 reject Lst<? extends Number, String>
 reject Lst<? super Integer, ? extends Integer>
-reject Lst<? super Integer, ? extends List<String>>
 accept Lst<? super Integer, ? extends Number>
 reject Lst<? super Integer, ? super Integer>
+reject Lst<? super Integer, ? super Number>
 accept Lst<? super Integer, ?>
-reject Lst<? super Integer, ArrayList<String>>
-reject Lst<? super Integer, Collection<Integer>>
-reject Lst<? super Integer, Collection>
+accept Lst<? super Integer, ArrayList<Integer>>
+reject Lst<? super Integer, Comparable<Integer>>
 reject Lst<? super Integer, Comparable<Number>>
-reject Lst<? super Integer, Comparable<Object>>
-reject Lst<? super Integer, HashMap<Number,Integer>>
 reject Lst<? super Integer, Integer>
+reject Lst<? super Integer, List<? extends Number>>
 accept Lst<? super Integer, List<Integer>>
-reject Lst<? super Integer, List<String>>
+accept Lst<? super Integer, List<Number>>
 reject Lst<? super Integer, List>
 reject Lst<? super Integer, Map<Integer,Integer>>
-reject Lst<? super Integer, Map<Number,Number>>
-reject Lst<? super Integer, Map>
 reject Lst<? super Integer, Number>
 reject Lst<? super Integer, Object>
 reject Lst<? super Integer, Set<Integer>>
 reject Lst<? super Integer, String>
+reject Lst<? super Number, ? extends Integer>
+accept Lst<? super Number, ? extends Number>
+reject Lst<? super Number, ? super Integer>
+reject Lst<? super Number, ? super Number>
+accept Lst<? super Number, ?>
+reject Lst<? super Number, ArrayList<Integer>>
+reject Lst<? super Number, Comparable<Integer>>
+reject Lst<? super Number, Comparable<Number>>
+reject Lst<? super Number, Integer>
+reject Lst<? super Number, List<? extends Number>>
+reject Lst<? super Number, List<Integer>>
+accept Lst<? super Number, List<Number>>
+reject Lst<? super Number, List>
+reject Lst<? super Number, Map<Integer,Integer>>
+reject Lst<? super Number, Number>
+reject Lst<? super Number, Object>
+reject Lst<? super Number, Set<Integer>>
+reject Lst<? super Number, String>
 reject Lst<?, ? extends Integer>
-accept Lst<?, ? extends List<String>>
 accept Lst<?, ? extends Number>
 reject Lst<?, ? super Integer>
+reject Lst<?, ? super Number>
 accept Lst<?, ?>
-accept Lst<?, ArrayList<String>>
-reject Lst<?, Collection<Integer>>
-reject Lst<?, Collection>
+accept Lst<?, ArrayList<Integer>>
+reject Lst<?, Comparable<Integer>>
 reject Lst<?, Comparable<Number>>
-reject Lst<?, Comparable<Object>>
-reject Lst<?, HashMap<Number,Integer>>
 reject Lst<?, Integer>
+accept Lst<?, List<? extends Number>>
 accept Lst<?, List<Integer>>
-accept Lst<?, List<String>>
+accept Lst<?, List<Number>>
 reject Lst<?, List>
 reject Lst<?, Map<Integer,Integer>>
-reject Lst<?, Map<Number,Number>>
-reject Lst<?, Map>
 reject Lst<?, Number>
 reject Lst<?, Object>
 reject Lst<?, Set<Integer>>
 reject Lst<?, String>
-reject Lst<ArrayList<String>, ? extends Integer>
-reject Lst<ArrayList<String>, ? extends List<String>>
-accept Lst<ArrayList<String>, ? extends Number>
-reject Lst<ArrayList<String>, ? super Integer>
-accept Lst<ArrayList<String>, ?>
-reject Lst<ArrayList<String>, ArrayList<String>>
-reject Lst<ArrayList<String>, Collection<Integer>>
-reject Lst<ArrayList<String>, Collection>
-reject Lst<ArrayList<String>, Comparable<Number>>
-reject Lst<ArrayList<String>, Comparable<Object>>
-reject Lst<ArrayList<String>, HashMap<Number,Integer>>
-reject Lst<ArrayList<String>, Integer>
-reject Lst<ArrayList<String>, List<Integer>>
-reject Lst<ArrayList<String>, List<String>>
-reject Lst<ArrayList<String>, List>
-reject Lst<ArrayList<String>, Map<Integer,Integer>>
-reject Lst<ArrayList<String>, Map<Number,Number>>
-reject Lst<ArrayList<String>, Map>
-reject Lst<ArrayList<String>, Number>
-reject Lst<ArrayList<String>, Object>
-reject Lst<ArrayList<String>, Set<Integer>>
-reject Lst<ArrayList<String>, String>
-reject Lst<Collection, ? extends Integer>
-reject Lst<Collection, ? extends List<String>>
-accept Lst<Collection, ? extends Number>
-reject Lst<Collection, ? super Integer>
-accept Lst<Collection, ?>
-reject Lst<Collection, ArrayList<String>>
-reject Lst<Collection, Collection<Integer>>
-reject Lst<Collection, Collection>
-reject Lst<Collection, Comparable<Number>>
-reject Lst<Collection, Comparable<Object>>
-reject Lst<Collection, HashMap<Number,Integer>>
-reject Lst<Collection, Integer>
-reject Lst<Collection, List<Integer>>
-reject Lst<Collection, List<String>>
-reject Lst<Collection, List>
-reject Lst<Collection, Map<Integer,Integer>>
-reject Lst<Collection, Map<Number,Number>>
-reject Lst<Collection, Map>
-reject Lst<Collection, Number>
-reject Lst<Collection, Object>
-reject Lst<Collection, Set<Integer>>
-reject Lst<Collection, String>
-reject Lst<Collection<Integer>, ? extends Integer>
-reject Lst<Collection<Integer>, ? extends List<String>>
-accept Lst<Collection<Integer>, ? extends Number>
-reject Lst<Collection<Integer>, ? super Integer>
-accept Lst<Collection<Integer>, ?>
-reject Lst<Collection<Integer>, ArrayList<String>>
-reject Lst<Collection<Integer>, Collection<Integer>>
-reject Lst<Collection<Integer>, Collection>
-reject Lst<Collection<Integer>, Comparable<Number>>
-reject Lst<Collection<Integer>, Comparable<Object>>
-reject Lst<Collection<Integer>, HashMap<Number,Integer>>
-reject Lst<Collection<Integer>, Integer>
-reject Lst<Collection<Integer>, List<Integer>>
-reject Lst<Collection<Integer>, List<String>>
-reject Lst<Collection<Integer>, List>
-reject Lst<Collection<Integer>, Map<Integer,Integer>>
-reject Lst<Collection<Integer>, Map<Number,Number>>
-reject Lst<Collection<Integer>, Map>
-reject Lst<Collection<Integer>, Number>
-reject Lst<Collection<Integer>, Object>
-reject Lst<Collection<Integer>, Set<Integer>>
-reject Lst<Collection<Integer>, String>
+reject Lst<ArrayList<Integer>, ? extends Integer>
+accept Lst<ArrayList<Integer>, ? extends Number>
+reject Lst<ArrayList<Integer>, ? super Integer>
+reject Lst<ArrayList<Integer>, ? super Number>
+accept Lst<ArrayList<Integer>, ?>
+reject Lst<ArrayList<Integer>, ArrayList<Integer>>
+reject Lst<ArrayList<Integer>, Comparable<Integer>>
+reject Lst<ArrayList<Integer>, Comparable<Number>>
+reject Lst<ArrayList<Integer>, Integer>
+reject Lst<ArrayList<Integer>, List<? extends Number>>
+reject Lst<ArrayList<Integer>, List<Integer>>
+reject Lst<ArrayList<Integer>, List<Number>>
+reject Lst<ArrayList<Integer>, List>
+reject Lst<ArrayList<Integer>, Map<Integer,Integer>>
+reject Lst<ArrayList<Integer>, Number>
+reject Lst<ArrayList<Integer>, Object>
+reject Lst<ArrayList<Integer>, Set<Integer>>
+reject Lst<ArrayList<Integer>, String>
+reject Lst<Comparable<Integer>, ? extends Integer>
+accept Lst<Comparable<Integer>, ? extends Number>
+reject Lst<Comparable<Integer>, ? super Integer>
+reject Lst<Comparable<Integer>, ? super Number>
+accept Lst<Comparable<Integer>, ?>
+reject Lst<Comparable<Integer>, ArrayList<Integer>>
+reject Lst<Comparable<Integer>, Comparable<Integer>>
+reject Lst<Comparable<Integer>, Comparable<Number>>
+reject Lst<Comparable<Integer>, Integer>
+reject Lst<Comparable<Integer>, List<? extends Number>>
+reject Lst<Comparable<Integer>, List<Integer>>
+reject Lst<Comparable<Integer>, List<Number>>
+reject Lst<Comparable<Integer>, List>
+reject Lst<Comparable<Integer>, Map<Integer,Integer>>
+reject Lst<Comparable<Integer>, Number>
+reject Lst<Comparable<Integer>, Object>
+reject Lst<Comparable<Integer>, Set<Integer>>
+reject Lst<Comparable<Integer>, String>
 reject Lst<Comparable<Number>, ? extends Integer>
-reject Lst<Comparable<Number>, ? extends List<String>>
 accept Lst<Comparable<Number>, ? extends Number>
 reject Lst<Comparable<Number>, ? super Integer>
+reject Lst<Comparable<Number>, ? super Number>
 accept Lst<Comparable<Number>, ?>
-reject Lst<Comparable<Number>, ArrayList<String>>
-reject Lst<Comparable<Number>, Collection<Integer>>
-reject Lst<Comparable<Number>, Collection>
+reject Lst<Comparable<Number>, ArrayList<Integer>>
+reject Lst<Comparable<Number>, Comparable<Integer>>
 reject Lst<Comparable<Number>, Comparable<Number>>
-reject Lst<Comparable<Number>, Comparable<Object>>
-reject Lst<Comparable<Number>, HashMap<Number,Integer>>
 reject Lst<Comparable<Number>, Integer>
+reject Lst<Comparable<Number>, List<? extends Number>>
 reject Lst<Comparable<Number>, List<Integer>>
-reject Lst<Comparable<Number>, List<String>>
+reject Lst<Comparable<Number>, List<Number>>
 reject Lst<Comparable<Number>, List>
 reject Lst<Comparable<Number>, Map<Integer,Integer>>
-reject Lst<Comparable<Number>, Map<Number,Number>>
-reject Lst<Comparable<Number>, Map>
 reject Lst<Comparable<Number>, Number>
 reject Lst<Comparable<Number>, Object>
 reject Lst<Comparable<Number>, Set<Integer>>
 reject Lst<Comparable<Number>, String>
-reject Lst<Comparable<Object>, ? extends Integer>
-reject Lst<Comparable<Object>, ? extends List<String>>
-accept Lst<Comparable<Object>, ? extends Number>
-reject Lst<Comparable<Object>, ? super Integer>
-accept Lst<Comparable<Object>, ?>
-reject Lst<Comparable<Object>, ArrayList<String>>
-reject Lst<Comparable<Object>, Collection<Integer>>
-reject Lst<Comparable<Object>, Collection>
-reject Lst<Comparable<Object>, Comparable<Number>>
-reject Lst<Comparable<Object>, Comparable<Object>>
-reject Lst<Comparable<Object>, HashMap<Number,Integer>>
-reject Lst<Comparable<Object>, Integer>
-reject Lst<Comparable<Object>, List<Integer>>
-reject Lst<Comparable<Object>, List<String>>
-reject Lst<Comparable<Object>, List>
-reject Lst<Comparable<Object>, Map<Integer,Integer>>
-reject Lst<Comparable<Object>, Map<Number,Number>>
-reject Lst<Comparable<Object>, Map>
-reject Lst<Comparable<Object>, Number>
-reject Lst<Comparable<Object>, Object>
-reject Lst<Comparable<Object>, Set<Integer>>
-reject Lst<Comparable<Object>, String>
-reject Lst<HashMap<Number,Integer>, ? extends Integer>
-reject Lst<HashMap<Number,Integer>, ? extends List<String>>
-accept Lst<HashMap<Number,Integer>, ? extends Number>
-reject Lst<HashMap<Number,Integer>, ? super Integer>
-accept Lst<HashMap<Number,Integer>, ?>
-reject Lst<HashMap<Number,Integer>, ArrayList<String>>
-reject Lst<HashMap<Number,Integer>, Collection<Integer>>
-reject Lst<HashMap<Number,Integer>, Collection>
-reject Lst<HashMap<Number,Integer>, Comparable<Number>>
-reject Lst<HashMap<Number,Integer>, Comparable<Object>>
-reject Lst<HashMap<Number,Integer>, HashMap<Number,Integer>>
-reject Lst<HashMap<Number,Integer>, Integer>
-reject Lst<HashMap<Number,Integer>, List<Integer>>
-reject Lst<HashMap<Number,Integer>, List<String>>
-reject Lst<HashMap<Number,Integer>, List>
-reject Lst<HashMap<Number,Integer>, Map<Integer,Integer>>
-reject Lst<HashMap<Number,Integer>, Map<Number,Number>>
-reject Lst<HashMap<Number,Integer>, Map>
-reject Lst<HashMap<Number,Integer>, Number>
-reject Lst<HashMap<Number,Integer>, Object>
-reject Lst<HashMap<Number,Integer>, Set<Integer>>
-reject Lst<HashMap<Number,Integer>, String>
 reject Lst<Integer, ? extends Integer>
-reject Lst<Integer, ? extends List<String>>
 accept Lst<Integer, ? extends Number>
 reject Lst<Integer, ? super Integer>
+reject Lst<Integer, ? super Number>
 accept Lst<Integer, ?>
-reject Lst<Integer, ArrayList<String>>
-reject Lst<Integer, Collection<Integer>>
-reject Lst<Integer, Collection>
+accept Lst<Integer, ArrayList<Integer>>
+reject Lst<Integer, Comparable<Integer>>
 reject Lst<Integer, Comparable<Number>>
-reject Lst<Integer, Comparable<Object>>
-reject Lst<Integer, HashMap<Number,Integer>>
 reject Lst<Integer, Integer>
+reject Lst<Integer, List<? extends Number>>
 accept Lst<Integer, List<Integer>>
-reject Lst<Integer, List<String>>
+reject Lst<Integer, List<Number>>
 reject Lst<Integer, List>
 reject Lst<Integer, Map<Integer,Integer>>
-reject Lst<Integer, Map<Number,Number>>
-reject Lst<Integer, Map>
 reject Lst<Integer, Number>
 reject Lst<Integer, Object>
 reject Lst<Integer, Set<Integer>>
 reject Lst<Integer, String>
 reject Lst<List, ? extends Integer>
-reject Lst<List, ? extends List<String>>
 accept Lst<List, ? extends Number>
 reject Lst<List, ? super Integer>
+reject Lst<List, ? super Number>
 accept Lst<List, ?>
-reject Lst<List, ArrayList<String>>
-reject Lst<List, Collection<Integer>>
-reject Lst<List, Collection>
+reject Lst<List, ArrayList<Integer>>
+reject Lst<List, Comparable<Integer>>
 reject Lst<List, Comparable<Number>>
-reject Lst<List, Comparable<Object>>
-reject Lst<List, HashMap<Number,Integer>>
 reject Lst<List, Integer>
+reject Lst<List, List<? extends Number>>
 reject Lst<List, List<Integer>>
-reject Lst<List, List<String>>
+reject Lst<List, List<Number>>
 reject Lst<List, List>
 reject Lst<List, Map<Integer,Integer>>
-reject Lst<List, Map<Number,Number>>
-reject Lst<List, Map>
 reject Lst<List, Number>
 reject Lst<List, Object>
 reject Lst<List, Set<Integer>>
 reject Lst<List, String>
+reject Lst<List<? extends Number>, ? extends Integer>
+accept Lst<List<? extends Number>, ? extends Number>
+reject Lst<List<? extends Number>, ? super Integer>
+reject Lst<List<? extends Number>, ? super Number>
+accept Lst<List<? extends Number>, ?>
+reject Lst<List<? extends Number>, ArrayList<Integer>>
+reject Lst<List<? extends Number>, Comparable<Integer>>
+reject Lst<List<? extends Number>, Comparable<Number>>
+reject Lst<List<? extends Number>, Integer>
+reject Lst<List<? extends Number>, List<? extends Number>>
+reject Lst<List<? extends Number>, List<Integer>>
+reject Lst<List<? extends Number>, List<Number>>
+reject Lst<List<? extends Number>, List>
+reject Lst<List<? extends Number>, Map<Integer,Integer>>
+reject Lst<List<? extends Number>, Number>
+reject Lst<List<? extends Number>, Object>
+reject Lst<List<? extends Number>, Set<Integer>>
+reject Lst<List<? extends Number>, String>
 reject Lst<List<Integer>, ? extends Integer>
-reject Lst<List<Integer>, ? extends List<String>>
 accept Lst<List<Integer>, ? extends Number>
 reject Lst<List<Integer>, ? super Integer>
+reject Lst<List<Integer>, ? super Number>
 accept Lst<List<Integer>, ?>
-reject Lst<List<Integer>, ArrayList<String>>
-reject Lst<List<Integer>, Collection<Integer>>
-reject Lst<List<Integer>, Collection>
+reject Lst<List<Integer>, ArrayList<Integer>>
+reject Lst<List<Integer>, Comparable<Integer>>
 reject Lst<List<Integer>, Comparable<Number>>
-reject Lst<List<Integer>, Comparable<Object>>
-reject Lst<List<Integer>, HashMap<Number,Integer>>
 reject Lst<List<Integer>, Integer>
+reject Lst<List<Integer>, List<? extends Number>>
 reject Lst<List<Integer>, List<Integer>>
-reject Lst<List<Integer>, List<String>>
+reject Lst<List<Integer>, List<Number>>
 reject Lst<List<Integer>, List>
 reject Lst<List<Integer>, Map<Integer,Integer>>
-reject Lst<List<Integer>, Map<Number,Number>>
-reject Lst<List<Integer>, Map>
 reject Lst<List<Integer>, Number>
 reject Lst<List<Integer>, Object>
 reject Lst<List<Integer>, Set<Integer>>
 reject Lst<List<Integer>, String>
-reject Lst<List<String>, ? extends Integer>
-reject Lst<List<String>, ? extends List<String>>
-accept Lst<List<String>, ? extends Number>
-reject Lst<List<String>, ? super Integer>
-accept Lst<List<String>, ?>
-reject Lst<List<String>, ArrayList<String>>
-reject Lst<List<String>, Collection<Integer>>
-reject Lst<List<String>, Collection>
-reject Lst<List<String>, Comparable<Number>>
-reject Lst<List<String>, Comparable<Object>>
-reject Lst<List<String>, HashMap<Number,Integer>>
-reject Lst<List<String>, Integer>
-reject Lst<List<String>, List<Integer>>
-reject Lst<List<String>, List<String>>
-reject Lst<List<String>, List>
-reject Lst<List<String>, Map<Integer,Integer>>
-reject Lst<List<String>, Map<Number,Number>>
-reject Lst<List<String>, Map>
-reject Lst<List<String>, Number>
-reject Lst<List<String>, Object>
-reject Lst<List<String>, Set<Integer>>
-reject Lst<List<String>, String>
-reject Lst<Map, ? extends Integer>
-reject Lst<Map, ? extends List<String>>
-accept Lst<Map, ? extends Number>
-reject Lst<Map, ? super Integer>
-accept Lst<Map, ?>
-reject Lst<Map, ArrayList<String>>
-reject Lst<Map, Collection<Integer>>
-reject Lst<Map, Collection>
-reject Lst<Map, Comparable<Number>>
-reject Lst<Map, Comparable<Object>>
-reject Lst<Map, HashMap<Number,Integer>>
-reject Lst<Map, Integer>
-reject Lst<Map, List<Integer>>
-reject Lst<Map, List<String>>
-reject Lst<Map, List>
-reject Lst<Map, Map<Integer,Integer>>
-reject Lst<Map, Map<Number,Number>>
-reject Lst<Map, Map>
-reject Lst<Map, Number>
-reject Lst<Map, Object>
-reject Lst<Map, Set<Integer>>
-reject Lst<Map, String>
+reject Lst<List<Number>, ? extends Integer>
+accept Lst<List<Number>, ? extends Number>
+reject Lst<List<Number>, ? super Integer>
+reject Lst<List<Number>, ? super Number>
+accept Lst<List<Number>, ?>
+reject Lst<List<Number>, ArrayList<Integer>>
+reject Lst<List<Number>, Comparable<Integer>>
+reject Lst<List<Number>, Comparable<Number>>
+reject Lst<List<Number>, Integer>
+reject Lst<List<Number>, List<? extends Number>>
+reject Lst<List<Number>, List<Integer>>
+reject Lst<List<Number>, List<Number>>
+reject Lst<List<Number>, List>
+reject Lst<List<Number>, Map<Integer,Integer>>
+reject Lst<List<Number>, Number>
+reject Lst<List<Number>, Object>
+reject Lst<List<Number>, Set<Integer>>
+reject Lst<List<Number>, String>
 reject Lst<Map<Integer,Integer>, ? extends Integer>
-reject Lst<Map<Integer,Integer>, ? extends List<String>>
 accept Lst<Map<Integer,Integer>, ? extends Number>
 reject Lst<Map<Integer,Integer>, ? super Integer>
+reject Lst<Map<Integer,Integer>, ? super Number>
 accept Lst<Map<Integer,Integer>, ?>
-reject Lst<Map<Integer,Integer>, ArrayList<String>>
-reject Lst<Map<Integer,Integer>, Collection<Integer>>
-reject Lst<Map<Integer,Integer>, Collection>
+reject Lst<Map<Integer,Integer>, ArrayList<Integer>>
+reject Lst<Map<Integer,Integer>, Comparable<Integer>>
 reject Lst<Map<Integer,Integer>, Comparable<Number>>
-reject Lst<Map<Integer,Integer>, Comparable<Object>>
-reject Lst<Map<Integer,Integer>, HashMap<Number,Integer>>
 reject Lst<Map<Integer,Integer>, Integer>
+reject Lst<Map<Integer,Integer>, List<? extends Number>>
 reject Lst<Map<Integer,Integer>, List<Integer>>
-reject Lst<Map<Integer,Integer>, List<String>>
+reject Lst<Map<Integer,Integer>, List<Number>>
 reject Lst<Map<Integer,Integer>, List>
 reject Lst<Map<Integer,Integer>, Map<Integer,Integer>>
-reject Lst<Map<Integer,Integer>, Map<Number,Number>>
-reject Lst<Map<Integer,Integer>, Map>
 reject Lst<Map<Integer,Integer>, Number>
 reject Lst<Map<Integer,Integer>, Object>
 reject Lst<Map<Integer,Integer>, Set<Integer>>
 reject Lst<Map<Integer,Integer>, String>
-reject Lst<Map<Number,Number>, ? extends Integer>
-reject Lst<Map<Number,Number>, ? extends List<String>>
-accept Lst<Map<Number,Number>, ? extends Number>
-reject Lst<Map<Number,Number>, ? super Integer>
-accept Lst<Map<Number,Number>, ?>
-reject Lst<Map<Number,Number>, ArrayList<String>>
-reject Lst<Map<Number,Number>, Collection<Integer>>
-reject Lst<Map<Number,Number>, Collection>
-reject Lst<Map<Number,Number>, Comparable<Number>>
-reject Lst<Map<Number,Number>, Comparable<Object>>
-reject Lst<Map<Number,Number>, HashMap<Number,Integer>>
-reject Lst<Map<Number,Number>, Integer>
-reject Lst<Map<Number,Number>, List<Integer>>
-reject Lst<Map<Number,Number>, List<String>>
-reject Lst<Map<Number,Number>, List>
-reject Lst<Map<Number,Number>, Map<Integer,Integer>>
-reject Lst<Map<Number,Number>, Map<Number,Number>>
-reject Lst<Map<Number,Number>, Map>
-reject Lst<Map<Number,Number>, Number>
-reject Lst<Map<Number,Number>, Object>
-reject Lst<Map<Number,Number>, Set<Integer>>
-reject Lst<Map<Number,Number>, String>
 reject Lst<Number, ? extends Integer>
-reject Lst<Number, ? extends List<String>>
 accept Lst<Number, ? extends Number>
 reject Lst<Number, ? super Integer>
+reject Lst<Number, ? super Number>
 accept Lst<Number, ?>
-reject Lst<Number, ArrayList<String>>
-reject Lst<Number, Collection<Integer>>
-reject Lst<Number, Collection>
+reject Lst<Number, ArrayList<Integer>>
+reject Lst<Number, Comparable<Integer>>
 reject Lst<Number, Comparable<Number>>
-reject Lst<Number, Comparable<Object>>
-reject Lst<Number, HashMap<Number,Integer>>
 reject Lst<Number, Integer>
+reject Lst<Number, List<? extends Number>>
 reject Lst<Number, List<Integer>>
-reject Lst<Number, List<String>>
+accept Lst<Number, List<Number>>
 reject Lst<Number, List>
 reject Lst<Number, Map<Integer,Integer>>
-reject Lst<Number, Map<Number,Number>>
-reject Lst<Number, Map>
 reject Lst<Number, Number>
 reject Lst<Number, Object>
 reject Lst<Number, Set<Integer>>
 reject Lst<Number, String>
 reject Lst<Object, ? extends Integer>
-reject Lst<Object, ? extends List<String>>
 accept Lst<Object, ? extends Number>
 reject Lst<Object, ? super Integer>
+reject Lst<Object, ? super Number>
 accept Lst<Object, ?>
-reject Lst<Object, ArrayList<String>>
-reject Lst<Object, Collection<Integer>>
-reject Lst<Object, Collection>
+reject Lst<Object, ArrayList<Integer>>
+reject Lst<Object, Comparable<Integer>>
 reject Lst<Object, Comparable<Number>>
-reject Lst<Object, Comparable<Object>>
-reject Lst<Object, HashMap<Number,Integer>>
 reject Lst<Object, Integer>
+reject Lst<Object, List<? extends Number>>
 reject Lst<Object, List<Integer>>
-reject Lst<Object, List<String>>
+reject Lst<Object, List<Number>>
 reject Lst<Object, List>
 reject Lst<Object, Map<Integer,Integer>>
-reject Lst<Object, Map<Number,Number>>
-reject Lst<Object, Map>
 reject Lst<Object, Number>
 reject Lst<Object, Object>
 reject Lst<Object, Set<Integer>>
 reject Lst<Object, String>
 reject Lst<Set<Integer>, ? extends Integer>
-reject Lst<Set<Integer>, ? extends List<String>>
 accept Lst<Set<Integer>, ? extends Number>
 reject Lst<Set<Integer>, ? super Integer>
+reject Lst<Set<Integer>, ? super Number>
 accept Lst<Set<Integer>, ?>
-reject Lst<Set<Integer>, ArrayList<String>>
-reject Lst<Set<Integer>, Collection<Integer>>
-reject Lst<Set<Integer>, Collection>
+reject Lst<Set<Integer>, ArrayList<Integer>>
+reject Lst<Set<Integer>, Comparable<Integer>>
 reject Lst<Set<Integer>, Comparable<Number>>
-reject Lst<Set<Integer>, Comparable<Object>>
-reject Lst<Set<Integer>, HashMap<Number,Integer>>
 reject Lst<Set<Integer>, Integer>
+reject Lst<Set<Integer>, List<? extends Number>>
 reject Lst<Set<Integer>, List<Integer>>
-reject Lst<Set<Integer>, List<String>>
+reject Lst<Set<Integer>, List<Number>>
 reject Lst<Set<Integer>, List>
 reject Lst<Set<Integer>, Map<Integer,Integer>>
-reject Lst<Set<Integer>, Map<Number,Number>>
-reject Lst<Set<Integer>, Map>
 reject Lst<Set<Integer>, Number>
 reject Lst<Set<Integer>, Object>
 reject Lst<Set<Integer>, Set<Integer>>
 reject Lst<Set<Integer>, String>
 reject Lst<String, ? extends Integer>
-accept Lst<String, ? extends List<String>>
 accept Lst<String, ? extends Number>
 reject Lst<String, ? super Integer>
+reject Lst<String, ? super Number>
 accept Lst<String, ?>
-accept Lst<String, ArrayList<String>>
-reject Lst<String, Collection<Integer>>
-reject Lst<String, Collection>
+reject Lst<String, ArrayList<Integer>>
+reject Lst<String, Comparable<Integer>>
 reject Lst<String, Comparable<Number>>
-reject Lst<String, Comparable<Object>>
-reject Lst<String, HashMap<Number,Integer>>
 reject Lst<String, Integer>
+reject Lst<String, List<? extends Number>>
 reject Lst<String, List<Integer>>
-accept Lst<String, List<String>>
+reject Lst<String, List<Number>>
 reject Lst<String, List>
 reject Lst<String, Map<Integer,Integer>>
-reject Lst<String, Map<Number,Number>>
-reject Lst<String, Map>
 reject Lst<String, Number>
 reject Lst<String, Object>
 reject Lst<String, Set<Integer>>
 reject Lst<String, String>
 reject Mp<? extends Integer, ? extends Integer>
-reject Mp<? extends Integer, ? extends List<String>>
 accept Mp<? extends Integer, ? extends Number>
 reject Mp<? extends Integer, ? super Integer>
+reject Mp<? extends Integer, ? super Number>
 accept Mp<? extends Integer, ?>
-reject Mp<? extends Integer, ArrayList<String>>
-accept Mp<? extends Integer, Collection<Integer>>
-reject Mp<? extends Integer, Collection>
+accept Mp<? extends Integer, ArrayList<Integer>>
+reject Mp<? extends Integer, Comparable<Integer>>
 reject Mp<? extends Integer, Comparable<Number>>
-reject Mp<? extends Integer, Comparable<Object>>
-reject Mp<? extends Integer, HashMap<Number,Integer>>
 reject Mp<? extends Integer, Integer>
+reject Mp<? extends Integer, List<? extends Number>>
 accept Mp<? extends Integer, List<Integer>>
-reject Mp<? extends Integer, List<String>>
+reject Mp<? extends Integer, List<Number>>
 reject Mp<? extends Integer, List>
 reject Mp<? extends Integer, Map<Integer,Integer>>
-reject Mp<? extends Integer, Map<Number,Number>>
-reject Mp<? extends Integer, Map>
 reject Mp<? extends Integer, Number>
 reject Mp<? extends Integer, Object>
 accept Mp<? extends Integer, Set<Integer>>
 reject Mp<? extends Integer, String>
-reject Mp<? extends List<String>, ? extends Integer>
-reject Mp<? extends List<String>, ? extends List<String>>
-accept Mp<? extends List<String>, ? extends Number>
-reject Mp<? extends List<String>, ? super Integer>
-accept Mp<? extends List<String>, ?>
-reject Mp<? extends List<String>, ArrayList<String>>
-reject Mp<? extends List<String>, Collection<Integer>>
-reject Mp<? extends List<String>, Collection>
-reject Mp<? extends List<String>, Comparable<Number>>
-reject Mp<? extends List<String>, Comparable<Object>>
-reject Mp<? extends List<String>, HashMap<Number,Integer>>
-reject Mp<? extends List<String>, Integer>
-reject Mp<? extends List<String>, List<Integer>>
-reject Mp<? extends List<String>, List<String>>
-reject Mp<? extends List<String>, List>
-reject Mp<? extends List<String>, Map<Integer,Integer>>
-reject Mp<? extends List<String>, Map<Number,Number>>
-reject Mp<? extends List<String>, Map>
-reject Mp<? extends List<String>, Number>
-reject Mp<? extends List<String>, Object>
-reject Mp<? extends List<String>, Set<Integer>>
-reject Mp<? extends List<String>, String>
 reject Mp<? extends Number, ? extends Integer>
-reject Mp<? extends Number, ? extends List<String>>
 accept Mp<? extends Number, ? extends Number>
 reject Mp<? extends Number, ? super Integer>
+reject Mp<? extends Number, ? super Number>
 accept Mp<? extends Number, ?>
-reject Mp<? extends Number, ArrayList<String>>
-accept Mp<? extends Number, Collection<Integer>>
-reject Mp<? extends Number, Collection>
+accept Mp<? extends Number, ArrayList<Integer>>
+reject Mp<? extends Number, Comparable<Integer>>
 reject Mp<? extends Number, Comparable<Number>>
-reject Mp<? extends Number, Comparable<Object>>
-reject Mp<? extends Number, HashMap<Number,Integer>>
 reject Mp<? extends Number, Integer>
+accept Mp<? extends Number, List<? extends Number>>
 accept Mp<? extends Number, List<Integer>>
-reject Mp<? extends Number, List<String>>
+accept Mp<? extends Number, List<Number>>
 reject Mp<? extends Number, List>
 reject Mp<? extends Number, Map<Integer,Integer>>
-reject Mp<? extends Number, Map<Number,Number>>
-reject Mp<? extends Number, Map>
 reject Mp<? extends Number, Number>
 reject Mp<? extends Number, Object>
 accept Mp<? extends Number, Set<Integer>>
 reject Mp<? extends Number, String>
 reject Mp<? super Integer, ? extends Integer>
-reject Mp<? super Integer, ? extends List<String>>
 accept Mp<? super Integer, ? extends Number>
 reject Mp<? super Integer, ? super Integer>
+reject Mp<? super Integer, ? super Number>
 accept Mp<? super Integer, ?>
-reject Mp<? super Integer, ArrayList<String>>
-accept Mp<? super Integer, Collection<Integer>>
-reject Mp<? super Integer, Collection>
+accept Mp<? super Integer, ArrayList<Integer>>
+reject Mp<? super Integer, Comparable<Integer>>
 reject Mp<? super Integer, Comparable<Number>>
-reject Mp<? super Integer, Comparable<Object>>
-reject Mp<? super Integer, HashMap<Number,Integer>>
 reject Mp<? super Integer, Integer>
+reject Mp<? super Integer, List<? extends Number>>
 accept Mp<? super Integer, List<Integer>>
-reject Mp<? super Integer, List<String>>
+accept Mp<? super Integer, List<Number>>
 reject Mp<? super Integer, List>
 reject Mp<? super Integer, Map<Integer,Integer>>
-reject Mp<? super Integer, Map<Number,Number>>
-reject Mp<? super Integer, Map>
 reject Mp<? super Integer, Number>
 reject Mp<? super Integer, Object>
 accept Mp<? super Integer, Set<Integer>>
 reject Mp<? super Integer, String>
+reject Mp<? super Number, ? extends Integer>
+reject Mp<? super Number, ? extends Number>
+reject Mp<? super Number, ? super Integer>
+reject Mp<? super Number, ? super Number>
+reject Mp<? super Number, ?>
+reject Mp<? super Number, ArrayList<Integer>>
+reject Mp<? super Number, Comparable<Integer>>
+reject Mp<? super Number, Comparable<Number>>
+reject Mp<? super Number, Integer>
+reject Mp<? super Number, List<? extends Number>>
+reject Mp<? super Number, List<Integer>>
+reject Mp<? super Number, List<Number>>
+reject Mp<? super Number, List>
+reject Mp<? super Number, Map<Integer,Integer>>
+reject Mp<? super Number, Number>
+reject Mp<? super Number, Object>
+reject Mp<? super Number, Set<Integer>>
+reject Mp<? super Number, String>
 reject Mp<?, ? extends Integer>
-accept Mp<?, ? extends List<String>>
 accept Mp<?, ? extends Number>
 reject Mp<?, ? super Integer>
+reject Mp<?, ? super Number>
 accept Mp<?, ?>
-accept Mp<?, ArrayList<String>>
-accept Mp<?, Collection<Integer>>
-reject Mp<?, Collection>
+accept Mp<?, ArrayList<Integer>>
+reject Mp<?, Comparable<Integer>>
 reject Mp<?, Comparable<Number>>
-reject Mp<?, Comparable<Object>>
-reject Mp<?, HashMap<Number,Integer>>
 reject Mp<?, Integer>
+accept Mp<?, List<? extends Number>>
 accept Mp<?, List<Integer>>
-accept Mp<?, List<String>>
+accept Mp<?, List<Number>>
 reject Mp<?, List>
 reject Mp<?, Map<Integer,Integer>>
-reject Mp<?, Map<Number,Number>>
-reject Mp<?, Map>
 reject Mp<?, Number>
 reject Mp<?, Object>
 accept Mp<?, Set<Integer>>
 reject Mp<?, String>
-reject Mp<ArrayList<String>, ? extends Integer>
-reject Mp<ArrayList<String>, ? extends List<String>>
-reject Mp<ArrayList<String>, ? extends Number>
-reject Mp<ArrayList<String>, ? super Integer>
-reject Mp<ArrayList<String>, ?>
-reject Mp<ArrayList<String>, ArrayList<String>>
-reject Mp<ArrayList<String>, Collection<Integer>>
-reject Mp<ArrayList<String>, Collection>
-reject Mp<ArrayList<String>, Comparable<Number>>
-reject Mp<ArrayList<String>, Comparable<Object>>
-reject Mp<ArrayList<String>, HashMap<Number,Integer>>
-reject Mp<ArrayList<String>, Integer>
-reject Mp<ArrayList<String>, List<Integer>>
-reject Mp<ArrayList<String>, List<String>>
-reject Mp<ArrayList<String>, List>
-reject Mp<ArrayList<String>, Map<Integer,Integer>>
-reject Mp<ArrayList<String>, Map<Number,Number>>
-reject Mp<ArrayList<String>, Map>
-reject Mp<ArrayList<String>, Number>
-reject Mp<ArrayList<String>, Object>
-reject Mp<ArrayList<String>, Set<Integer>>
-reject Mp<ArrayList<String>, String>
-reject Mp<Collection, ? extends Integer>
-reject Mp<Collection, ? extends List<String>>
-reject Mp<Collection, ? extends Number>
-reject Mp<Collection, ? super Integer>
-reject Mp<Collection, ?>
-reject Mp<Collection, ArrayList<String>>
-reject Mp<Collection, Collection<Integer>>
-reject Mp<Collection, Collection>
-reject Mp<Collection, Comparable<Number>>
-reject Mp<Collection, Comparable<Object>>
-reject Mp<Collection, HashMap<Number,Integer>>
-reject Mp<Collection, Integer>
-reject Mp<Collection, List<Integer>>
-reject Mp<Collection, List<String>>
-reject Mp<Collection, List>
-reject Mp<Collection, Map<Integer,Integer>>
-reject Mp<Collection, Map<Number,Number>>
-reject Mp<Collection, Map>
-reject Mp<Collection, Number>
-reject Mp<Collection, Object>
-reject Mp<Collection, Set<Integer>>
-reject Mp<Collection, String>
-reject Mp<Collection<Integer>, ? extends Integer>
-reject Mp<Collection<Integer>, ? extends List<String>>
-reject Mp<Collection<Integer>, ? extends Number>
-reject Mp<Collection<Integer>, ? super Integer>
-reject Mp<Collection<Integer>, ?>
-reject Mp<Collection<Integer>, ArrayList<String>>
-reject Mp<Collection<Integer>, Collection<Integer>>
-reject Mp<Collection<Integer>, Collection>
-reject Mp<Collection<Integer>, Comparable<Number>>
-reject Mp<Collection<Integer>, Comparable<Object>>
-reject Mp<Collection<Integer>, HashMap<Number,Integer>>
-reject Mp<Collection<Integer>, Integer>
-reject Mp<Collection<Integer>, List<Integer>>
-reject Mp<Collection<Integer>, List<String>>
-reject Mp<Collection<Integer>, List>
-reject Mp<Collection<Integer>, Map<Integer,Integer>>
-reject Mp<Collection<Integer>, Map<Number,Number>>
-reject Mp<Collection<Integer>, Map>
-reject Mp<Collection<Integer>, Number>
-reject Mp<Collection<Integer>, Object>
-reject Mp<Collection<Integer>, Set<Integer>>
-reject Mp<Collection<Integer>, String>
+reject Mp<ArrayList<Integer>, ? extends Integer>
+reject Mp<ArrayList<Integer>, ? extends Number>
+reject Mp<ArrayList<Integer>, ? super Integer>
+reject Mp<ArrayList<Integer>, ? super Number>
+reject Mp<ArrayList<Integer>, ?>
+reject Mp<ArrayList<Integer>, ArrayList<Integer>>
+reject Mp<ArrayList<Integer>, Comparable<Integer>>
+reject Mp<ArrayList<Integer>, Comparable<Number>>
+reject Mp<ArrayList<Integer>, Integer>
+reject Mp<ArrayList<Integer>, List<? extends Number>>
+reject Mp<ArrayList<Integer>, List<Integer>>
+reject Mp<ArrayList<Integer>, List<Number>>
+reject Mp<ArrayList<Integer>, List>
+reject Mp<ArrayList<Integer>, Map<Integer,Integer>>
+reject Mp<ArrayList<Integer>, Number>
+reject Mp<ArrayList<Integer>, Object>
+reject Mp<ArrayList<Integer>, Set<Integer>>
+reject Mp<ArrayList<Integer>, String>
+reject Mp<Comparable<Integer>, ? extends Integer>
+reject Mp<Comparable<Integer>, ? extends Number>
+reject Mp<Comparable<Integer>, ? super Integer>
+reject Mp<Comparable<Integer>, ? super Number>
+reject Mp<Comparable<Integer>, ?>
+reject Mp<Comparable<Integer>, ArrayList<Integer>>
+reject Mp<Comparable<Integer>, Comparable<Integer>>
+reject Mp<Comparable<Integer>, Comparable<Number>>
+reject Mp<Comparable<Integer>, Integer>
+reject Mp<Comparable<Integer>, List<? extends Number>>
+reject Mp<Comparable<Integer>, List<Integer>>
+reject Mp<Comparable<Integer>, List<Number>>
+reject Mp<Comparable<Integer>, List>
+reject Mp<Comparable<Integer>, Map<Integer,Integer>>
+reject Mp<Comparable<Integer>, Number>
+reject Mp<Comparable<Integer>, Object>
+reject Mp<Comparable<Integer>, Set<Integer>>
+reject Mp<Comparable<Integer>, String>
 reject Mp<Comparable<Number>, ? extends Integer>
-reject Mp<Comparable<Number>, ? extends List<String>>
 reject Mp<Comparable<Number>, ? extends Number>
 reject Mp<Comparable<Number>, ? super Integer>
+reject Mp<Comparable<Number>, ? super Number>
 reject Mp<Comparable<Number>, ?>
-reject Mp<Comparable<Number>, ArrayList<String>>
-reject Mp<Comparable<Number>, Collection<Integer>>
-reject Mp<Comparable<Number>, Collection>
+reject Mp<Comparable<Number>, ArrayList<Integer>>
+reject Mp<Comparable<Number>, Comparable<Integer>>
 reject Mp<Comparable<Number>, Comparable<Number>>
-reject Mp<Comparable<Number>, Comparable<Object>>
-reject Mp<Comparable<Number>, HashMap<Number,Integer>>
 reject Mp<Comparable<Number>, Integer>
+reject Mp<Comparable<Number>, List<? extends Number>>
 reject Mp<Comparable<Number>, List<Integer>>
-reject Mp<Comparable<Number>, List<String>>
+reject Mp<Comparable<Number>, List<Number>>
 reject Mp<Comparable<Number>, List>
 reject Mp<Comparable<Number>, Map<Integer,Integer>>
-reject Mp<Comparable<Number>, Map<Number,Number>>
-reject Mp<Comparable<Number>, Map>
 reject Mp<Comparable<Number>, Number>
 reject Mp<Comparable<Number>, Object>
 reject Mp<Comparable<Number>, Set<Integer>>
 reject Mp<Comparable<Number>, String>
-reject Mp<Comparable<Object>, ? extends Integer>
-reject Mp<Comparable<Object>, ? extends List<String>>
-reject Mp<Comparable<Object>, ? extends Number>
-reject Mp<Comparable<Object>, ? super Integer>
-reject Mp<Comparable<Object>, ?>
-reject Mp<Comparable<Object>, ArrayList<String>>
-reject Mp<Comparable<Object>, Collection<Integer>>
-reject Mp<Comparable<Object>, Collection>
-reject Mp<Comparable<Object>, Comparable<Number>>
-reject Mp<Comparable<Object>, Comparable<Object>>
-reject Mp<Comparable<Object>, HashMap<Number,Integer>>
-reject Mp<Comparable<Object>, Integer>
-reject Mp<Comparable<Object>, List<Integer>>
-reject Mp<Comparable<Object>, List<String>>
-reject Mp<Comparable<Object>, List>
-reject Mp<Comparable<Object>, Map<Integer,Integer>>
-reject Mp<Comparable<Object>, Map<Number,Number>>
-reject Mp<Comparable<Object>, Map>
-reject Mp<Comparable<Object>, Number>
-reject Mp<Comparable<Object>, Object>
-reject Mp<Comparable<Object>, Set<Integer>>
-reject Mp<Comparable<Object>, String>
-reject Mp<HashMap<Number,Integer>, ? extends Integer>
-reject Mp<HashMap<Number,Integer>, ? extends List<String>>
-reject Mp<HashMap<Number,Integer>, ? extends Number>
-reject Mp<HashMap<Number,Integer>, ? super Integer>
-reject Mp<HashMap<Number,Integer>, ?>
-reject Mp<HashMap<Number,Integer>, ArrayList<String>>
-reject Mp<HashMap<Number,Integer>, Collection<Integer>>
-reject Mp<HashMap<Number,Integer>, Collection>
-reject Mp<HashMap<Number,Integer>, Comparable<Number>>
-reject Mp<HashMap<Number,Integer>, Comparable<Object>>
-reject Mp<HashMap<Number,Integer>, HashMap<Number,Integer>>
-reject Mp<HashMap<Number,Integer>, Integer>
-reject Mp<HashMap<Number,Integer>, List<Integer>>
-reject Mp<HashMap<Number,Integer>, List<String>>
-reject Mp<HashMap<Number,Integer>, List>
-reject Mp<HashMap<Number,Integer>, Map<Integer,Integer>>
-reject Mp<HashMap<Number,Integer>, Map<Number,Number>>
-reject Mp<HashMap<Number,Integer>, Map>
-reject Mp<HashMap<Number,Integer>, Number>
-reject Mp<HashMap<Number,Integer>, Object>
-reject Mp<HashMap<Number,Integer>, Set<Integer>>
-reject Mp<HashMap<Number,Integer>, String>
 reject Mp<Integer, ? extends Integer>
-reject Mp<Integer, ? extends List<String>>
 accept Mp<Integer, ? extends Number>
 reject Mp<Integer, ? super Integer>
+reject Mp<Integer, ? super Number>
 accept Mp<Integer, ?>
-reject Mp<Integer, ArrayList<String>>
-accept Mp<Integer, Collection<Integer>>
-reject Mp<Integer, Collection>
+accept Mp<Integer, ArrayList<Integer>>
+reject Mp<Integer, Comparable<Integer>>
 reject Mp<Integer, Comparable<Number>>
-reject Mp<Integer, Comparable<Object>>
-reject Mp<Integer, HashMap<Number,Integer>>
 reject Mp<Integer, Integer>
+reject Mp<Integer, List<? extends Number>>
 accept Mp<Integer, List<Integer>>
-reject Mp<Integer, List<String>>
+reject Mp<Integer, List<Number>>
 reject Mp<Integer, List>
 reject Mp<Integer, Map<Integer,Integer>>
-reject Mp<Integer, Map<Number,Number>>
-reject Mp<Integer, Map>
 reject Mp<Integer, Number>
 reject Mp<Integer, Object>
 accept Mp<Integer, Set<Integer>>
 reject Mp<Integer, String>
 reject Mp<List, ? extends Integer>
-reject Mp<List, ? extends List<String>>
 reject Mp<List, ? extends Number>
 reject Mp<List, ? super Integer>
+reject Mp<List, ? super Number>
 reject Mp<List, ?>
-reject Mp<List, ArrayList<String>>
-reject Mp<List, Collection<Integer>>
-reject Mp<List, Collection>
+reject Mp<List, ArrayList<Integer>>
+reject Mp<List, Comparable<Integer>>
 reject Mp<List, Comparable<Number>>
-reject Mp<List, Comparable<Object>>
-reject Mp<List, HashMap<Number,Integer>>
 reject Mp<List, Integer>
+reject Mp<List, List<? extends Number>>
 reject Mp<List, List<Integer>>
-reject Mp<List, List<String>>
+reject Mp<List, List<Number>>
 reject Mp<List, List>
 reject Mp<List, Map<Integer,Integer>>
-reject Mp<List, Map<Number,Number>>
-reject Mp<List, Map>
 reject Mp<List, Number>
 reject Mp<List, Object>
 reject Mp<List, Set<Integer>>
 reject Mp<List, String>
+reject Mp<List<? extends Number>, ? extends Integer>
+reject Mp<List<? extends Number>, ? extends Number>
+reject Mp<List<? extends Number>, ? super Integer>
+reject Mp<List<? extends Number>, ? super Number>
+reject Mp<List<? extends Number>, ?>
+reject Mp<List<? extends Number>, ArrayList<Integer>>
+reject Mp<List<? extends Number>, Comparable<Integer>>
+reject Mp<List<? extends Number>, Comparable<Number>>
+reject Mp<List<? extends Number>, Integer>
+reject Mp<List<? extends Number>, List<? extends Number>>
+reject Mp<List<? extends Number>, List<Integer>>
+reject Mp<List<? extends Number>, List<Number>>
+reject Mp<List<? extends Number>, List>
+reject Mp<List<? extends Number>, Map<Integer,Integer>>
+reject Mp<List<? extends Number>, Number>
+reject Mp<List<? extends Number>, Object>
+reject Mp<List<? extends Number>, Set<Integer>>
+reject Mp<List<? extends Number>, String>
 reject Mp<List<Integer>, ? extends Integer>
-reject Mp<List<Integer>, ? extends List<String>>
 reject Mp<List<Integer>, ? extends Number>
 reject Mp<List<Integer>, ? super Integer>
+reject Mp<List<Integer>, ? super Number>
 reject Mp<List<Integer>, ?>
-reject Mp<List<Integer>, ArrayList<String>>
-reject Mp<List<Integer>, Collection<Integer>>
-reject Mp<List<Integer>, Collection>
+reject Mp<List<Integer>, ArrayList<Integer>>
+reject Mp<List<Integer>, Comparable<Integer>>
 reject Mp<List<Integer>, Comparable<Number>>
-reject Mp<List<Integer>, Comparable<Object>>
-reject Mp<List<Integer>, HashMap<Number,Integer>>
 reject Mp<List<Integer>, Integer>
+reject Mp<List<Integer>, List<? extends Number>>
 reject Mp<List<Integer>, List<Integer>>
-reject Mp<List<Integer>, List<String>>
+reject Mp<List<Integer>, List<Number>>
 reject Mp<List<Integer>, List>
 reject Mp<List<Integer>, Map<Integer,Integer>>
-reject Mp<List<Integer>, Map<Number,Number>>
-reject Mp<List<Integer>, Map>
 reject Mp<List<Integer>, Number>
 reject Mp<List<Integer>, Object>
 reject Mp<List<Integer>, Set<Integer>>
 reject Mp<List<Integer>, String>
-reject Mp<List<String>, ? extends Integer>
-reject Mp<List<String>, ? extends List<String>>
-reject Mp<List<String>, ? extends Number>
-reject Mp<List<String>, ? super Integer>
-reject Mp<List<String>, ?>
-reject Mp<List<String>, ArrayList<String>>
-reject Mp<List<String>, Collection<Integer>>
-reject Mp<List<String>, Collection>
-reject Mp<List<String>, Comparable<Number>>
-reject Mp<List<String>, Comparable<Object>>
-reject Mp<List<String>, HashMap<Number,Integer>>
-reject Mp<List<String>, Integer>
-reject Mp<List<String>, List<Integer>>
-reject Mp<List<String>, List<String>>
-reject Mp<List<String>, List>
-reject Mp<List<String>, Map<Integer,Integer>>
-reject Mp<List<String>, Map<Number,Number>>
-reject Mp<List<String>, Map>
-reject Mp<List<String>, Number>
-reject Mp<List<String>, Object>
-reject Mp<List<String>, Set<Integer>>
-reject Mp<List<String>, String>
-reject Mp<Map, ? extends Integer>
-reject Mp<Map, ? extends List<String>>
-reject Mp<Map, ? extends Number>
-reject Mp<Map, ? super Integer>
-reject Mp<Map, ?>
-reject Mp<Map, ArrayList<String>>
-reject Mp<Map, Collection<Integer>>
-reject Mp<Map, Collection>
-reject Mp<Map, Comparable<Number>>
-reject Mp<Map, Comparable<Object>>
-reject Mp<Map, HashMap<Number,Integer>>
-reject Mp<Map, Integer>
-reject Mp<Map, List<Integer>>
-reject Mp<Map, List<String>>
-reject Mp<Map, List>
-reject Mp<Map, Map<Integer,Integer>>
-reject Mp<Map, Map<Number,Number>>
-reject Mp<Map, Map>
-reject Mp<Map, Number>
-reject Mp<Map, Object>
-reject Mp<Map, Set<Integer>>
-reject Mp<Map, String>
+reject Mp<List<Number>, ? extends Integer>
+reject Mp<List<Number>, ? extends Number>
+reject Mp<List<Number>, ? super Integer>
+reject Mp<List<Number>, ? super Number>
+reject Mp<List<Number>, ?>
+reject Mp<List<Number>, ArrayList<Integer>>
+reject Mp<List<Number>, Comparable<Integer>>
+reject Mp<List<Number>, Comparable<Number>>
+reject Mp<List<Number>, Integer>
+reject Mp<List<Number>, List<? extends Number>>
+reject Mp<List<Number>, List<Integer>>
+reject Mp<List<Number>, List<Number>>
+reject Mp<List<Number>, List>
+reject Mp<List<Number>, Map<Integer,Integer>>
+reject Mp<List<Number>, Number>
+reject Mp<List<Number>, Object>
+reject Mp<List<Number>, Set<Integer>>
+reject Mp<List<Number>, String>
 reject Mp<Map<Integer,Integer>, ? extends Integer>
-reject Mp<Map<Integer,Integer>, ? extends List<String>>
 reject Mp<Map<Integer,Integer>, ? extends Number>
 reject Mp<Map<Integer,Integer>, ? super Integer>
+reject Mp<Map<Integer,Integer>, ? super Number>
 reject Mp<Map<Integer,Integer>, ?>
-reject Mp<Map<Integer,Integer>, ArrayList<String>>
-reject Mp<Map<Integer,Integer>, Collection<Integer>>
-reject Mp<Map<Integer,Integer>, Collection>
+reject Mp<Map<Integer,Integer>, ArrayList<Integer>>
+reject Mp<Map<Integer,Integer>, Comparable<Integer>>
 reject Mp<Map<Integer,Integer>, Comparable<Number>>
-reject Mp<Map<Integer,Integer>, Comparable<Object>>
-reject Mp<Map<Integer,Integer>, HashMap<Number,Integer>>
 reject Mp<Map<Integer,Integer>, Integer>
+reject Mp<Map<Integer,Integer>, List<? extends Number>>
 reject Mp<Map<Integer,Integer>, List<Integer>>
-reject Mp<Map<Integer,Integer>, List<String>>
+reject Mp<Map<Integer,Integer>, List<Number>>
 reject Mp<Map<Integer,Integer>, List>
 reject Mp<Map<Integer,Integer>, Map<Integer,Integer>>
-reject Mp<Map<Integer,Integer>, Map<Number,Number>>
-reject Mp<Map<Integer,Integer>, Map>
 reject Mp<Map<Integer,Integer>, Number>
 reject Mp<Map<Integer,Integer>, Object>
 reject Mp<Map<Integer,Integer>, Set<Integer>>
 reject Mp<Map<Integer,Integer>, String>
-reject Mp<Map<Number,Number>, ? extends Integer>
-reject Mp<Map<Number,Number>, ? extends List<String>>
-reject Mp<Map<Number,Number>, ? extends Number>
-reject Mp<Map<Number,Number>, ? super Integer>
-reject Mp<Map<Number,Number>, ?>
-reject Mp<Map<Number,Number>, ArrayList<String>>
-reject Mp<Map<Number,Number>, Collection<Integer>>
-reject Mp<Map<Number,Number>, Collection>
-reject Mp<Map<Number,Number>, Comparable<Number>>
-reject Mp<Map<Number,Number>, Comparable<Object>>
-reject Mp<Map<Number,Number>, HashMap<Number,Integer>>
-reject Mp<Map<Number,Number>, Integer>
-reject Mp<Map<Number,Number>, List<Integer>>
-reject Mp<Map<Number,Number>, List<String>>
-reject Mp<Map<Number,Number>, List>
-reject Mp<Map<Number,Number>, Map<Integer,Integer>>
-reject Mp<Map<Number,Number>, Map<Number,Number>>
-reject Mp<Map<Number,Number>, Map>
-reject Mp<Map<Number,Number>, Number>
-reject Mp<Map<Number,Number>, Object>
-reject Mp<Map<Number,Number>, Set<Integer>>
-reject Mp<Map<Number,Number>, String>
 reject Mp<Number, ? extends Integer>
-reject Mp<Number, ? extends List<String>>
 reject Mp<Number, ? extends Number>
 reject Mp<Number, ? super Integer>
+reject Mp<Number, ? super Number>
 reject Mp<Number, ?>
-reject Mp<Number, ArrayList<String>>
-reject Mp<Number, Collection<Integer>>
-reject Mp<Number, Collection>
+reject Mp<Number, ArrayList<Integer>>
+reject Mp<Number, Comparable<Integer>>
 reject Mp<Number, Comparable<Number>>
-reject Mp<Number, Comparable<Object>>
-reject Mp<Number, HashMap<Number,Integer>>
 reject Mp<Number, Integer>
+reject Mp<Number, List<? extends Number>>
 reject Mp<Number, List<Integer>>
-reject Mp<Number, List<String>>
+reject Mp<Number, List<Number>>
 reject Mp<Number, List>
 reject Mp<Number, Map<Integer,Integer>>
-reject Mp<Number, Map<Number,Number>>
-reject Mp<Number, Map>
 reject Mp<Number, Number>
 reject Mp<Number, Object>
 reject Mp<Number, Set<Integer>>
 reject Mp<Number, String>
 reject Mp<Object, ? extends Integer>
-reject Mp<Object, ? extends List<String>>
 reject Mp<Object, ? extends Number>
 reject Mp<Object, ? super Integer>
+reject Mp<Object, ? super Number>
 reject Mp<Object, ?>
-reject Mp<Object, ArrayList<String>>
-reject Mp<Object, Collection<Integer>>
-reject Mp<Object, Collection>
+reject Mp<Object, ArrayList<Integer>>
+reject Mp<Object, Comparable<Integer>>
 reject Mp<Object, Comparable<Number>>
-reject Mp<Object, Comparable<Object>>
-reject Mp<Object, HashMap<Number,Integer>>
 reject Mp<Object, Integer>
+reject Mp<Object, List<? extends Number>>
 reject Mp<Object, List<Integer>>
-reject Mp<Object, List<String>>
+reject Mp<Object, List<Number>>
 reject Mp<Object, List>
 reject Mp<Object, Map<Integer,Integer>>
-reject Mp<Object, Map<Number,Number>>
-reject Mp<Object, Map>
 reject Mp<Object, Number>
 reject Mp<Object, Object>
 reject Mp<Object, Set<Integer>>
 reject Mp<Object, String>
 reject Mp<Set<Integer>, ? extends Integer>
-reject Mp<Set<Integer>, ? extends List<String>>
 reject Mp<Set<Integer>, ? extends Number>
 reject Mp<Set<Integer>, ? super Integer>
+reject Mp<Set<Integer>, ? super Number>
 reject Mp<Set<Integer>, ?>
-reject Mp<Set<Integer>, ArrayList<String>>
-reject Mp<Set<Integer>, Collection<Integer>>
-reject Mp<Set<Integer>, Collection>
+reject Mp<Set<Integer>, ArrayList<Integer>>
+reject Mp<Set<Integer>, Comparable<Integer>>
 reject Mp<Set<Integer>, Comparable<Number>>
-reject Mp<Set<Integer>, Comparable<Object>>
-reject Mp<Set<Integer>, HashMap<Number,Integer>>
 reject Mp<Set<Integer>, Integer>
+reject Mp<Set<Integer>, List<? extends Number>>
 reject Mp<Set<Integer>, List<Integer>>
-reject Mp<Set<Integer>, List<String>>
+reject Mp<Set<Integer>, List<Number>>
 reject Mp<Set<Integer>, List>
 reject Mp<Set<Integer>, Map<Integer,Integer>>
-reject Mp<Set<Integer>, Map<Number,Number>>
-reject Mp<Set<Integer>, Map>
 reject Mp<Set<Integer>, Number>
 reject Mp<Set<Integer>, Object>
 reject Mp<Set<Integer>, Set<Integer>>
 reject Mp<Set<Integer>, String>
 reject Mp<String, ? extends Integer>
-accept Mp<String, ? extends List<String>>
 accept Mp<String, ? extends Number>
 reject Mp<String, ? super Integer>
+reject Mp<String, ? super Number>
 accept Mp<String, ?>
-accept Mp<String, ArrayList<String>>
-reject Mp<String, Collection<Integer>>
-reject Mp<String, Collection>
+reject Mp<String, ArrayList<Integer>>
+reject Mp<String, Comparable<Integer>>
 reject Mp<String, Comparable<Number>>
-reject Mp<String, Comparable<Object>>
-reject Mp<String, HashMap<Number,Integer>>
 reject Mp<String, Integer>
+reject Mp<String, List<? extends Number>>
 reject Mp<String, List<Integer>>
-accept Mp<String, List<String>>
+reject Mp<String, List<Number>>
 reject Mp<String, List>
 reject Mp<String, Map<Integer,Integer>>
-reject Mp<String, Map<Number,Number>>
-reject Mp<String, Map>
 reject Mp<String, Number>
 reject Mp<String, Object>
 reject Mp<String, Set<Integer>>
@@ -2104,21 +2095,26 @@ reject Multi<? extends ArrayList<String>>
 reject Multi<? extends Box<?>>
 accept Multi<? extends Comparable<?>>
 accept Multi<? extends Comparable<String>>
+reject Multi<? extends Enum<?>>
 reject Multi<? extends Fin>
 reject Multi<? extends Foo<?>>
 accept Multi<? extends Integer>
 accept Multi<? extends List<Integer>>
+accept Multi<? extends List<String>>
 accept Multi<? extends Number>
 reject Multi<? extends Number[]>
 reject Multi<? extends Open>
+reject Multi<? extends RecImpl>
 accept Multi<? extends Runnable>
 reject Multi<? extends String>
 reject Multi<? extends Sub>
 reject Multi<? super ArrayList<String>>
 accept Multi<? super Integer>
 reject Multi<? super Number>
+reject Multi<? super RecImpl>
 reject Multi<? super String>
 reject Multi<? super Sub>
+reject Multi<? super TimeUnit>
 accept Multi<?>
 reject Multi<ArrayList<Integer>>
 reject Multi<ArrayList<String>>
@@ -2128,7 +2124,11 @@ reject Multi<Base>
 reject Multi<Box<?>>
 reject Multi<Box<Integer>>
 reject Multi<Box>
+reject Multi<Collection<Integer>>
+reject Multi<Collection>
 reject Multi<Comparable<Integer>>
+reject Multi<Comparable<Number>>
+reject Multi<Comparable<Object>>
 reject Multi<Comparable<String>>
 reject Multi<Comparable>
 reject Multi<Date>
@@ -2138,21 +2138,38 @@ reject Multi<Fin>
 reject Multi<Foo<?>>
 reject Multi<Foo<String>>
 reject Multi<Foo>
+reject Multi<HashMap<Number,Integer>>
+reject Multi<HashMap>
+reject Multi<IntStream>
 accept Multi<Integer>
 reject Multi<Integer[]>
+reject Multi<List<? extends Number>>
 reject Multi<List<? extends String>>
+reject Multi<List<Integer>>
+reject Multi<List<Number>>
 reject Multi<List<String>>
 reject Multi<List>
+reject Multi<Map<Integer,Integer>>
+reject Multi<Map<Number,Number>>
+reject Multi<Map>
 reject Multi<Number>
 reject Multi<Number[]>
 reject Multi<Object>
 reject Multi<Object[]>
 reject Multi<Open>
+reject Multi<Rec<RecImpl>>
+reject Multi<Rec>
+reject Multi<RecImpl>
 reject Multi<Runnable>
+reject Multi<Set<Integer>>
+reject Multi<Set>
 reject Multi<StrList>
+reject Multi<Stream<String>>
+reject Multi<Stream>
 reject Multi<String>
 reject Multi<Sub>
 reject Multi<SubSub>
+reject Multi<Thread.State>
 reject Multi<Thread>
 reject Multi<TimeUnit>
 reject Multi<int[]>
@@ -2160,21 +2177,26 @@ accept NBox<? extends ArrayList<String>>
 accept NBox<? extends Box<?>>
 accept NBox<? extends Comparable<?>>
 reject NBox<? extends Comparable<String>>
+accept NBox<? extends Enum<?>>
 reject NBox<? extends Fin>
 accept NBox<? extends Foo<?>>
 accept NBox<? extends Integer>
 accept NBox<? extends List<Integer>>
+accept NBox<? extends List<String>>
 accept NBox<? extends Number>
 reject NBox<? extends Number[]>
 accept NBox<? extends Open>
+accept NBox<? extends RecImpl>
 accept NBox<? extends Runnable>
 accept NBox<? extends String>
 accept NBox<? extends Sub>
 reject NBox<? super ArrayList<String>>
 accept NBox<? super Integer>
 reject NBox<? super Number>
+accept NBox<? super RecImpl>
 accept NBox<? super String>
 reject NBox<? super Sub>
+accept NBox<? super TimeUnit>
 accept NBox<?>
 reject NBox<ArrayList<Integer>>
 reject NBox<ArrayList<String>>
@@ -2184,7 +2206,11 @@ reject NBox<Base>
 reject NBox<Box<?>>
 accept NBox<Box<Integer>>
 reject NBox<Box>
+reject NBox<Collection<Integer>>
+reject NBox<Collection>
 reject NBox<Comparable<Integer>>
+reject NBox<Comparable<Number>>
+accept NBox<Comparable<Object>>
 reject NBox<Comparable<String>>
 reject NBox<Comparable>
 accept NBox<Date>
@@ -2194,21 +2220,38 @@ reject NBox<Fin>
 reject NBox<Foo<?>>
 accept NBox<Foo<String>>
 reject NBox<Foo>
+reject NBox<HashMap<Number,Integer>>
+reject NBox<HashMap>
+reject NBox<IntStream>
 accept NBox<Integer>
 reject NBox<Integer[]>
+reject NBox<List<? extends Number>>
 reject NBox<List<? extends String>>
+reject NBox<List<Integer>>
+reject NBox<List<Number>>
 reject NBox<List<String>>
 reject NBox<List>
+reject NBox<Map<Integer,Integer>>
+reject NBox<Map<Number,Number>>
+reject NBox<Map>
 reject NBox<Number>
 reject NBox<Number[]>
 reject NBox<Object>
 reject NBox<Object[]>
 reject NBox<Open>
+reject NBox<Rec<RecImpl>>
+reject NBox<Rec>
+accept NBox<RecImpl>
 reject NBox<Runnable>
+reject NBox<Set<Integer>>
+reject NBox<Set>
 reject NBox<StrList>
+reject NBox<Stream<String>>
+reject NBox<Stream>
 accept NBox<String>
 reject NBox<Sub>
 reject NBox<SubSub>
+accept NBox<Thread.State>
 reject NBox<Thread>
 accept NBox<TimeUnit>
 reject NBox<int[]>
@@ -2216,21 +2259,26 @@ accept Node<? extends ArrayList<String>>
 accept Node<? extends Box<?>>
 accept Node<? extends Comparable<?>>
 accept Node<? extends Comparable<String>>
+accept Node<? extends Enum<?>>
 reject Node<? extends Fin>
 accept Node<? extends Foo<?>>
 accept Node<? extends Integer>
 accept Node<? extends List<Integer>>
+accept Node<? extends List<String>>
 accept Node<? extends Number>
 reject Node<? extends Number[]>
 accept Node<? extends Open>
+accept Node<? extends RecImpl>
 accept Node<? extends Runnable>
 accept Node<? extends String>
 accept Node<? extends Sub>
 reject Node<? super ArrayList<String>>
 accept Node<? super Integer>
 reject Node<? super Number>
+accept Node<? super RecImpl>
 accept Node<? super String>
 reject Node<? super Sub>
+accept Node<? super TimeUnit>
 accept Node<?>
 reject Node<ArrayList<Integer>>
 reject Node<ArrayList<String>>
@@ -2240,7 +2288,11 @@ reject Node<Base>
 reject Node<Box<?>>
 accept Node<Box<Integer>>
 reject Node<Box>
+reject Node<Collection<Integer>>
+reject Node<Collection>
 reject Node<Comparable<Integer>>
+reject Node<Comparable<Number>>
+reject Node<Comparable<Object>>
 reject Node<Comparable<String>>
 reject Node<Comparable>
 accept Node<Date>
@@ -2250,21 +2302,38 @@ reject Node<Fin>
 reject Node<Foo<?>>
 accept Node<Foo<String>>
 reject Node<Foo>
+reject Node<HashMap<Number,Integer>>
+reject Node<HashMap>
+reject Node<IntStream>
 accept Node<Integer>
 reject Node<Integer[]>
+reject Node<List<? extends Number>>
 reject Node<List<? extends String>>
+reject Node<List<Integer>>
+reject Node<List<Number>>
 reject Node<List<String>>
 reject Node<List>
+reject Node<Map<Integer,Integer>>
+reject Node<Map<Number,Number>>
+reject Node<Map>
 reject Node<Number>
 reject Node<Number[]>
 reject Node<Object>
 reject Node<Object[]>
 reject Node<Open>
+reject Node<Rec<RecImpl>>
+reject Node<Rec>
+accept Node<RecImpl>
 reject Node<Runnable>
+reject Node<Set<Integer>>
+reject Node<Set>
 reject Node<StrList>
+reject Node<Stream<String>>
+reject Node<Stream>
 accept Node<String>
 reject Node<Sub>
 reject Node<SubSub>
+accept Node<Thread.State>
 reject Node<Thread>
 accept Node<TimeUnit>
 reject Node<int[]>
@@ -2272,21 +2341,26 @@ reject Num<? extends ArrayList<String>>
 reject Num<? extends Box<?>>
 accept Num<? extends Comparable<?>>
 accept Num<? extends Comparable<String>>
+reject Num<? extends Enum<?>>
 reject Num<? extends Fin>
 reject Num<? extends Foo<?>>
 accept Num<? extends Integer>
 accept Num<? extends List<Integer>>
+accept Num<? extends List<String>>
 accept Num<? extends Number>
 reject Num<? extends Number[]>
 reject Num<? extends Open>
+reject Num<? extends RecImpl>
 accept Num<? extends Runnable>
 reject Num<? extends String>
 reject Num<? extends Sub>
 reject Num<? super ArrayList<String>>
 accept Num<? super Integer>
 accept Num<? super Number>
+reject Num<? super RecImpl>
 reject Num<? super String>
 reject Num<? super Sub>
+reject Num<? super TimeUnit>
 accept Num<?>
 reject Num<ArrayList<Integer>>
 reject Num<ArrayList<String>>
@@ -2296,7 +2370,11 @@ reject Num<Base>
 reject Num<Box<?>>
 reject Num<Box<Integer>>
 reject Num<Box>
+reject Num<Collection<Integer>>
+reject Num<Collection>
 reject Num<Comparable<Integer>>
+reject Num<Comparable<Number>>
+reject Num<Comparable<Object>>
 reject Num<Comparable<String>>
 reject Num<Comparable>
 reject Num<Date>
@@ -2306,21 +2384,38 @@ reject Num<Fin>
 reject Num<Foo<?>>
 reject Num<Foo<String>>
 reject Num<Foo>
+reject Num<HashMap<Number,Integer>>
+reject Num<HashMap>
+reject Num<IntStream>
 accept Num<Integer>
 reject Num<Integer[]>
+reject Num<List<? extends Number>>
 reject Num<List<? extends String>>
+reject Num<List<Integer>>
+reject Num<List<Number>>
 reject Num<List<String>>
 reject Num<List>
+reject Num<Map<Integer,Integer>>
+reject Num<Map<Number,Number>>
+reject Num<Map>
 accept Num<Number>
 reject Num<Number[]>
 reject Num<Object>
 reject Num<Object[]>
 reject Num<Open>
+reject Num<Rec<RecImpl>>
+reject Num<Rec>
+reject Num<RecImpl>
 reject Num<Runnable>
+reject Num<Set<Integer>>
+reject Num<Set>
 reject Num<StrList>
+reject Num<Stream<String>>
+reject Num<Stream>
 reject Num<String>
 reject Num<Sub>
 reject Num<SubSub>
+reject Num<Thread.State>
 reject Num<Thread>
 reject Num<TimeUnit>
 reject Num<int[]>
@@ -2337,8 +2432,10 @@ reject PL2<? extends Integer, List<? extends Number>>
 accept PL2<? extends Integer, List<Integer>>
 reject PL2<? extends Integer, List<Number>>
 reject PL2<? extends Integer, List>
+reject PL2<? extends Integer, Map<Integer,Integer>>
 reject PL2<? extends Integer, Number>
 reject PL2<? extends Integer, Object>
+reject PL2<? extends Integer, Set<Integer>>
 reject PL2<? extends Integer, String>
 reject PL2<? extends Number, ? extends Integer>
 accept PL2<? extends Number, ? extends Number>
@@ -2353,8 +2450,10 @@ accept PL2<? extends Number, List<? extends Number>>
 accept PL2<? extends Number, List<Integer>>
 accept PL2<? extends Number, List<Number>>
 reject PL2<? extends Number, List>
+reject PL2<? extends Number, Map<Integer,Integer>>
 reject PL2<? extends Number, Number>
 reject PL2<? extends Number, Object>
+reject PL2<? extends Number, Set<Integer>>
 reject PL2<? extends Number, String>
 reject PL2<? super Integer, ? extends Integer>
 accept PL2<? super Integer, ? extends Number>
@@ -2369,8 +2468,10 @@ accept PL2<? super Integer, List<? extends Number>>
 accept PL2<? super Integer, List<Integer>>
 accept PL2<? super Integer, List<Number>>
 reject PL2<? super Integer, List>
+reject PL2<? super Integer, Map<Integer,Integer>>
 reject PL2<? super Integer, Number>
 reject PL2<? super Integer, Object>
+reject PL2<? super Integer, Set<Integer>>
 reject PL2<? super Integer, String>
 reject PL2<? super Number, ? extends Integer>
 accept PL2<? super Number, ? extends Number>
@@ -2385,8 +2486,10 @@ accept PL2<? super Number, List<? extends Number>>
 accept PL2<? super Number, List<Integer>>
 accept PL2<? super Number, List<Number>>
 reject PL2<? super Number, List>
+reject PL2<? super Number, Map<Integer,Integer>>
 reject PL2<? super Number, Number>
 reject PL2<? super Number, Object>
+reject PL2<? super Number, Set<Integer>>
 reject PL2<? super Number, String>
 reject PL2<?, ? extends Integer>
 accept PL2<?, ? extends Number>
@@ -2401,8 +2504,10 @@ accept PL2<?, List<? extends Number>>
 accept PL2<?, List<Integer>>
 accept PL2<?, List<Number>>
 reject PL2<?, List>
+reject PL2<?, Map<Integer,Integer>>
 reject PL2<?, Number>
 reject PL2<?, Object>
+reject PL2<?, Set<Integer>>
 reject PL2<?, String>
 reject PL2<ArrayList<Integer>, ? extends Integer>
 accept PL2<ArrayList<Integer>, ? extends Number>
@@ -2417,8 +2522,10 @@ reject PL2<ArrayList<Integer>, List<? extends Number>>
 reject PL2<ArrayList<Integer>, List<Integer>>
 reject PL2<ArrayList<Integer>, List<Number>>
 reject PL2<ArrayList<Integer>, List>
+reject PL2<ArrayList<Integer>, Map<Integer,Integer>>
 reject PL2<ArrayList<Integer>, Number>
 reject PL2<ArrayList<Integer>, Object>
+reject PL2<ArrayList<Integer>, Set<Integer>>
 reject PL2<ArrayList<Integer>, String>
 reject PL2<Comparable<Integer>, ? extends Integer>
 accept PL2<Comparable<Integer>, ? extends Number>
@@ -2433,8 +2540,10 @@ reject PL2<Comparable<Integer>, List<? extends Number>>
 accept PL2<Comparable<Integer>, List<Integer>>
 reject PL2<Comparable<Integer>, List<Number>>
 reject PL2<Comparable<Integer>, List>
+reject PL2<Comparable<Integer>, Map<Integer,Integer>>
 reject PL2<Comparable<Integer>, Number>
 reject PL2<Comparable<Integer>, Object>
+reject PL2<Comparable<Integer>, Set<Integer>>
 reject PL2<Comparable<Integer>, String>
 reject PL2<Comparable<Number>, ? extends Integer>
 accept PL2<Comparable<Number>, ? extends Number>
@@ -2449,8 +2558,10 @@ reject PL2<Comparable<Number>, List<? extends Number>>
 reject PL2<Comparable<Number>, List<Integer>>
 reject PL2<Comparable<Number>, List<Number>>
 reject PL2<Comparable<Number>, List>
+reject PL2<Comparable<Number>, Map<Integer,Integer>>
 reject PL2<Comparable<Number>, Number>
 reject PL2<Comparable<Number>, Object>
+reject PL2<Comparable<Number>, Set<Integer>>
 reject PL2<Comparable<Number>, String>
 reject PL2<Integer, ? extends Integer>
 accept PL2<Integer, ? extends Number>
@@ -2465,8 +2576,10 @@ reject PL2<Integer, List<? extends Number>>
 accept PL2<Integer, List<Integer>>
 reject PL2<Integer, List<Number>>
 reject PL2<Integer, List>
+reject PL2<Integer, Map<Integer,Integer>>
 reject PL2<Integer, Number>
 reject PL2<Integer, Object>
+reject PL2<Integer, Set<Integer>>
 reject PL2<Integer, String>
 reject PL2<List, ? extends Integer>
 accept PL2<List, ? extends Number>
@@ -2481,8 +2594,10 @@ reject PL2<List, List<? extends Number>>
 reject PL2<List, List<Integer>>
 reject PL2<List, List<Number>>
 reject PL2<List, List>
+reject PL2<List, Map<Integer,Integer>>
 reject PL2<List, Number>
 reject PL2<List, Object>
+reject PL2<List, Set<Integer>>
 reject PL2<List, String>
 reject PL2<List<? extends Number>, ? extends Integer>
 accept PL2<List<? extends Number>, ? extends Number>
@@ -2497,8 +2612,10 @@ reject PL2<List<? extends Number>, List<? extends Number>>
 reject PL2<List<? extends Number>, List<Integer>>
 reject PL2<List<? extends Number>, List<Number>>
 reject PL2<List<? extends Number>, List>
+reject PL2<List<? extends Number>, Map<Integer,Integer>>
 reject PL2<List<? extends Number>, Number>
 reject PL2<List<? extends Number>, Object>
+reject PL2<List<? extends Number>, Set<Integer>>
 reject PL2<List<? extends Number>, String>
 reject PL2<List<Integer>, ? extends Integer>
 accept PL2<List<Integer>, ? extends Number>
@@ -2513,8 +2630,10 @@ reject PL2<List<Integer>, List<? extends Number>>
 reject PL2<List<Integer>, List<Integer>>
 reject PL2<List<Integer>, List<Number>>
 reject PL2<List<Integer>, List>
+reject PL2<List<Integer>, Map<Integer,Integer>>
 reject PL2<List<Integer>, Number>
 reject PL2<List<Integer>, Object>
+reject PL2<List<Integer>, Set<Integer>>
 reject PL2<List<Integer>, String>
 reject PL2<List<Number>, ? extends Integer>
 accept PL2<List<Number>, ? extends Number>
@@ -2529,9 +2648,29 @@ reject PL2<List<Number>, List<? extends Number>>
 reject PL2<List<Number>, List<Integer>>
 reject PL2<List<Number>, List<Number>>
 reject PL2<List<Number>, List>
+reject PL2<List<Number>, Map<Integer,Integer>>
 reject PL2<List<Number>, Number>
 reject PL2<List<Number>, Object>
+reject PL2<List<Number>, Set<Integer>>
 reject PL2<List<Number>, String>
+reject PL2<Map<Integer,Integer>, ? extends Integer>
+accept PL2<Map<Integer,Integer>, ? extends Number>
+reject PL2<Map<Integer,Integer>, ? super Integer>
+reject PL2<Map<Integer,Integer>, ? super Number>
+accept PL2<Map<Integer,Integer>, ?>
+reject PL2<Map<Integer,Integer>, ArrayList<Integer>>
+reject PL2<Map<Integer,Integer>, Comparable<Integer>>
+reject PL2<Map<Integer,Integer>, Comparable<Number>>
+reject PL2<Map<Integer,Integer>, Integer>
+reject PL2<Map<Integer,Integer>, List<? extends Number>>
+reject PL2<Map<Integer,Integer>, List<Integer>>
+reject PL2<Map<Integer,Integer>, List<Number>>
+reject PL2<Map<Integer,Integer>, List>
+reject PL2<Map<Integer,Integer>, Map<Integer,Integer>>
+reject PL2<Map<Integer,Integer>, Number>
+reject PL2<Map<Integer,Integer>, Object>
+reject PL2<Map<Integer,Integer>, Set<Integer>>
+reject PL2<Map<Integer,Integer>, String>
 reject PL2<Number, ? extends Integer>
 accept PL2<Number, ? extends Number>
 reject PL2<Number, ? super Integer>
@@ -2545,8 +2684,10 @@ accept PL2<Number, List<? extends Number>>
 accept PL2<Number, List<Integer>>
 accept PL2<Number, List<Number>>
 reject PL2<Number, List>
+reject PL2<Number, Map<Integer,Integer>>
 reject PL2<Number, Number>
 reject PL2<Number, Object>
+reject PL2<Number, Set<Integer>>
 reject PL2<Number, String>
 reject PL2<Object, ? extends Integer>
 accept PL2<Object, ? extends Number>
@@ -2561,9 +2702,29 @@ accept PL2<Object, List<? extends Number>>
 accept PL2<Object, List<Integer>>
 accept PL2<Object, List<Number>>
 reject PL2<Object, List>
+reject PL2<Object, Map<Integer,Integer>>
 reject PL2<Object, Number>
 reject PL2<Object, Object>
+reject PL2<Object, Set<Integer>>
 reject PL2<Object, String>
+reject PL2<Set<Integer>, ? extends Integer>
+accept PL2<Set<Integer>, ? extends Number>
+reject PL2<Set<Integer>, ? super Integer>
+reject PL2<Set<Integer>, ? super Number>
+accept PL2<Set<Integer>, ?>
+reject PL2<Set<Integer>, ArrayList<Integer>>
+reject PL2<Set<Integer>, Comparable<Integer>>
+reject PL2<Set<Integer>, Comparable<Number>>
+reject PL2<Set<Integer>, Integer>
+reject PL2<Set<Integer>, List<? extends Number>>
+reject PL2<Set<Integer>, List<Integer>>
+reject PL2<Set<Integer>, List<Number>>
+reject PL2<Set<Integer>, List>
+reject PL2<Set<Integer>, Map<Integer,Integer>>
+reject PL2<Set<Integer>, Number>
+reject PL2<Set<Integer>, Object>
+reject PL2<Set<Integer>, Set<Integer>>
+reject PL2<Set<Integer>, String>
 reject PL2<String, ? extends Integer>
 accept PL2<String, ? extends Number>
 reject PL2<String, ? super Integer>
@@ -2577,8 +2738,10 @@ reject PL2<String, List<? extends Number>>
 reject PL2<String, List<Integer>>
 reject PL2<String, List<Number>>
 reject PL2<String, List>
+reject PL2<String, Map<Integer,Integer>>
 reject PL2<String, Number>
 reject PL2<String, Object>
+reject PL2<String, Set<Integer>>
 reject PL2<String, String>
 accept Pair<? extends Integer, ? extends Integer>
 accept Pair<? extends Integer, ? extends Number>
@@ -2593,8 +2756,10 @@ reject Pair<? extends Integer, List<? extends Number>>
 reject Pair<? extends Integer, List<Integer>>
 reject Pair<? extends Integer, List<Number>>
 reject Pair<? extends Integer, List>
+reject Pair<? extends Integer, Map<Integer,Integer>>
 reject Pair<? extends Integer, Number>
 reject Pair<? extends Integer, Object>
+reject Pair<? extends Integer, Set<Integer>>
 reject Pair<? extends Integer, String>
 reject Pair<? extends Number, ? extends Integer>
 accept Pair<? extends Number, ? extends Number>
@@ -2609,8 +2774,10 @@ reject Pair<? extends Number, List<? extends Number>>
 reject Pair<? extends Number, List<Integer>>
 reject Pair<? extends Number, List<Number>>
 reject Pair<? extends Number, List>
+reject Pair<? extends Number, Map<Integer,Integer>>
 reject Pair<? extends Number, Number>
 reject Pair<? extends Number, Object>
+reject Pair<? extends Number, Set<Integer>>
 reject Pair<? extends Number, String>
 accept Pair<? super Integer, ? extends Integer>
 accept Pair<? super Integer, ? extends Number>
@@ -2625,8 +2792,10 @@ reject Pair<? super Integer, List<? extends Number>>
 reject Pair<? super Integer, List<Integer>>
 reject Pair<? super Integer, List<Number>>
 reject Pair<? super Integer, List>
+reject Pair<? super Integer, Map<Integer,Integer>>
 reject Pair<? super Integer, Number>
 reject Pair<? super Integer, Object>
+reject Pair<? super Integer, Set<Integer>>
 reject Pair<? super Integer, String>
 accept Pair<? super Number, ? extends Integer>
 accept Pair<? super Number, ? extends Number>
@@ -2641,8 +2810,10 @@ reject Pair<? super Number, List<? extends Number>>
 reject Pair<? super Number, List<Integer>>
 reject Pair<? super Number, List<Number>>
 reject Pair<? super Number, List>
+reject Pair<? super Number, Map<Integer,Integer>>
 accept Pair<? super Number, Number>
 reject Pair<? super Number, Object>
+reject Pair<? super Number, Set<Integer>>
 reject Pair<? super Number, String>
 reject Pair<?, ? extends Integer>
 reject Pair<?, ? extends Number>
@@ -2657,8 +2828,10 @@ reject Pair<?, List<? extends Number>>
 reject Pair<?, List<Integer>>
 reject Pair<?, List<Number>>
 reject Pair<?, List>
+reject Pair<?, Map<Integer,Integer>>
 reject Pair<?, Number>
 reject Pair<?, Object>
+reject Pair<?, Set<Integer>>
 reject Pair<?, String>
 reject Pair<ArrayList<Integer>, ? extends Integer>
 reject Pair<ArrayList<Integer>, ? extends Number>
@@ -2673,8 +2846,10 @@ reject Pair<ArrayList<Integer>, List<? extends Number>>
 reject Pair<ArrayList<Integer>, List<Integer>>
 reject Pair<ArrayList<Integer>, List<Number>>
 reject Pair<ArrayList<Integer>, List>
+reject Pair<ArrayList<Integer>, Map<Integer,Integer>>
 reject Pair<ArrayList<Integer>, Number>
 reject Pair<ArrayList<Integer>, Object>
+reject Pair<ArrayList<Integer>, Set<Integer>>
 reject Pair<ArrayList<Integer>, String>
 accept Pair<Comparable<Integer>, ? extends Integer>
 accept Pair<Comparable<Integer>, ? extends Number>
@@ -2689,8 +2864,10 @@ reject Pair<Comparable<Integer>, List<? extends Number>>
 reject Pair<Comparable<Integer>, List<Integer>>
 reject Pair<Comparable<Integer>, List<Number>>
 reject Pair<Comparable<Integer>, List>
+reject Pair<Comparable<Integer>, Map<Integer,Integer>>
 reject Pair<Comparable<Integer>, Number>
 reject Pair<Comparable<Integer>, Object>
+reject Pair<Comparable<Integer>, Set<Integer>>
 reject Pair<Comparable<Integer>, String>
 reject Pair<Comparable<Number>, ? extends Integer>
 accept Pair<Comparable<Number>, ? extends Number>
@@ -2705,8 +2882,10 @@ reject Pair<Comparable<Number>, List<? extends Number>>
 reject Pair<Comparable<Number>, List<Integer>>
 reject Pair<Comparable<Number>, List<Number>>
 reject Pair<Comparable<Number>, List>
+reject Pair<Comparable<Number>, Map<Integer,Integer>>
 reject Pair<Comparable<Number>, Number>
 reject Pair<Comparable<Number>, Object>
+reject Pair<Comparable<Number>, Set<Integer>>
 reject Pair<Comparable<Number>, String>
 accept Pair<Integer, ? extends Integer>
 accept Pair<Integer, ? extends Number>
@@ -2721,8 +2900,10 @@ reject Pair<Integer, List<? extends Number>>
 reject Pair<Integer, List<Integer>>
 reject Pair<Integer, List<Number>>
 reject Pair<Integer, List>
+reject Pair<Integer, Map<Integer,Integer>>
 reject Pair<Integer, Number>
 reject Pair<Integer, Object>
+reject Pair<Integer, Set<Integer>>
 reject Pair<Integer, String>
 reject Pair<List, ? extends Integer>
 accept Pair<List, ? extends Number>
@@ -2737,8 +2918,10 @@ accept Pair<List, List<? extends Number>>
 accept Pair<List, List<Integer>>
 accept Pair<List, List<Number>>
 accept Pair<List, List>
+reject Pair<List, Map<Integer,Integer>>
 reject Pair<List, Number>
 reject Pair<List, Object>
+reject Pair<List, Set<Integer>>
 reject Pair<List, String>
 reject Pair<List<? extends Number>, ? extends Integer>
 accept Pair<List<? extends Number>, ? extends Number>
@@ -2753,8 +2936,10 @@ accept Pair<List<? extends Number>, List<? extends Number>>
 accept Pair<List<? extends Number>, List<Integer>>
 accept Pair<List<? extends Number>, List<Number>>
 reject Pair<List<? extends Number>, List>
+reject Pair<List<? extends Number>, Map<Integer,Integer>>
 reject Pair<List<? extends Number>, Number>
 reject Pair<List<? extends Number>, Object>
+reject Pair<List<? extends Number>, Set<Integer>>
 reject Pair<List<? extends Number>, String>
 reject Pair<List<Integer>, ? extends Integer>
 accept Pair<List<Integer>, ? extends Number>
@@ -2769,8 +2954,10 @@ reject Pair<List<Integer>, List<? extends Number>>
 accept Pair<List<Integer>, List<Integer>>
 reject Pair<List<Integer>, List<Number>>
 reject Pair<List<Integer>, List>
+reject Pair<List<Integer>, Map<Integer,Integer>>
 reject Pair<List<Integer>, Number>
 reject Pair<List<Integer>, Object>
+reject Pair<List<Integer>, Set<Integer>>
 reject Pair<List<Integer>, String>
 reject Pair<List<Number>, ? extends Integer>
 accept Pair<List<Number>, ? extends Number>
@@ -2785,9 +2972,29 @@ reject Pair<List<Number>, List<? extends Number>>
 reject Pair<List<Number>, List<Integer>>
 accept Pair<List<Number>, List<Number>>
 reject Pair<List<Number>, List>
+reject Pair<List<Number>, Map<Integer,Integer>>
 reject Pair<List<Number>, Number>
 reject Pair<List<Number>, Object>
+reject Pair<List<Number>, Set<Integer>>
 reject Pair<List<Number>, String>
+reject Pair<Map<Integer,Integer>, ? extends Integer>
+accept Pair<Map<Integer,Integer>, ? extends Number>
+reject Pair<Map<Integer,Integer>, ? super Integer>
+reject Pair<Map<Integer,Integer>, ? super Number>
+accept Pair<Map<Integer,Integer>, ?>
+reject Pair<Map<Integer,Integer>, ArrayList<Integer>>
+reject Pair<Map<Integer,Integer>, Comparable<Integer>>
+reject Pair<Map<Integer,Integer>, Comparable<Number>>
+reject Pair<Map<Integer,Integer>, Integer>
+reject Pair<Map<Integer,Integer>, List<? extends Number>>
+reject Pair<Map<Integer,Integer>, List<Integer>>
+reject Pair<Map<Integer,Integer>, List<Number>>
+reject Pair<Map<Integer,Integer>, List>
+accept Pair<Map<Integer,Integer>, Map<Integer,Integer>>
+reject Pair<Map<Integer,Integer>, Number>
+reject Pair<Map<Integer,Integer>, Object>
+reject Pair<Map<Integer,Integer>, Set<Integer>>
+reject Pair<Map<Integer,Integer>, String>
 accept Pair<Number, ? extends Integer>
 accept Pair<Number, ? extends Number>
 accept Pair<Number, ? super Integer>
@@ -2801,8 +3008,10 @@ reject Pair<Number, List<? extends Number>>
 reject Pair<Number, List<Integer>>
 reject Pair<Number, List<Number>>
 reject Pair<Number, List>
+reject Pair<Number, Map<Integer,Integer>>
 accept Pair<Number, Number>
 reject Pair<Number, Object>
+reject Pair<Number, Set<Integer>>
 reject Pair<Number, String>
 accept Pair<Object, ? extends Integer>
 accept Pair<Object, ? extends Number>
@@ -2817,9 +3026,29 @@ accept Pair<Object, List<? extends Number>>
 accept Pair<Object, List<Integer>>
 accept Pair<Object, List<Number>>
 accept Pair<Object, List>
+accept Pair<Object, Map<Integer,Integer>>
 accept Pair<Object, Number>
 accept Pair<Object, Object>
+accept Pair<Object, Set<Integer>>
 accept Pair<Object, String>
+reject Pair<Set<Integer>, ? extends Integer>
+accept Pair<Set<Integer>, ? extends Number>
+reject Pair<Set<Integer>, ? super Integer>
+reject Pair<Set<Integer>, ? super Number>
+accept Pair<Set<Integer>, ?>
+reject Pair<Set<Integer>, ArrayList<Integer>>
+reject Pair<Set<Integer>, Comparable<Integer>>
+reject Pair<Set<Integer>, Comparable<Number>>
+reject Pair<Set<Integer>, Integer>
+reject Pair<Set<Integer>, List<? extends Number>>
+reject Pair<Set<Integer>, List<Integer>>
+reject Pair<Set<Integer>, List<Number>>
+reject Pair<Set<Integer>, List>
+reject Pair<Set<Integer>, Map<Integer,Integer>>
+reject Pair<Set<Integer>, Number>
+reject Pair<Set<Integer>, Object>
+accept Pair<Set<Integer>, Set<Integer>>
+reject Pair<Set<Integer>, String>
 reject Pair<String, ? extends Integer>
 reject Pair<String, ? extends Number>
 reject Pair<String, ? super Integer>
@@ -2833,45 +3062,117 @@ reject Pair<String, List<? extends Number>>
 reject Pair<String, List<Integer>>
 reject Pair<String, List<Number>>
 reject Pair<String, List>
+reject Pair<String, Map<Integer,Integer>>
 reject Pair<String, Number>
 reject Pair<String, Object>
+reject Pair<String, Set<Integer>>
 accept Pair<String, String>
+reject Rec<? extends ArrayList<String>>
+reject Rec<? extends Box<?>>
+accept Rec<? extends Comparable<?>>
+accept Rec<? extends Comparable<String>>
 reject Rec<? extends Enum<?>>
+reject Rec<? extends Fin>
+reject Rec<? extends Foo<?>>
+reject Rec<? extends Integer>
+accept Rec<? extends List<Integer>>
+accept Rec<? extends List<String>>
+reject Rec<? extends Number>
+reject Rec<? extends Number[]>
+reject Rec<? extends Open>
 accept Rec<? extends RecImpl>
+accept Rec<? extends Runnable>
 reject Rec<? extends String>
+reject Rec<? extends Sub>
+reject Rec<? super ArrayList<String>>
+reject Rec<? super Integer>
+reject Rec<? super Number>
 accept Rec<? super RecImpl>
+reject Rec<? super String>
+reject Rec<? super Sub>
 reject Rec<? super TimeUnit>
 accept Rec<?>
+reject Rec<ArrayList<Integer>>
+reject Rec<ArrayList<String>>
+reject Rec<ArrayList>
+reject Rec<Base<Sub>>
+reject Rec<Base>
+reject Rec<Box<?>>
+reject Rec<Box<Integer>>
+reject Rec<Box>
+reject Rec<Collection<Integer>>
+reject Rec<Collection>
+reject Rec<Comparable<Integer>>
+reject Rec<Comparable<Number>>
+reject Rec<Comparable<Object>>
+reject Rec<Comparable<String>>
+reject Rec<Comparable>
+reject Rec<Date>
 reject Rec<Enum<?>>
+reject Rec<Enum>
+reject Rec<Fin>
+reject Rec<Foo<?>>
+reject Rec<Foo<String>>
+reject Rec<Foo>
+reject Rec<HashMap<Number,Integer>>
+reject Rec<HashMap>
 reject Rec<IntStream>
+reject Rec<Integer>
+reject Rec<Integer[]>
+reject Rec<List<? extends Number>>
+reject Rec<List<? extends String>>
+reject Rec<List<Integer>>
+reject Rec<List<Number>>
+reject Rec<List<String>>
+reject Rec<List>
+reject Rec<Map<Integer,Integer>>
+reject Rec<Map<Number,Number>>
+reject Rec<Map>
+reject Rec<Number>
+reject Rec<Number[]>
 reject Rec<Object>
+reject Rec<Object[]>
+reject Rec<Open>
 reject Rec<Rec<RecImpl>>
 reject Rec<Rec>
 accept Rec<RecImpl>
+reject Rec<Runnable>
+reject Rec<Set<Integer>>
+reject Rec<Set>
+reject Rec<StrList>
 reject Rec<Stream<String>>
 reject Rec<Stream>
 reject Rec<String>
+reject Rec<Sub>
+reject Rec<SubSub>
 reject Rec<Thread.State>
+reject Rec<Thread>
 reject Rec<TimeUnit>
+reject Rec<int[]>
 accept Ser<? extends ArrayList<String>>
 accept Ser<? extends Box<?>>
 accept Ser<? extends Comparable<?>>
 accept Ser<? extends Comparable<String>>
+accept Ser<? extends Enum<?>>
 reject Ser<? extends Fin>
 accept Ser<? extends Foo<?>>
 accept Ser<? extends Integer>
 accept Ser<? extends List<Integer>>
+accept Ser<? extends List<String>>
 accept Ser<? extends Number>
 accept Ser<? extends Number[]>
 accept Ser<? extends Open>
+accept Ser<? extends RecImpl>
 accept Ser<? extends Runnable>
 accept Ser<? extends String>
 accept Ser<? extends Sub>
 accept Ser<? super ArrayList<String>>
 accept Ser<? super Integer>
 accept Ser<? super Number>
+reject Ser<? super RecImpl>
 accept Ser<? super String>
 reject Ser<? super Sub>
+accept Ser<? super TimeUnit>
 accept Ser<?>
 accept Ser<ArrayList<Integer>>
 accept Ser<ArrayList<String>>
@@ -2881,7 +3182,11 @@ reject Ser<Base>
 reject Ser<Box<?>>
 reject Ser<Box<Integer>>
 reject Ser<Box>
+reject Ser<Collection<Integer>>
+reject Ser<Collection>
 reject Ser<Comparable<Integer>>
+reject Ser<Comparable<Number>>
+reject Ser<Comparable<Object>>
 reject Ser<Comparable<String>>
 reject Ser<Comparable>
 accept Ser<Date>
@@ -2891,504 +3196,361 @@ reject Ser<Fin>
 reject Ser<Foo<?>>
 reject Ser<Foo<String>>
 reject Ser<Foo>
+accept Ser<HashMap<Number,Integer>>
+accept Ser<HashMap>
+reject Ser<IntStream>
 accept Ser<Integer>
 accept Ser<Integer[]>
+reject Ser<List<? extends Number>>
 reject Ser<List<? extends String>>
+reject Ser<List<Integer>>
+reject Ser<List<Number>>
 reject Ser<List<String>>
 reject Ser<List>
+reject Ser<Map<Integer,Integer>>
+reject Ser<Map<Number,Number>>
+reject Ser<Map>
 accept Ser<Number>
 accept Ser<Number[]>
 reject Ser<Object>
 accept Ser<Object[]>
 reject Ser<Open>
+reject Ser<Rec<RecImpl>>
+reject Ser<Rec>
+reject Ser<RecImpl>
 reject Ser<Runnable>
+reject Ser<Set<Integer>>
+reject Ser<Set>
 accept Ser<StrList>
+reject Ser<Stream<String>>
+reject Ser<Stream>
 accept Ser<String>
 reject Ser<Sub>
 reject Ser<SubSub>
+accept Ser<Thread.State>
 reject Ser<Thread>
 accept Ser<TimeUnit>
 accept Ser<int[]>
 accept Sup<? extends Integer, ? extends Integer>
-accept Sup<? extends Integer, ? extends List<String>>
 accept Sup<? extends Integer, ? extends Number>
 accept Sup<? extends Integer, ? super Integer>
+reject Sup<? extends Integer, ? super Number>
 accept Sup<? extends Integer, ?>
-reject Sup<? extends Integer, ArrayList<String>>
-reject Sup<? extends Integer, Collection<Integer>>
-reject Sup<? extends Integer, Collection>
+reject Sup<? extends Integer, ArrayList<Integer>>
+accept Sup<? extends Integer, Comparable<Integer>>
 accept Sup<? extends Integer, Comparable<Number>>
-accept Sup<? extends Integer, Comparable<Object>>
-reject Sup<? extends Integer, HashMap<Number,Integer>>
 accept Sup<? extends Integer, Integer>
+reject Sup<? extends Integer, List<? extends Number>>
 reject Sup<? extends Integer, List<Integer>>
-reject Sup<? extends Integer, List<String>>
+reject Sup<? extends Integer, List<Number>>
 reject Sup<? extends Integer, List>
 reject Sup<? extends Integer, Map<Integer,Integer>>
-reject Sup<? extends Integer, Map<Number,Number>>
-reject Sup<? extends Integer, Map>
 reject Sup<? extends Integer, Number>
 reject Sup<? extends Integer, Object>
 reject Sup<? extends Integer, Set<Integer>>
 accept Sup<? extends Integer, String>
-accept Sup<? extends List<String>, ? extends Integer>
-accept Sup<? extends List<String>, ? extends List<String>>
-accept Sup<? extends List<String>, ? extends Number>
-accept Sup<? extends List<String>, ? super Integer>
-accept Sup<? extends List<String>, ?>
-reject Sup<? extends List<String>, ArrayList<String>>
-reject Sup<? extends List<String>, Collection<Integer>>
-reject Sup<? extends List<String>, Collection>
-accept Sup<? extends List<String>, Comparable<Number>>
-accept Sup<? extends List<String>, Comparable<Object>>
-reject Sup<? extends List<String>, HashMap<Number,Integer>>
-accept Sup<? extends List<String>, Integer>
-reject Sup<? extends List<String>, List<Integer>>
-reject Sup<? extends List<String>, List<String>>
-reject Sup<? extends List<String>, List>
-reject Sup<? extends List<String>, Map<Integer,Integer>>
-reject Sup<? extends List<String>, Map<Number,Number>>
-reject Sup<? extends List<String>, Map>
-reject Sup<? extends List<String>, Number>
-reject Sup<? extends List<String>, Object>
-reject Sup<? extends List<String>, Set<Integer>>
-accept Sup<? extends List<String>, String>
 accept Sup<? extends Number, ? extends Integer>
-accept Sup<? extends Number, ? extends List<String>>
 accept Sup<? extends Number, ? extends Number>
 accept Sup<? extends Number, ? super Integer>
+reject Sup<? extends Number, ? super Number>
 accept Sup<? extends Number, ?>
-reject Sup<? extends Number, ArrayList<String>>
-reject Sup<? extends Number, Collection<Integer>>
-reject Sup<? extends Number, Collection>
+reject Sup<? extends Number, ArrayList<Integer>>
+accept Sup<? extends Number, Comparable<Integer>>
 accept Sup<? extends Number, Comparable<Number>>
-accept Sup<? extends Number, Comparable<Object>>
-reject Sup<? extends Number, HashMap<Number,Integer>>
 accept Sup<? extends Number, Integer>
+reject Sup<? extends Number, List<? extends Number>>
 reject Sup<? extends Number, List<Integer>>
-reject Sup<? extends Number, List<String>>
+reject Sup<? extends Number, List<Number>>
 reject Sup<? extends Number, List>
 reject Sup<? extends Number, Map<Integer,Integer>>
-reject Sup<? extends Number, Map<Number,Number>>
-reject Sup<? extends Number, Map>
 reject Sup<? extends Number, Number>
 reject Sup<? extends Number, Object>
 reject Sup<? extends Number, Set<Integer>>
 accept Sup<? extends Number, String>
 accept Sup<? super Integer, ? extends Integer>
-accept Sup<? super Integer, ? extends List<String>>
 accept Sup<? super Integer, ? extends Number>
 accept Sup<? super Integer, ? super Integer>
+reject Sup<? super Integer, ? super Number>
 accept Sup<? super Integer, ?>
-reject Sup<? super Integer, ArrayList<String>>
-reject Sup<? super Integer, Collection<Integer>>
-reject Sup<? super Integer, Collection>
+reject Sup<? super Integer, ArrayList<Integer>>
+accept Sup<? super Integer, Comparable<Integer>>
 accept Sup<? super Integer, Comparable<Number>>
-accept Sup<? super Integer, Comparable<Object>>
-reject Sup<? super Integer, HashMap<Number,Integer>>
 accept Sup<? super Integer, Integer>
+reject Sup<? super Integer, List<? extends Number>>
 reject Sup<? super Integer, List<Integer>>
-reject Sup<? super Integer, List<String>>
+reject Sup<? super Integer, List<Number>>
 reject Sup<? super Integer, List>
 reject Sup<? super Integer, Map<Integer,Integer>>
-reject Sup<? super Integer, Map<Number,Number>>
-reject Sup<? super Integer, Map>
 reject Sup<? super Integer, Number>
 reject Sup<? super Integer, Object>
 reject Sup<? super Integer, Set<Integer>>
 reject Sup<? super Integer, String>
+reject Sup<? super Number, ? extends Integer>
+accept Sup<? super Number, ? extends Number>
+reject Sup<? super Number, ? super Integer>
+reject Sup<? super Number, ? super Number>
+accept Sup<? super Number, ?>
+reject Sup<? super Number, ArrayList<Integer>>
+reject Sup<? super Number, Comparable<Integer>>
+accept Sup<? super Number, Comparable<Number>>
+reject Sup<? super Number, Integer>
+reject Sup<? super Number, List<? extends Number>>
+reject Sup<? super Number, List<Integer>>
+reject Sup<? super Number, List<Number>>
+reject Sup<? super Number, List>
+reject Sup<? super Number, Map<Integer,Integer>>
+reject Sup<? super Number, Number>
+reject Sup<? super Number, Object>
+reject Sup<? super Number, Set<Integer>>
+reject Sup<? super Number, String>
 accept Sup<?, ? extends Integer>
-accept Sup<?, ? extends List<String>>
 accept Sup<?, ? extends Number>
 accept Sup<?, ? super Integer>
+reject Sup<?, ? super Number>
 accept Sup<?, ?>
-reject Sup<?, ArrayList<String>>
-reject Sup<?, Collection<Integer>>
-reject Sup<?, Collection>
+reject Sup<?, ArrayList<Integer>>
+accept Sup<?, Comparable<Integer>>
 accept Sup<?, Comparable<Number>>
-accept Sup<?, Comparable<Object>>
-reject Sup<?, HashMap<Number,Integer>>
 accept Sup<?, Integer>
+reject Sup<?, List<? extends Number>>
 reject Sup<?, List<Integer>>
-reject Sup<?, List<String>>
+reject Sup<?, List<Number>>
 reject Sup<?, List>
 reject Sup<?, Map<Integer,Integer>>
-reject Sup<?, Map<Number,Number>>
-reject Sup<?, Map>
 reject Sup<?, Number>
 reject Sup<?, Object>
 reject Sup<?, Set<Integer>>
 accept Sup<?, String>
-reject Sup<ArrayList<String>, ? extends Integer>
-reject Sup<ArrayList<String>, ? extends List<String>>
-reject Sup<ArrayList<String>, ? extends Number>
-reject Sup<ArrayList<String>, ? super Integer>
-reject Sup<ArrayList<String>, ?>
-reject Sup<ArrayList<String>, ArrayList<String>>
-reject Sup<ArrayList<String>, Collection<Integer>>
-reject Sup<ArrayList<String>, Collection>
-reject Sup<ArrayList<String>, Comparable<Number>>
-reject Sup<ArrayList<String>, Comparable<Object>>
-reject Sup<ArrayList<String>, HashMap<Number,Integer>>
-reject Sup<ArrayList<String>, Integer>
-reject Sup<ArrayList<String>, List<Integer>>
-reject Sup<ArrayList<String>, List<String>>
-reject Sup<ArrayList<String>, List>
-reject Sup<ArrayList<String>, Map<Integer,Integer>>
-reject Sup<ArrayList<String>, Map<Number,Number>>
-reject Sup<ArrayList<String>, Map>
-reject Sup<ArrayList<String>, Number>
-reject Sup<ArrayList<String>, Object>
-reject Sup<ArrayList<String>, Set<Integer>>
-reject Sup<ArrayList<String>, String>
-reject Sup<Collection, ? extends Integer>
-reject Sup<Collection, ? extends List<String>>
-reject Sup<Collection, ? extends Number>
-reject Sup<Collection, ? super Integer>
-reject Sup<Collection, ?>
-reject Sup<Collection, ArrayList<String>>
-reject Sup<Collection, Collection<Integer>>
-reject Sup<Collection, Collection>
-reject Sup<Collection, Comparable<Number>>
-reject Sup<Collection, Comparable<Object>>
-reject Sup<Collection, HashMap<Number,Integer>>
-reject Sup<Collection, Integer>
-reject Sup<Collection, List<Integer>>
-reject Sup<Collection, List<String>>
-reject Sup<Collection, List>
-reject Sup<Collection, Map<Integer,Integer>>
-reject Sup<Collection, Map<Number,Number>>
-reject Sup<Collection, Map>
-reject Sup<Collection, Number>
-reject Sup<Collection, Object>
-reject Sup<Collection, Set<Integer>>
-reject Sup<Collection, String>
-reject Sup<Collection<Integer>, ? extends Integer>
-reject Sup<Collection<Integer>, ? extends List<String>>
-reject Sup<Collection<Integer>, ? extends Number>
-reject Sup<Collection<Integer>, ? super Integer>
-reject Sup<Collection<Integer>, ?>
-reject Sup<Collection<Integer>, ArrayList<String>>
-reject Sup<Collection<Integer>, Collection<Integer>>
-reject Sup<Collection<Integer>, Collection>
-reject Sup<Collection<Integer>, Comparable<Number>>
-reject Sup<Collection<Integer>, Comparable<Object>>
-reject Sup<Collection<Integer>, HashMap<Number,Integer>>
-reject Sup<Collection<Integer>, Integer>
-reject Sup<Collection<Integer>, List<Integer>>
-reject Sup<Collection<Integer>, List<String>>
-reject Sup<Collection<Integer>, List>
-reject Sup<Collection<Integer>, Map<Integer,Integer>>
-reject Sup<Collection<Integer>, Map<Number,Number>>
-reject Sup<Collection<Integer>, Map>
-reject Sup<Collection<Integer>, Number>
-reject Sup<Collection<Integer>, Object>
-reject Sup<Collection<Integer>, Set<Integer>>
-reject Sup<Collection<Integer>, String>
+reject Sup<ArrayList<Integer>, ? extends Integer>
+reject Sup<ArrayList<Integer>, ? extends Number>
+reject Sup<ArrayList<Integer>, ? super Integer>
+reject Sup<ArrayList<Integer>, ? super Number>
+reject Sup<ArrayList<Integer>, ?>
+reject Sup<ArrayList<Integer>, ArrayList<Integer>>
+reject Sup<ArrayList<Integer>, Comparable<Integer>>
+reject Sup<ArrayList<Integer>, Comparable<Number>>
+reject Sup<ArrayList<Integer>, Integer>
+reject Sup<ArrayList<Integer>, List<? extends Number>>
+reject Sup<ArrayList<Integer>, List<Integer>>
+reject Sup<ArrayList<Integer>, List<Number>>
+reject Sup<ArrayList<Integer>, List>
+reject Sup<ArrayList<Integer>, Map<Integer,Integer>>
+reject Sup<ArrayList<Integer>, Number>
+reject Sup<ArrayList<Integer>, Object>
+reject Sup<ArrayList<Integer>, Set<Integer>>
+reject Sup<ArrayList<Integer>, String>
+reject Sup<Comparable<Integer>, ? extends Integer>
+reject Sup<Comparable<Integer>, ? extends Number>
+reject Sup<Comparable<Integer>, ? super Integer>
+reject Sup<Comparable<Integer>, ? super Number>
+reject Sup<Comparable<Integer>, ?>
+reject Sup<Comparable<Integer>, ArrayList<Integer>>
+reject Sup<Comparable<Integer>, Comparable<Integer>>
+reject Sup<Comparable<Integer>, Comparable<Number>>
+reject Sup<Comparable<Integer>, Integer>
+reject Sup<Comparable<Integer>, List<? extends Number>>
+reject Sup<Comparable<Integer>, List<Integer>>
+reject Sup<Comparable<Integer>, List<Number>>
+reject Sup<Comparable<Integer>, List>
+reject Sup<Comparable<Integer>, Map<Integer,Integer>>
+reject Sup<Comparable<Integer>, Number>
+reject Sup<Comparable<Integer>, Object>
+reject Sup<Comparable<Integer>, Set<Integer>>
+reject Sup<Comparable<Integer>, String>
 reject Sup<Comparable<Number>, ? extends Integer>
-reject Sup<Comparable<Number>, ? extends List<String>>
 reject Sup<Comparable<Number>, ? extends Number>
 reject Sup<Comparable<Number>, ? super Integer>
+reject Sup<Comparable<Number>, ? super Number>
 reject Sup<Comparable<Number>, ?>
-reject Sup<Comparable<Number>, ArrayList<String>>
-reject Sup<Comparable<Number>, Collection<Integer>>
-reject Sup<Comparable<Number>, Collection>
+reject Sup<Comparable<Number>, ArrayList<Integer>>
+reject Sup<Comparable<Number>, Comparable<Integer>>
 reject Sup<Comparable<Number>, Comparable<Number>>
-reject Sup<Comparable<Number>, Comparable<Object>>
-reject Sup<Comparable<Number>, HashMap<Number,Integer>>
 reject Sup<Comparable<Number>, Integer>
+reject Sup<Comparable<Number>, List<? extends Number>>
 reject Sup<Comparable<Number>, List<Integer>>
-reject Sup<Comparable<Number>, List<String>>
+reject Sup<Comparable<Number>, List<Number>>
 reject Sup<Comparable<Number>, List>
 reject Sup<Comparable<Number>, Map<Integer,Integer>>
-reject Sup<Comparable<Number>, Map<Number,Number>>
-reject Sup<Comparable<Number>, Map>
 reject Sup<Comparable<Number>, Number>
 reject Sup<Comparable<Number>, Object>
 reject Sup<Comparable<Number>, Set<Integer>>
 reject Sup<Comparable<Number>, String>
-reject Sup<Comparable<Object>, ? extends Integer>
-reject Sup<Comparable<Object>, ? extends List<String>>
-reject Sup<Comparable<Object>, ? extends Number>
-reject Sup<Comparable<Object>, ? super Integer>
-reject Sup<Comparable<Object>, ?>
-reject Sup<Comparable<Object>, ArrayList<String>>
-reject Sup<Comparable<Object>, Collection<Integer>>
-reject Sup<Comparable<Object>, Collection>
-reject Sup<Comparable<Object>, Comparable<Number>>
-reject Sup<Comparable<Object>, Comparable<Object>>
-reject Sup<Comparable<Object>, HashMap<Number,Integer>>
-reject Sup<Comparable<Object>, Integer>
-reject Sup<Comparable<Object>, List<Integer>>
-reject Sup<Comparable<Object>, List<String>>
-reject Sup<Comparable<Object>, List>
-reject Sup<Comparable<Object>, Map<Integer,Integer>>
-reject Sup<Comparable<Object>, Map<Number,Number>>
-reject Sup<Comparable<Object>, Map>
-reject Sup<Comparable<Object>, Number>
-reject Sup<Comparable<Object>, Object>
-reject Sup<Comparable<Object>, Set<Integer>>
-reject Sup<Comparable<Object>, String>
-reject Sup<HashMap<Number,Integer>, ? extends Integer>
-reject Sup<HashMap<Number,Integer>, ? extends List<String>>
-reject Sup<HashMap<Number,Integer>, ? extends Number>
-reject Sup<HashMap<Number,Integer>, ? super Integer>
-reject Sup<HashMap<Number,Integer>, ?>
-reject Sup<HashMap<Number,Integer>, ArrayList<String>>
-reject Sup<HashMap<Number,Integer>, Collection<Integer>>
-reject Sup<HashMap<Number,Integer>, Collection>
-reject Sup<HashMap<Number,Integer>, Comparable<Number>>
-reject Sup<HashMap<Number,Integer>, Comparable<Object>>
-reject Sup<HashMap<Number,Integer>, HashMap<Number,Integer>>
-reject Sup<HashMap<Number,Integer>, Integer>
-reject Sup<HashMap<Number,Integer>, List<Integer>>
-reject Sup<HashMap<Number,Integer>, List<String>>
-reject Sup<HashMap<Number,Integer>, List>
-reject Sup<HashMap<Number,Integer>, Map<Integer,Integer>>
-reject Sup<HashMap<Number,Integer>, Map<Number,Number>>
-reject Sup<HashMap<Number,Integer>, Map>
-reject Sup<HashMap<Number,Integer>, Number>
-reject Sup<HashMap<Number,Integer>, Object>
-reject Sup<HashMap<Number,Integer>, Set<Integer>>
-reject Sup<HashMap<Number,Integer>, String>
 accept Sup<Integer, ? extends Integer>
-accept Sup<Integer, ? extends List<String>>
 accept Sup<Integer, ? extends Number>
 accept Sup<Integer, ? super Integer>
+reject Sup<Integer, ? super Number>
 accept Sup<Integer, ?>
-reject Sup<Integer, ArrayList<String>>
-reject Sup<Integer, Collection<Integer>>
-reject Sup<Integer, Collection>
+reject Sup<Integer, ArrayList<Integer>>
+accept Sup<Integer, Comparable<Integer>>
 accept Sup<Integer, Comparable<Number>>
-accept Sup<Integer, Comparable<Object>>
-reject Sup<Integer, HashMap<Number,Integer>>
 accept Sup<Integer, Integer>
+reject Sup<Integer, List<? extends Number>>
 reject Sup<Integer, List<Integer>>
-reject Sup<Integer, List<String>>
+reject Sup<Integer, List<Number>>
 reject Sup<Integer, List>
 reject Sup<Integer, Map<Integer,Integer>>
-reject Sup<Integer, Map<Number,Number>>
-reject Sup<Integer, Map>
 reject Sup<Integer, Number>
 reject Sup<Integer, Object>
 reject Sup<Integer, Set<Integer>>
 reject Sup<Integer, String>
 reject Sup<List, ? extends Integer>
-reject Sup<List, ? extends List<String>>
 reject Sup<List, ? extends Number>
 reject Sup<List, ? super Integer>
+reject Sup<List, ? super Number>
 reject Sup<List, ?>
-reject Sup<List, ArrayList<String>>
-reject Sup<List, Collection<Integer>>
-reject Sup<List, Collection>
+reject Sup<List, ArrayList<Integer>>
+reject Sup<List, Comparable<Integer>>
 reject Sup<List, Comparable<Number>>
-reject Sup<List, Comparable<Object>>
-reject Sup<List, HashMap<Number,Integer>>
 reject Sup<List, Integer>
+reject Sup<List, List<? extends Number>>
 reject Sup<List, List<Integer>>
-reject Sup<List, List<String>>
+reject Sup<List, List<Number>>
 reject Sup<List, List>
 reject Sup<List, Map<Integer,Integer>>
-reject Sup<List, Map<Number,Number>>
-reject Sup<List, Map>
 reject Sup<List, Number>
 reject Sup<List, Object>
 reject Sup<List, Set<Integer>>
 reject Sup<List, String>
+reject Sup<List<? extends Number>, ? extends Integer>
+reject Sup<List<? extends Number>, ? extends Number>
+reject Sup<List<? extends Number>, ? super Integer>
+reject Sup<List<? extends Number>, ? super Number>
+reject Sup<List<? extends Number>, ?>
+reject Sup<List<? extends Number>, ArrayList<Integer>>
+reject Sup<List<? extends Number>, Comparable<Integer>>
+reject Sup<List<? extends Number>, Comparable<Number>>
+reject Sup<List<? extends Number>, Integer>
+reject Sup<List<? extends Number>, List<? extends Number>>
+reject Sup<List<? extends Number>, List<Integer>>
+reject Sup<List<? extends Number>, List<Number>>
+reject Sup<List<? extends Number>, List>
+reject Sup<List<? extends Number>, Map<Integer,Integer>>
+reject Sup<List<? extends Number>, Number>
+reject Sup<List<? extends Number>, Object>
+reject Sup<List<? extends Number>, Set<Integer>>
+reject Sup<List<? extends Number>, String>
 reject Sup<List<Integer>, ? extends Integer>
-reject Sup<List<Integer>, ? extends List<String>>
 reject Sup<List<Integer>, ? extends Number>
 reject Sup<List<Integer>, ? super Integer>
+reject Sup<List<Integer>, ? super Number>
 reject Sup<List<Integer>, ?>
-reject Sup<List<Integer>, ArrayList<String>>
-reject Sup<List<Integer>, Collection<Integer>>
-reject Sup<List<Integer>, Collection>
+reject Sup<List<Integer>, ArrayList<Integer>>
+reject Sup<List<Integer>, Comparable<Integer>>
 reject Sup<List<Integer>, Comparable<Number>>
-reject Sup<List<Integer>, Comparable<Object>>
-reject Sup<List<Integer>, HashMap<Number,Integer>>
 reject Sup<List<Integer>, Integer>
+reject Sup<List<Integer>, List<? extends Number>>
 reject Sup<List<Integer>, List<Integer>>
-reject Sup<List<Integer>, List<String>>
+reject Sup<List<Integer>, List<Number>>
 reject Sup<List<Integer>, List>
 reject Sup<List<Integer>, Map<Integer,Integer>>
-reject Sup<List<Integer>, Map<Number,Number>>
-reject Sup<List<Integer>, Map>
 reject Sup<List<Integer>, Number>
 reject Sup<List<Integer>, Object>
 reject Sup<List<Integer>, Set<Integer>>
 reject Sup<List<Integer>, String>
-reject Sup<List<String>, ? extends Integer>
-reject Sup<List<String>, ? extends List<String>>
-reject Sup<List<String>, ? extends Number>
-reject Sup<List<String>, ? super Integer>
-reject Sup<List<String>, ?>
-reject Sup<List<String>, ArrayList<String>>
-reject Sup<List<String>, Collection<Integer>>
-reject Sup<List<String>, Collection>
-reject Sup<List<String>, Comparable<Number>>
-reject Sup<List<String>, Comparable<Object>>
-reject Sup<List<String>, HashMap<Number,Integer>>
-reject Sup<List<String>, Integer>
-reject Sup<List<String>, List<Integer>>
-reject Sup<List<String>, List<String>>
-reject Sup<List<String>, List>
-reject Sup<List<String>, Map<Integer,Integer>>
-reject Sup<List<String>, Map<Number,Number>>
-reject Sup<List<String>, Map>
-reject Sup<List<String>, Number>
-reject Sup<List<String>, Object>
-reject Sup<List<String>, Set<Integer>>
-reject Sup<List<String>, String>
-reject Sup<Map, ? extends Integer>
-reject Sup<Map, ? extends List<String>>
-reject Sup<Map, ? extends Number>
-reject Sup<Map, ? super Integer>
-reject Sup<Map, ?>
-reject Sup<Map, ArrayList<String>>
-reject Sup<Map, Collection<Integer>>
-reject Sup<Map, Collection>
-reject Sup<Map, Comparable<Number>>
-reject Sup<Map, Comparable<Object>>
-reject Sup<Map, HashMap<Number,Integer>>
-reject Sup<Map, Integer>
-reject Sup<Map, List<Integer>>
-reject Sup<Map, List<String>>
-reject Sup<Map, List>
-reject Sup<Map, Map<Integer,Integer>>
-reject Sup<Map, Map<Number,Number>>
-reject Sup<Map, Map>
-reject Sup<Map, Number>
-reject Sup<Map, Object>
-reject Sup<Map, Set<Integer>>
-reject Sup<Map, String>
+reject Sup<List<Number>, ? extends Integer>
+reject Sup<List<Number>, ? extends Number>
+reject Sup<List<Number>, ? super Integer>
+reject Sup<List<Number>, ? super Number>
+reject Sup<List<Number>, ?>
+reject Sup<List<Number>, ArrayList<Integer>>
+reject Sup<List<Number>, Comparable<Integer>>
+reject Sup<List<Number>, Comparable<Number>>
+reject Sup<List<Number>, Integer>
+reject Sup<List<Number>, List<? extends Number>>
+reject Sup<List<Number>, List<Integer>>
+reject Sup<List<Number>, List<Number>>
+reject Sup<List<Number>, List>
+reject Sup<List<Number>, Map<Integer,Integer>>
+reject Sup<List<Number>, Number>
+reject Sup<List<Number>, Object>
+reject Sup<List<Number>, Set<Integer>>
+reject Sup<List<Number>, String>
 reject Sup<Map<Integer,Integer>, ? extends Integer>
-reject Sup<Map<Integer,Integer>, ? extends List<String>>
 reject Sup<Map<Integer,Integer>, ? extends Number>
 reject Sup<Map<Integer,Integer>, ? super Integer>
+reject Sup<Map<Integer,Integer>, ? super Number>
 reject Sup<Map<Integer,Integer>, ?>
-reject Sup<Map<Integer,Integer>, ArrayList<String>>
-reject Sup<Map<Integer,Integer>, Collection<Integer>>
-reject Sup<Map<Integer,Integer>, Collection>
+reject Sup<Map<Integer,Integer>, ArrayList<Integer>>
+reject Sup<Map<Integer,Integer>, Comparable<Integer>>
 reject Sup<Map<Integer,Integer>, Comparable<Number>>
-reject Sup<Map<Integer,Integer>, Comparable<Object>>
-reject Sup<Map<Integer,Integer>, HashMap<Number,Integer>>
 reject Sup<Map<Integer,Integer>, Integer>
+reject Sup<Map<Integer,Integer>, List<? extends Number>>
 reject Sup<Map<Integer,Integer>, List<Integer>>
-reject Sup<Map<Integer,Integer>, List<String>>
+reject Sup<Map<Integer,Integer>, List<Number>>
 reject Sup<Map<Integer,Integer>, List>
 reject Sup<Map<Integer,Integer>, Map<Integer,Integer>>
-reject Sup<Map<Integer,Integer>, Map<Number,Number>>
-reject Sup<Map<Integer,Integer>, Map>
 reject Sup<Map<Integer,Integer>, Number>
 reject Sup<Map<Integer,Integer>, Object>
 reject Sup<Map<Integer,Integer>, Set<Integer>>
 reject Sup<Map<Integer,Integer>, String>
-reject Sup<Map<Number,Number>, ? extends Integer>
-reject Sup<Map<Number,Number>, ? extends List<String>>
-reject Sup<Map<Number,Number>, ? extends Number>
-reject Sup<Map<Number,Number>, ? super Integer>
-reject Sup<Map<Number,Number>, ?>
-reject Sup<Map<Number,Number>, ArrayList<String>>
-reject Sup<Map<Number,Number>, Collection<Integer>>
-reject Sup<Map<Number,Number>, Collection>
-reject Sup<Map<Number,Number>, Comparable<Number>>
-reject Sup<Map<Number,Number>, Comparable<Object>>
-reject Sup<Map<Number,Number>, HashMap<Number,Integer>>
-reject Sup<Map<Number,Number>, Integer>
-reject Sup<Map<Number,Number>, List<Integer>>
-reject Sup<Map<Number,Number>, List<String>>
-reject Sup<Map<Number,Number>, List>
-reject Sup<Map<Number,Number>, Map<Integer,Integer>>
-reject Sup<Map<Number,Number>, Map<Number,Number>>
-reject Sup<Map<Number,Number>, Map>
-reject Sup<Map<Number,Number>, Number>
-reject Sup<Map<Number,Number>, Object>
-reject Sup<Map<Number,Number>, Set<Integer>>
-reject Sup<Map<Number,Number>, String>
 reject Sup<Number, ? extends Integer>
-accept Sup<Number, ? extends List<String>>
 accept Sup<Number, ? extends Number>
 reject Sup<Number, ? super Integer>
+reject Sup<Number, ? super Number>
 accept Sup<Number, ?>
-reject Sup<Number, ArrayList<String>>
-reject Sup<Number, Collection<Integer>>
-reject Sup<Number, Collection>
+reject Sup<Number, ArrayList<Integer>>
+reject Sup<Number, Comparable<Integer>>
 accept Sup<Number, Comparable<Number>>
-accept Sup<Number, Comparable<Object>>
-reject Sup<Number, HashMap<Number,Integer>>
 reject Sup<Number, Integer>
+reject Sup<Number, List<? extends Number>>
 reject Sup<Number, List<Integer>>
-reject Sup<Number, List<String>>
+reject Sup<Number, List<Number>>
 reject Sup<Number, List>
 reject Sup<Number, Map<Integer,Integer>>
-reject Sup<Number, Map<Number,Number>>
-reject Sup<Number, Map>
 reject Sup<Number, Number>
 reject Sup<Number, Object>
 reject Sup<Number, Set<Integer>>
 reject Sup<Number, String>
 reject Sup<Object, ? extends Integer>
-reject Sup<Object, ? extends List<String>>
 reject Sup<Object, ? extends Number>
 reject Sup<Object, ? super Integer>
+reject Sup<Object, ? super Number>
 reject Sup<Object, ?>
-reject Sup<Object, ArrayList<String>>
-reject Sup<Object, Collection<Integer>>
-reject Sup<Object, Collection>
+reject Sup<Object, ArrayList<Integer>>
+reject Sup<Object, Comparable<Integer>>
 reject Sup<Object, Comparable<Number>>
-reject Sup<Object, Comparable<Object>>
-reject Sup<Object, HashMap<Number,Integer>>
 reject Sup<Object, Integer>
+reject Sup<Object, List<? extends Number>>
 reject Sup<Object, List<Integer>>
-reject Sup<Object, List<String>>
+reject Sup<Object, List<Number>>
 reject Sup<Object, List>
 reject Sup<Object, Map<Integer,Integer>>
-reject Sup<Object, Map<Number,Number>>
-reject Sup<Object, Map>
 reject Sup<Object, Number>
 reject Sup<Object, Object>
 reject Sup<Object, Set<Integer>>
 reject Sup<Object, String>
 reject Sup<Set<Integer>, ? extends Integer>
-reject Sup<Set<Integer>, ? extends List<String>>
 reject Sup<Set<Integer>, ? extends Number>
 reject Sup<Set<Integer>, ? super Integer>
+reject Sup<Set<Integer>, ? super Number>
 reject Sup<Set<Integer>, ?>
-reject Sup<Set<Integer>, ArrayList<String>>
-reject Sup<Set<Integer>, Collection<Integer>>
-reject Sup<Set<Integer>, Collection>
+reject Sup<Set<Integer>, ArrayList<Integer>>
+reject Sup<Set<Integer>, Comparable<Integer>>
 reject Sup<Set<Integer>, Comparable<Number>>
-reject Sup<Set<Integer>, Comparable<Object>>
-reject Sup<Set<Integer>, HashMap<Number,Integer>>
 reject Sup<Set<Integer>, Integer>
+reject Sup<Set<Integer>, List<? extends Number>>
 reject Sup<Set<Integer>, List<Integer>>
-reject Sup<Set<Integer>, List<String>>
+reject Sup<Set<Integer>, List<Number>>
 reject Sup<Set<Integer>, List>
 reject Sup<Set<Integer>, Map<Integer,Integer>>
-reject Sup<Set<Integer>, Map<Number,Number>>
-reject Sup<Set<Integer>, Map>
 reject Sup<Set<Integer>, Number>
 reject Sup<Set<Integer>, Object>
 reject Sup<Set<Integer>, Set<Integer>>
 reject Sup<Set<Integer>, String>
 reject Sup<String, ? extends Integer>
-reject Sup<String, ? extends List<String>>
 reject Sup<String, ? extends Number>
 reject Sup<String, ? super Integer>
+reject Sup<String, ? super Number>
 reject Sup<String, ?>
-reject Sup<String, ArrayList<String>>
-reject Sup<String, Collection<Integer>>
-reject Sup<String, Collection>
+reject Sup<String, ArrayList<Integer>>
+reject Sup<String, Comparable<Integer>>
 reject Sup<String, Comparable<Number>>
-reject Sup<String, Comparable<Object>>
-reject Sup<String, HashMap<Number,Integer>>
 reject Sup<String, Integer>
+reject Sup<String, List<? extends Number>>
 reject Sup<String, List<Integer>>
-reject Sup<String, List<String>>
+reject Sup<String, List<Number>>
 reject Sup<String, List>
 reject Sup<String, Map<Integer,Integer>>
-reject Sup<String, Map<Number,Number>>
-reject Sup<String, Map>
 reject Sup<String, Number>
 reject Sup<String, Object>
 reject Sup<String, Set<Integer>>
@@ -3406,8 +3568,10 @@ reject SupB<? extends Integer, List<? extends Number>>
 reject SupB<? extends Integer, List<Integer>>
 reject SupB<? extends Integer, List<Number>>
 reject SupB<? extends Integer, List>
+reject SupB<? extends Integer, Map<Integer,Integer>>
 reject SupB<? extends Integer, Number>
 reject SupB<? extends Integer, Object>
+reject SupB<? extends Integer, Set<Integer>>
 reject SupB<? extends Integer, String>
 accept SupB<? extends Number, ? extends Integer>
 accept SupB<? extends Number, ? extends Number>
@@ -3422,8 +3586,10 @@ reject SupB<? extends Number, List<? extends Number>>
 reject SupB<? extends Number, List<Integer>>
 reject SupB<? extends Number, List<Number>>
 reject SupB<? extends Number, List>
+reject SupB<? extends Number, Map<Integer,Integer>>
 reject SupB<? extends Number, Number>
 reject SupB<? extends Number, Object>
+reject SupB<? extends Number, Set<Integer>>
 reject SupB<? extends Number, String>
 accept SupB<? super Integer, ? extends Integer>
 accept SupB<? super Integer, ? extends Number>
@@ -3438,8 +3604,10 @@ reject SupB<? super Integer, List<? extends Number>>
 reject SupB<? super Integer, List<Integer>>
 reject SupB<? super Integer, List<Number>>
 reject SupB<? super Integer, List>
+reject SupB<? super Integer, Map<Integer,Integer>>
 reject SupB<? super Integer, Number>
 reject SupB<? super Integer, Object>
+reject SupB<? super Integer, Set<Integer>>
 reject SupB<? super Integer, String>
 reject SupB<? super Number, ? extends Integer>
 accept SupB<? super Number, ? extends Number>
@@ -3454,8 +3622,10 @@ reject SupB<? super Number, List<? extends Number>>
 reject SupB<? super Number, List<Integer>>
 reject SupB<? super Number, List<Number>>
 reject SupB<? super Number, List>
+reject SupB<? super Number, Map<Integer,Integer>>
 reject SupB<? super Number, Number>
 reject SupB<? super Number, Object>
+reject SupB<? super Number, Set<Integer>>
 reject SupB<? super Number, String>
 accept SupB<?, ? extends Integer>
 accept SupB<?, ? extends Number>
@@ -3470,8 +3640,10 @@ reject SupB<?, List<? extends Number>>
 reject SupB<?, List<Integer>>
 reject SupB<?, List<Number>>
 reject SupB<?, List>
+reject SupB<?, Map<Integer,Integer>>
 reject SupB<?, Number>
 reject SupB<?, Object>
+reject SupB<?, Set<Integer>>
 accept SupB<?, String>
 reject SupB<ArrayList<Integer>, ? extends Integer>
 accept SupB<ArrayList<Integer>, ? extends Number>
@@ -3486,8 +3658,10 @@ reject SupB<ArrayList<Integer>, List<? extends Number>>
 reject SupB<ArrayList<Integer>, List<Integer>>
 reject SupB<ArrayList<Integer>, List<Number>>
 reject SupB<ArrayList<Integer>, List>
+reject SupB<ArrayList<Integer>, Map<Integer,Integer>>
 reject SupB<ArrayList<Integer>, Number>
 reject SupB<ArrayList<Integer>, Object>
+reject SupB<ArrayList<Integer>, Set<Integer>>
 reject SupB<ArrayList<Integer>, String>
 reject SupB<Comparable<Integer>, ? extends Integer>
 accept SupB<Comparable<Integer>, ? extends Number>
@@ -3502,8 +3676,10 @@ reject SupB<Comparable<Integer>, List<? extends Number>>
 reject SupB<Comparable<Integer>, List<Integer>>
 reject SupB<Comparable<Integer>, List<Number>>
 reject SupB<Comparable<Integer>, List>
+reject SupB<Comparable<Integer>, Map<Integer,Integer>>
 reject SupB<Comparable<Integer>, Number>
 reject SupB<Comparable<Integer>, Object>
+reject SupB<Comparable<Integer>, Set<Integer>>
 reject SupB<Comparable<Integer>, String>
 reject SupB<Comparable<Number>, ? extends Integer>
 accept SupB<Comparable<Number>, ? extends Number>
@@ -3518,8 +3694,10 @@ reject SupB<Comparable<Number>, List<? extends Number>>
 reject SupB<Comparable<Number>, List<Integer>>
 reject SupB<Comparable<Number>, List<Number>>
 reject SupB<Comparable<Number>, List>
+reject SupB<Comparable<Number>, Map<Integer,Integer>>
 reject SupB<Comparable<Number>, Number>
 reject SupB<Comparable<Number>, Object>
+reject SupB<Comparable<Number>, Set<Integer>>
 reject SupB<Comparable<Number>, String>
 accept SupB<Integer, ? extends Integer>
 accept SupB<Integer, ? extends Number>
@@ -3534,8 +3712,10 @@ reject SupB<Integer, List<? extends Number>>
 reject SupB<Integer, List<Integer>>
 reject SupB<Integer, List<Number>>
 reject SupB<Integer, List>
+reject SupB<Integer, Map<Integer,Integer>>
 reject SupB<Integer, Number>
 reject SupB<Integer, Object>
+reject SupB<Integer, Set<Integer>>
 reject SupB<Integer, String>
 reject SupB<List, ? extends Integer>
 accept SupB<List, ? extends Number>
@@ -3550,8 +3730,10 @@ reject SupB<List, List<? extends Number>>
 reject SupB<List, List<Integer>>
 reject SupB<List, List<Number>>
 reject SupB<List, List>
+reject SupB<List, Map<Integer,Integer>>
 reject SupB<List, Number>
 reject SupB<List, Object>
+reject SupB<List, Set<Integer>>
 reject SupB<List, String>
 reject SupB<List<? extends Number>, ? extends Integer>
 accept SupB<List<? extends Number>, ? extends Number>
@@ -3566,8 +3748,10 @@ reject SupB<List<? extends Number>, List<? extends Number>>
 reject SupB<List<? extends Number>, List<Integer>>
 reject SupB<List<? extends Number>, List<Number>>
 reject SupB<List<? extends Number>, List>
+reject SupB<List<? extends Number>, Map<Integer,Integer>>
 reject SupB<List<? extends Number>, Number>
 reject SupB<List<? extends Number>, Object>
+reject SupB<List<? extends Number>, Set<Integer>>
 reject SupB<List<? extends Number>, String>
 reject SupB<List<Integer>, ? extends Integer>
 accept SupB<List<Integer>, ? extends Number>
@@ -3582,8 +3766,10 @@ reject SupB<List<Integer>, List<? extends Number>>
 reject SupB<List<Integer>, List<Integer>>
 reject SupB<List<Integer>, List<Number>>
 reject SupB<List<Integer>, List>
+reject SupB<List<Integer>, Map<Integer,Integer>>
 reject SupB<List<Integer>, Number>
 reject SupB<List<Integer>, Object>
+reject SupB<List<Integer>, Set<Integer>>
 reject SupB<List<Integer>, String>
 reject SupB<List<Number>, ? extends Integer>
 accept SupB<List<Number>, ? extends Number>
@@ -3598,9 +3784,29 @@ reject SupB<List<Number>, List<? extends Number>>
 reject SupB<List<Number>, List<Integer>>
 reject SupB<List<Number>, List<Number>>
 reject SupB<List<Number>, List>
+reject SupB<List<Number>, Map<Integer,Integer>>
 reject SupB<List<Number>, Number>
 reject SupB<List<Number>, Object>
+reject SupB<List<Number>, Set<Integer>>
 reject SupB<List<Number>, String>
+reject SupB<Map<Integer,Integer>, ? extends Integer>
+accept SupB<Map<Integer,Integer>, ? extends Number>
+reject SupB<Map<Integer,Integer>, ? super Integer>
+reject SupB<Map<Integer,Integer>, ? super Number>
+accept SupB<Map<Integer,Integer>, ?>
+reject SupB<Map<Integer,Integer>, ArrayList<Integer>>
+reject SupB<Map<Integer,Integer>, Comparable<Integer>>
+reject SupB<Map<Integer,Integer>, Comparable<Number>>
+reject SupB<Map<Integer,Integer>, Integer>
+reject SupB<Map<Integer,Integer>, List<? extends Number>>
+reject SupB<Map<Integer,Integer>, List<Integer>>
+reject SupB<Map<Integer,Integer>, List<Number>>
+reject SupB<Map<Integer,Integer>, List>
+reject SupB<Map<Integer,Integer>, Map<Integer,Integer>>
+reject SupB<Map<Integer,Integer>, Number>
+reject SupB<Map<Integer,Integer>, Object>
+reject SupB<Map<Integer,Integer>, Set<Integer>>
+reject SupB<Map<Integer,Integer>, String>
 reject SupB<Number, ? extends Integer>
 accept SupB<Number, ? extends Number>
 reject SupB<Number, ? super Integer>
@@ -3614,8 +3820,10 @@ reject SupB<Number, List<? extends Number>>
 reject SupB<Number, List<Integer>>
 reject SupB<Number, List<Number>>
 reject SupB<Number, List>
+reject SupB<Number, Map<Integer,Integer>>
 reject SupB<Number, Number>
 reject SupB<Number, Object>
+reject SupB<Number, Set<Integer>>
 reject SupB<Number, String>
 reject SupB<Object, ? extends Integer>
 accept SupB<Object, ? extends Number>
@@ -3630,9 +3838,29 @@ reject SupB<Object, List<? extends Number>>
 reject SupB<Object, List<Integer>>
 reject SupB<Object, List<Number>>
 reject SupB<Object, List>
+reject SupB<Object, Map<Integer,Integer>>
 reject SupB<Object, Number>
 reject SupB<Object, Object>
+reject SupB<Object, Set<Integer>>
 reject SupB<Object, String>
+reject SupB<Set<Integer>, ? extends Integer>
+accept SupB<Set<Integer>, ? extends Number>
+reject SupB<Set<Integer>, ? super Integer>
+reject SupB<Set<Integer>, ? super Number>
+accept SupB<Set<Integer>, ?>
+reject SupB<Set<Integer>, ArrayList<Integer>>
+reject SupB<Set<Integer>, Comparable<Integer>>
+reject SupB<Set<Integer>, Comparable<Number>>
+reject SupB<Set<Integer>, Integer>
+reject SupB<Set<Integer>, List<? extends Number>>
+reject SupB<Set<Integer>, List<Integer>>
+reject SupB<Set<Integer>, List<Number>>
+reject SupB<Set<Integer>, List>
+reject SupB<Set<Integer>, Map<Integer,Integer>>
+reject SupB<Set<Integer>, Number>
+reject SupB<Set<Integer>, Object>
+reject SupB<Set<Integer>, Set<Integer>>
+reject SupB<Set<Integer>, String>
 reject SupB<String, ? extends Integer>
 accept SupB<String, ? extends Number>
 reject SupB<String, ? super Integer>
@@ -3646,6 +3874,8 @@ reject SupB<String, List<? extends Number>>
 reject SupB<String, List<Integer>>
 reject SupB<String, List<Number>>
 reject SupB<String, List>
+reject SupB<String, Map<Integer,Integer>>
 reject SupB<String, Number>
 reject SupB<String, Object>
+reject SupB<String, Set<Integer>>
 accept SupB<String, String>

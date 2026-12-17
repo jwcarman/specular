@@ -51,8 +51,9 @@ import org.junit.jupiter.api.Test;
  * types with javac's verdict on each — whether a field of that type compiles — and every one must
  * get the same answer here: a type javac rejects throws, a type it accepts does not.
  *
- * <p>The verdicts were produced by compiling each declaration with javac 25; to recheck one, paste
- * it into a class beside these fixtures and compile it.
+ * <p>{@link BoundsCorpusGenerator} writes the file by asking javac about every declaration; run it
+ * to regenerate the verdicts, or after adding a fixture class or an argument field here to grow the
+ * corpus.
  */
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TypeRefBoundsJavacTest {
@@ -124,7 +125,7 @@ class TypeRefBoundsJavacTest {
 
   static class Ext<A, B extends Map<A, ? extends A>> {}
 
-  private static final Map<String, Class<?>> CLASSES =
+  static final Map<String, Class<?>> CLASSES =
       Map.ofEntries(
           Map.entry("Node", Node.class),
           Map.entry("Pair", Pair.class),
@@ -150,7 +151,7 @@ class TypeRefBoundsJavacTest {
           Map.entry("BaseStream", BaseStream.class));
 
   /** Arguments written as a bare generic class: raw, so captured with {@code of(Class)}. */
-  private static final Map<String, Class<?>> RAW =
+  static final Map<String, Class<?>> RAW =
       Map.ofEntries(
           Map.entry("Comparable", Comparable.class),
           Map.entry("Enum", Enum.class),
@@ -437,7 +438,7 @@ class TypeRefBoundsJavacTest {
   }
 
   /** Splits at the commas between arguments, not those inside an argument's own brackets. */
-  private static List<String> splitArguments(String arguments) {
+  static List<String> splitArguments(String arguments) {
     List<String> parts = new ArrayList<>();
     int depth = 0;
     int start = 0;

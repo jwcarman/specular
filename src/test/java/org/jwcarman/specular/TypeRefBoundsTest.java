@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -73,6 +74,8 @@ class TypeRefBoundsTest {
 
   static class ComparableTo<A, B extends Comparable<A>> {}
 
+  static class SortedBag<K extends Comparable<K>, V extends Collection<K>> {}
+
   static class ArrayBound<T extends List<? extends Number[]>> {}
 
   static class GenericArrayBound<T extends List<? extends List<?>[]>> {}
@@ -98,6 +101,7 @@ class TypeRefBoundsTest {
     List<? super String> superString;
     List<? extends ArrayList<Integer>> extendsArrayListOfInteger;
     List<? extends Comparable<String>> extendsComparableOfString;
+    List<List<Number>> listOfNumber;
     List<List<Integer[]>> listOfIntegerArrays;
     List<List<String[]>> listOfStringArrays;
     List<List<int[]>> listOfIntArrays;
@@ -293,6 +297,13 @@ class TypeRefBoundsTest {
     @Test
     void accept_a_wildcard_inside_the_substituted_bound() {
       accepted(ComparableTo.class, "anything", "string");
+    }
+
+    @Test
+    void take_a_wildcard_inside_a_type_argument_as_written() {
+      // javac accepts SortedBag<?, List<Number>>: Collection<?> contains List<Number>, whatever
+      // K's own bound says.
+      accepted(SortedBag.class, "anything", "listOfNumber");
     }
 
     @Test

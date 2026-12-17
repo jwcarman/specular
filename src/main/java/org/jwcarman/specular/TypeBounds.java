@@ -65,7 +65,7 @@ final class TypeBounds {
     for (int i = 0; i < variables.length; i++) {
       Type argument = arguments[i];
       for (Type bound : variables[i].getBounds()) {
-        if (!fits(argument, bound, linked)) {
+        if (!fits(argument, bound, declared, linked)) {
           throw new IllegalArgumentException(
               argument.getTypeName()
                   + " is not within the bound of "
@@ -78,9 +78,10 @@ final class TypeBounds {
   }
 
   /**
-   * The arguments as javac sees them inside a bound: a wildcard with no upper bound of its own, a
-   * bare {@code ?} or a {@code ? super L}, is known to lie under the bound of the parameter it
-   * fills. In {@code Chain<Number, ?, ? extends Number>}, that {@code ?} is at most {@code Number}.
+   * The arguments as javac sees them when a bound is a bare variable: a wildcard with no upper
+   * bound of its own, a {@code ?} or a {@code ? super L}, is known to lie under the bound of the
+   * parameter it fills. In {@code Chain<Number, ?, ? extends Number>}, that {@code ?} is at most
+   * {@code Number}.
    */
   private static Map<TypeVariable<?>, Type> link(
       TypeVariable<?>[] variables, Type[] arguments, Map<TypeVariable<?>, Type> declared) {
@@ -106,7 +107,7 @@ final class TypeBounds {
   static void checkVariable(
       TypeVariable<?> variable, Type argument, Map<TypeVariable<?>, Type> bindings) {
     for (Type bound : variable.getBounds()) {
-      if (!fits(argument, bound, bindings)) {
+      if (!fits(argument, bound, bindings, bindings)) {
         throw new IllegalArgumentException(
             argument.getTypeName()
                 + " is not within the bound of "
@@ -122,8 +123,17 @@ final class TypeBounds {
    * included. An argument must be a subtype of it; {@code ? super L} needs {@code L} to be; {@code
    * ? extends U} needs {@code U} to be castable to it.
    */
-  private static boolean fits(Type argument, Type bound, Map<TypeVariable<?>, Type> bindings) {
-    Type required = asWritten(bound, bindings);
+  private static boolean fits(
+      Type argument,
+      Type bound,
+      Map<TypeVariable<?>, Type> declared,
+      Map<TypeVariable<?>, Type> linked) {
+    // Only a bound that is the bare variable a wildcard fills reads that wildcard as linked to its
+    // parameter; inside a type argument, javac's containment takes the wildcard as written.
+    Type required =
+        bound instanceof TypeVariable<?> variable && linked.get(variable) instanceof WildcardType
+            ? linked.get(variable)
+            : asWritten(bound, declared);
     if (hasFreeVariables(argument) || hasFreeVariables(required)) {
       return true;
     }
