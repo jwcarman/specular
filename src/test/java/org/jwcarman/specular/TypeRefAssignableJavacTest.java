@@ -298,6 +298,66 @@ class TypeRefAssignableJavacTest {
 
     @Written("Collection<? extends List>")
     Collection<? extends List> t77;
+
+    @Written("List<? extends Comparable<?>>")
+    List<? extends Comparable<?>> t78;
+
+    @Written("List<ArrayList<Integer>>")
+    List<ArrayList<Integer>> t79;
+
+    @Written("List<List<Integer>>")
+    List<List<Integer>> t80;
+
+    @Written("List<? extends List<?>>")
+    List<? extends List<?>> t81;
+
+    @Written("Collection<? extends Collection<? extends Number>>")
+    Collection<? extends Collection<? extends Number>> t82;
+
+    @Written("Iterable<? extends Iterable<? extends Comparable<?>>>")
+    Iterable<? extends Iterable<? extends Comparable<?>>> t83;
+
+    @Written("Map<String, List<Integer>>")
+    Map<String, List<Integer>> t84;
+
+    @Written("Map<String, ? extends List<? extends Number>>")
+    Map<String, ? extends List<? extends Number>> t85;
+
+    @Written("Map<? extends CharSequence, ? extends Collection<?>>")
+    Map<? extends CharSequence, ? extends Collection<?>> t86;
+
+    @Written("List<Class<Integer>>")
+    List<Class<Integer>> t87;
+
+    @Written("List<? extends Class<?>>")
+    List<? extends Class<?>> t88;
+
+    @Written("List<TimeUnit>")
+    List<TimeUnit> t89;
+
+    @Written("List<? extends Enum<?>>")
+    List<? extends Enum<?>> t90;
+
+    @Written("List<? extends Comparable<? extends Enum<?>>>")
+    List<? extends Comparable<? extends Enum<?>>> t91;
+
+    @Written("List<Outer<String>.Inner>")
+    List<Outer<String>.Inner> t92;
+
+    @Written("List<? extends Outer<?>.Inner>")
+    List<? extends Outer<?>.Inner> t93;
+
+    @Written("List<List<List<Integer>>>")
+    List<List<List<Integer>>> t94;
+
+    @Written("List<? super List<Integer>>")
+    List<? super List<Integer>> t95;
+
+    @Written("List<List<? extends Number>>")
+    List<List<? extends Number>> t96;
+
+    @Written("Comparable<List<Integer>>")
+    Comparable<List<Integer>> t97;
   }
 
   /** Each written type of the pool, reflected. */

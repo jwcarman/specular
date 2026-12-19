@@ -95,7 +95,12 @@ class BoundsCorpusGeneratorTest {
           "OpenBound",
           "FinBound",
           "ObjectArrayBound",
-          "NestedArrayBound");
+          "NestedArrayBound",
+          "ComparableListBound",
+          "NumberListListBound",
+          "NumberListMapBound",
+          "ClassListBound",
+          "EnumComparableListBound");
 
   /** Classes taking two arguments, tried with every pair drawn from {@link #PAIRED}. */
   private static final List<String> TWO = List.of("Pair", "PL2", "SupB", "Lst", "Mp", "Sup", "Ext");
