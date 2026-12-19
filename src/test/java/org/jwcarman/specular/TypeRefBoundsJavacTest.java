@@ -180,6 +180,16 @@ class TypeRefBoundsJavacTest {
 
   static class EnumComparableListBound<T extends List<? extends Comparable<? extends Enum<?>>>> {}
 
+  /**
+   * A bound naming a static nested class of the bounded class itself: {@code Item} does not see
+   * {@code T}, so {@code T}'s argument is no type argument of {@code Item}.
+   */
+  static class SelfItemBound<T extends List<? extends SelfItemBound.Item<?>>> {
+    static class Item<U> {}
+  }
+
+  static class ItemBound<T extends SelfItemBound.Item<? extends Number>> {}
+
   static final Map<String, Class<?>> CLASSES =
       Map.ofEntries(
           Map.entry("Node", Node.class),
@@ -225,6 +235,8 @@ class TypeRefBoundsJavacTest {
           Map.entry("NumberListMapBound", NumberListMapBound.class),
           Map.entry("ClassListBound", ClassListBound.class),
           Map.entry("EnumComparableListBound", EnumComparableListBound.class),
+          Map.entry("SelfItemBound", SelfItemBound.class),
+          Map.entry("ItemBound", ItemBound.class),
           Map.entry("EnumSet", EnumSet.class),
           Map.entry("EnumMap", EnumMap.class),
           Map.entry("BaseStream", BaseStream.class));
@@ -698,6 +710,21 @@ class TypeRefBoundsJavacTest {
 
     @Written("List<List>")
     List<List<List>> n14;
+
+    @Written("List<SelfItemBound.Item<String>>")
+    List<List<SelfItemBound.Item<String>>> s00;
+
+    @Written("List<SelfItemBound.Item<?>>")
+    List<List<SelfItemBound.Item<?>>> s01;
+
+    @Written("SelfItemBound.Item<Integer>")
+    List<SelfItemBound.Item<Integer>> s02;
+
+    @Written("SelfItemBound.Item<String>")
+    List<SelfItemBound.Item<String>> s03;
+
+    @Written("? extends SelfItemBound.Item<?>")
+    List<? extends SelfItemBound.Item<?>> s04;
 
     @Written("List<? super String>")
     List<List<? super String>> w00;
