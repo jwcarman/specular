@@ -170,6 +170,16 @@ class TypeRefBoundsJavacTest {
 
   static class SuperMapBound<T extends Map<? super Integer, ? extends Number>> {}
 
+  static class ComparableListBound<T extends List<? extends Comparable<?>>> {}
+
+  static class NumberListListBound<T extends List<? extends List<? extends Number>>> {}
+
+  static class NumberListMapBound<T extends Map<String, ? extends List<? extends Number>>> {}
+
+  static class ClassListBound<T extends List<? extends Class<?>>> {}
+
+  static class EnumComparableListBound<T extends List<? extends Comparable<? extends Enum<?>>>> {}
+
   static final Map<String, Class<?>> CLASSES =
       Map.ofEntries(
           Map.entry("Node", Node.class),
@@ -210,6 +220,11 @@ class TypeRefBoundsJavacTest {
           Map.entry("FinBound", FinBound.class),
           Map.entry("ObjectArrayBound", ObjectArrayBound.class),
           Map.entry("NestedArrayBound", NestedArrayBound.class),
+          Map.entry("ComparableListBound", ComparableListBound.class),
+          Map.entry("NumberListListBound", NumberListListBound.class),
+          Map.entry("NumberListMapBound", NumberListMapBound.class),
+          Map.entry("ClassListBound", ClassListBound.class),
+          Map.entry("EnumComparableListBound", EnumComparableListBound.class),
           Map.entry("EnumSet", EnumSet.class),
           Map.entry("EnumMap", EnumMap.class),
           Map.entry("BaseStream", BaseStream.class));
@@ -638,6 +653,51 @@ class TypeRefBoundsJavacTest {
 
     @Written("List<StrList[][]>")
     List<List<StrList[][]>> z03;
+
+    @Written("List<List<Integer>>")
+    List<List<List<Integer>>> n00;
+
+    @Written("List<ArrayList<Integer>>")
+    List<List<ArrayList<Integer>>> n01;
+
+    @Written("List<List<String>>")
+    List<List<List<String>>> n02;
+
+    @Written("List<TimeUnit>")
+    List<List<TimeUnit>> n03;
+
+    @Written("List<Class<Integer>>")
+    List<List<Class<Integer>>> n04;
+
+    @Written("List<Class<? extends Number>>")
+    List<List<Class<? extends Number>>> n05;
+
+    @Written("List<Object>")
+    List<List<Object>> n06;
+
+    @Written("Map<String,List<Integer>>")
+    List<Map<String, List<Integer>>> n07;
+
+    @Written("Map<String,ArrayList<Integer>>")
+    List<Map<String, ArrayList<Integer>>> n08;
+
+    @Written("Map<String,List<String>>")
+    List<Map<String, List<String>>> n09;
+
+    @Written("Map<Object,List<Integer>>")
+    List<Map<Object, List<Integer>>> n10;
+
+    @Written("List<List<List<Integer>>>")
+    List<List<List<List<Integer>>>> n11;
+
+    @Written("? extends List<List<Integer>>")
+    List<? extends List<List<Integer>>> n12;
+
+    @Written("List<? extends Enum<TimeUnit>>")
+    List<List<? extends Enum<TimeUnit>>> n13;
+
+    @Written("List<List>")
+    List<List<List>> n14;
 
     @Written("List<? super String>")
     List<List<? super String>> w00;
