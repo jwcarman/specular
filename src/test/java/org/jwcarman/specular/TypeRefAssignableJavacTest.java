@@ -61,6 +61,12 @@ class TypeRefAssignableJavacTest {
 
   static class Outer<X> {
     class Inner {}
+
+    /** Static: it does not see {@code X}, so its owner is the raw {@code Outer}. */
+    static class Nested<Y> {}
+
+    /** An inner class whose supertype is a static nested class, given the outer's argument. */
+    class Sub extends Nested<X> {}
   }
 
   /** The type pool: each field's type is the one its annotation writes. */
@@ -358,6 +364,30 @@ class TypeRefAssignableJavacTest {
 
     @Written("Comparable<List<Integer>>")
     Comparable<List<Integer>> t97;
+
+    @Written("Outer.Nested<String>")
+    Outer.Nested<String> t98;
+
+    @Written("Outer.Nested<Integer>")
+    Outer.Nested<Integer> t99;
+
+    @Written("Outer.Nested<?>")
+    Outer.Nested<?> t100;
+
+    @Written("Outer.Nested<? extends Number>")
+    Outer.Nested<? extends Number> t101;
+
+    @Written("Outer<Integer>.Sub")
+    Outer<Integer>.Sub t102;
+
+    @Written("Outer<String>.Sub")
+    Outer<String>.Sub t103;
+
+    @Written("List<Outer.Nested<String>>")
+    List<Outer.Nested<String>> t104;
+
+    @Written("List<? extends Outer.Nested<?>>")
+    List<? extends Outer.Nested<?>> t105;
   }
 
   /** Each written type of the pool, reflected. */

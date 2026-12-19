@@ -55,6 +55,7 @@ accept ArrayBound<? extends Open>
 accept ArrayBound<? extends RawList>
 accept ArrayBound<? extends RecImpl>
 accept ArrayBound<? extends Runnable>
+accept ArrayBound<? extends SelfItemBound.Item<?>>
 accept ArrayBound<? extends Serializable>
 reject ArrayBound<? extends String>
 accept ArrayBound<? extends Sub>
@@ -130,6 +131,8 @@ reject ArrayBound<List<Object>>
 reject ArrayBound<List<Object[]>>
 reject ArrayBound<List<Object[][]>>
 reject ArrayBound<List<Runnable[]>>
+reject ArrayBound<List<SelfItemBound.Item<?>>>
+reject ArrayBound<List<SelfItemBound.Item<String>>>
 reject ArrayBound<List<StrList[]>>
 reject ArrayBound<List<StrList[][]>>
 reject ArrayBound<List<String>>
@@ -164,6 +167,8 @@ reject ArrayBound<Rec<RecImpl>>
 reject ArrayBound<Rec>
 reject ArrayBound<RecImpl>
 reject ArrayBound<Runnable>
+reject ArrayBound<SelfItemBound.Item<Integer>>
+reject ArrayBound<SelfItemBound.Item<String>>
 reject ArrayBound<Set<Integer>>
 reject ArrayBound<Set>
 reject ArrayBound<StrList>
@@ -229,6 +234,7 @@ reject ArrayListBound<? extends Open>
 accept ArrayListBound<? extends RawList>
 reject ArrayListBound<? extends RecImpl>
 accept ArrayListBound<? extends Runnable>
+reject ArrayListBound<? extends SelfItemBound.Item<?>>
 accept ArrayListBound<? extends Serializable>
 reject ArrayListBound<? extends String>
 reject ArrayListBound<? extends Sub>
@@ -304,6 +310,8 @@ reject ArrayListBound<List<Object>>
 reject ArrayListBound<List<Object[]>>
 reject ArrayListBound<List<Object[][]>>
 reject ArrayListBound<List<Runnable[]>>
+reject ArrayListBound<List<SelfItemBound.Item<?>>>
+reject ArrayListBound<List<SelfItemBound.Item<String>>>
 reject ArrayListBound<List<StrList[]>>
 reject ArrayListBound<List<StrList[][]>>
 reject ArrayListBound<List<String>>
@@ -338,6 +346,8 @@ reject ArrayListBound<Rec<RecImpl>>
 reject ArrayListBound<Rec>
 reject ArrayListBound<RecImpl>
 reject ArrayListBound<Runnable>
+reject ArrayListBound<SelfItemBound.Item<Integer>>
+reject ArrayListBound<SelfItemBound.Item<String>>
 reject ArrayListBound<Set<Integer>>
 reject ArrayListBound<Set>
 reject ArrayListBound<StrList>
@@ -403,6 +413,7 @@ reject Base<? extends Open>
 reject Base<? extends RawList>
 reject Base<? extends RecImpl>
 accept Base<? extends Runnable>
+reject Base<? extends SelfItemBound.Item<?>>
 accept Base<? extends Serializable>
 reject Base<? extends String>
 accept Base<? extends Sub>
@@ -478,6 +489,8 @@ reject Base<List<Object>>
 reject Base<List<Object[]>>
 reject Base<List<Object[][]>>
 reject Base<List<Runnable[]>>
+reject Base<List<SelfItemBound.Item<?>>>
+reject Base<List<SelfItemBound.Item<String>>>
 reject Base<List<StrList[]>>
 reject Base<List<StrList[][]>>
 reject Base<List<String>>
@@ -512,6 +525,8 @@ reject Base<Rec<RecImpl>>
 reject Base<Rec>
 reject Base<RecImpl>
 reject Base<Runnable>
+reject Base<SelfItemBound.Item<Integer>>
+reject Base<SelfItemBound.Item<String>>
 reject Base<Set<Integer>>
 reject Base<Set>
 reject Base<StrList>
@@ -577,6 +592,7 @@ accept BaseArrayBound<? extends Open>
 accept BaseArrayBound<? extends RawList>
 accept BaseArrayBound<? extends RecImpl>
 accept BaseArrayBound<? extends Runnable>
+accept BaseArrayBound<? extends SelfItemBound.Item<?>>
 accept BaseArrayBound<? extends Serializable>
 reject BaseArrayBound<? extends String>
 accept BaseArrayBound<? extends Sub>
@@ -652,6 +668,8 @@ reject BaseArrayBound<List<Object>>
 reject BaseArrayBound<List<Object[]>>
 reject BaseArrayBound<List<Object[][]>>
 reject BaseArrayBound<List<Runnable[]>>
+reject BaseArrayBound<List<SelfItemBound.Item<?>>>
+reject BaseArrayBound<List<SelfItemBound.Item<String>>>
 reject BaseArrayBound<List<StrList[]>>
 reject BaseArrayBound<List<StrList[][]>>
 reject BaseArrayBound<List<String>>
@@ -686,6 +704,8 @@ reject BaseArrayBound<Rec<RecImpl>>
 reject BaseArrayBound<Rec>
 reject BaseArrayBound<RecImpl>
 reject BaseArrayBound<Runnable>
+reject BaseArrayBound<SelfItemBound.Item<Integer>>
+reject BaseArrayBound<SelfItemBound.Item<String>>
 reject BaseArrayBound<Set<Integer>>
 reject BaseArrayBound<Set>
 reject BaseArrayBound<StrList>
@@ -751,6 +771,7 @@ accept BaseStream<?, ? extends Open>
 accept BaseStream<?, ? extends RawList>
 accept BaseStream<?, ? extends RecImpl>
 accept BaseStream<?, ? extends Runnable>
+accept BaseStream<?, ? extends SelfItemBound.Item<?>>
 accept BaseStream<?, ? extends Serializable>
 reject BaseStream<?, ? extends String>
 accept BaseStream<?, ? extends Sub>
@@ -826,6 +847,8 @@ reject BaseStream<?, List<Object>>
 reject BaseStream<?, List<Object[]>>
 reject BaseStream<?, List<Object[][]>>
 reject BaseStream<?, List<Runnable[]>>
+reject BaseStream<?, List<SelfItemBound.Item<?>>>
+reject BaseStream<?, List<SelfItemBound.Item<String>>>
 reject BaseStream<?, List<StrList[]>>
 reject BaseStream<?, List<StrList[][]>>
 reject BaseStream<?, List<String>>
@@ -860,6 +883,8 @@ reject BaseStream<?, Rec<RecImpl>>
 reject BaseStream<?, Rec>
 reject BaseStream<?, RecImpl>
 reject BaseStream<?, Runnable>
+reject BaseStream<?, SelfItemBound.Item<Integer>>
+reject BaseStream<?, SelfItemBound.Item<String>>
 reject BaseStream<?, Set<Integer>>
 reject BaseStream<?, Set>
 reject BaseStream<?, StrList>
@@ -925,6 +950,7 @@ accept BaseStream<Integer, ? extends Open>
 accept BaseStream<Integer, ? extends RawList>
 accept BaseStream<Integer, ? extends RecImpl>
 accept BaseStream<Integer, ? extends Runnable>
+accept BaseStream<Integer, ? extends SelfItemBound.Item<?>>
 accept BaseStream<Integer, ? extends Serializable>
 reject BaseStream<Integer, ? extends String>
 accept BaseStream<Integer, ? extends Sub>
@@ -1000,6 +1026,8 @@ reject BaseStream<Integer, List<Object>>
 reject BaseStream<Integer, List<Object[]>>
 reject BaseStream<Integer, List<Object[][]>>
 reject BaseStream<Integer, List<Runnable[]>>
+reject BaseStream<Integer, List<SelfItemBound.Item<?>>>
+reject BaseStream<Integer, List<SelfItemBound.Item<String>>>
 reject BaseStream<Integer, List<StrList[]>>
 reject BaseStream<Integer, List<StrList[][]>>
 reject BaseStream<Integer, List<String>>
@@ -1034,6 +1062,8 @@ reject BaseStream<Integer, Rec<RecImpl>>
 reject BaseStream<Integer, Rec>
 reject BaseStream<Integer, RecImpl>
 reject BaseStream<Integer, Runnable>
+reject BaseStream<Integer, SelfItemBound.Item<Integer>>
+reject BaseStream<Integer, SelfItemBound.Item<String>>
 reject BaseStream<Integer, Set<Integer>>
 reject BaseStream<Integer, Set>
 reject BaseStream<Integer, StrList>
@@ -1099,6 +1129,7 @@ accept BaseStream<String, ? extends Open>
 accept BaseStream<String, ? extends RawList>
 accept BaseStream<String, ? extends RecImpl>
 accept BaseStream<String, ? extends Runnable>
+accept BaseStream<String, ? extends SelfItemBound.Item<?>>
 accept BaseStream<String, ? extends Serializable>
 reject BaseStream<String, ? extends String>
 accept BaseStream<String, ? extends Sub>
@@ -1174,6 +1205,8 @@ reject BaseStream<String, List<Object>>
 reject BaseStream<String, List<Object[]>>
 reject BaseStream<String, List<Object[][]>>
 reject BaseStream<String, List<Runnable[]>>
+reject BaseStream<String, List<SelfItemBound.Item<?>>>
+reject BaseStream<String, List<SelfItemBound.Item<String>>>
 reject BaseStream<String, List<StrList[]>>
 reject BaseStream<String, List<StrList[][]>>
 reject BaseStream<String, List<String>>
@@ -1208,6 +1241,8 @@ reject BaseStream<String, Rec<RecImpl>>
 reject BaseStream<String, Rec>
 reject BaseStream<String, RecImpl>
 reject BaseStream<String, Runnable>
+reject BaseStream<String, SelfItemBound.Item<Integer>>
+reject BaseStream<String, SelfItemBound.Item<String>>
 reject BaseStream<String, Set<Integer>>
 reject BaseStream<String, Set>
 reject BaseStream<String, StrList>
@@ -1273,6 +1308,7 @@ reject Box<? extends Open>
 reject Box<? extends RawList>
 reject Box<? extends RecImpl>
 accept Box<? extends Runnable>
+reject Box<? extends SelfItemBound.Item<?>>
 accept Box<? extends Serializable>
 reject Box<? extends String>
 reject Box<? extends Sub>
@@ -1348,6 +1384,8 @@ reject Box<List<Object>>
 reject Box<List<Object[]>>
 reject Box<List<Object[][]>>
 reject Box<List<Runnable[]>>
+reject Box<List<SelfItemBound.Item<?>>>
+reject Box<List<SelfItemBound.Item<String>>>
 reject Box<List<StrList[]>>
 reject Box<List<StrList[][]>>
 reject Box<List<String>>
@@ -1382,6 +1420,8 @@ reject Box<Rec<RecImpl>>
 reject Box<Rec>
 reject Box<RecImpl>
 reject Box<Runnable>
+reject Box<SelfItemBound.Item<Integer>>
+reject Box<SelfItemBound.Item<String>>
 reject Box<Set<Integer>>
 reject Box<Set>
 reject Box<StrList>
@@ -1447,6 +1487,7 @@ reject CapBound<? extends Open>
 reject CapBound<? extends RawList>
 reject CapBound<? extends RecImpl>
 accept CapBound<? extends Runnable>
+reject CapBound<? extends SelfItemBound.Item<?>>
 accept CapBound<? extends Serializable>
 reject CapBound<? extends String>
 reject CapBound<? extends Sub>
@@ -1522,6 +1563,8 @@ reject CapBound<List<Object>>
 reject CapBound<List<Object[]>>
 reject CapBound<List<Object[][]>>
 reject CapBound<List<Runnable[]>>
+reject CapBound<List<SelfItemBound.Item<?>>>
+reject CapBound<List<SelfItemBound.Item<String>>>
 reject CapBound<List<StrList[]>>
 reject CapBound<List<StrList[][]>>
 reject CapBound<List<String>>
@@ -1556,6 +1599,8 @@ reject CapBound<Rec<RecImpl>>
 reject CapBound<Rec>
 reject CapBound<RecImpl>
 reject CapBound<Runnable>
+reject CapBound<SelfItemBound.Item<Integer>>
+reject CapBound<SelfItemBound.Item<String>>
 reject CapBound<Set<Integer>>
 reject CapBound<Set>
 reject CapBound<StrList>
@@ -1836,6 +1881,7 @@ accept ClassListBound<? extends Open>
 accept ClassListBound<? extends RawList>
 accept ClassListBound<? extends RecImpl>
 accept ClassListBound<? extends Runnable>
+accept ClassListBound<? extends SelfItemBound.Item<?>>
 accept ClassListBound<? extends Serializable>
 reject ClassListBound<? extends String>
 accept ClassListBound<? extends Sub>
@@ -1911,6 +1957,8 @@ reject ClassListBound<List<Object>>
 reject ClassListBound<List<Object[]>>
 reject ClassListBound<List<Object[][]>>
 reject ClassListBound<List<Runnable[]>>
+reject ClassListBound<List<SelfItemBound.Item<?>>>
+reject ClassListBound<List<SelfItemBound.Item<String>>>
 reject ClassListBound<List<StrList[]>>
 reject ClassListBound<List<StrList[][]>>
 reject ClassListBound<List<String>>
@@ -1945,6 +1993,8 @@ reject ClassListBound<Rec<RecImpl>>
 reject ClassListBound<Rec>
 reject ClassListBound<RecImpl>
 reject ClassListBound<Runnable>
+reject ClassListBound<SelfItemBound.Item<Integer>>
+reject ClassListBound<SelfItemBound.Item<String>>
 reject ClassListBound<Set<Integer>>
 reject ClassListBound<Set>
 reject ClassListBound<StrList>
@@ -2010,6 +2060,7 @@ accept CloneableBound<? extends Open>
 accept CloneableBound<? extends RawList>
 accept CloneableBound<? extends RecImpl>
 accept CloneableBound<? extends Runnable>
+accept CloneableBound<? extends SelfItemBound.Item<?>>
 accept CloneableBound<? extends Serializable>
 reject CloneableBound<? extends String>
 accept CloneableBound<? extends Sub>
@@ -2085,6 +2136,8 @@ reject CloneableBound<List<Object>>
 reject CloneableBound<List<Object[]>>
 reject CloneableBound<List<Object[][]>>
 reject CloneableBound<List<Runnable[]>>
+reject CloneableBound<List<SelfItemBound.Item<?>>>
+reject CloneableBound<List<SelfItemBound.Item<String>>>
 reject CloneableBound<List<StrList[]>>
 reject CloneableBound<List<StrList[][]>>
 reject CloneableBound<List<String>>
@@ -2119,6 +2172,8 @@ reject CloneableBound<Rec<RecImpl>>
 reject CloneableBound<Rec>
 reject CloneableBound<RecImpl>
 reject CloneableBound<Runnable>
+reject CloneableBound<SelfItemBound.Item<Integer>>
+reject CloneableBound<SelfItemBound.Item<String>>
 reject CloneableBound<Set<Integer>>
 reject CloneableBound<Set>
 accept CloneableBound<StrList>
@@ -2184,6 +2239,7 @@ accept ComparableListBound<? extends Open>
 accept ComparableListBound<? extends RawList>
 accept ComparableListBound<? extends RecImpl>
 accept ComparableListBound<? extends Runnable>
+accept ComparableListBound<? extends SelfItemBound.Item<?>>
 accept ComparableListBound<? extends Serializable>
 reject ComparableListBound<? extends String>
 accept ComparableListBound<? extends Sub>
@@ -2259,6 +2315,8 @@ reject ComparableListBound<List<Object>>
 reject ComparableListBound<List<Object[]>>
 reject ComparableListBound<List<Object[][]>>
 reject ComparableListBound<List<Runnable[]>>
+reject ComparableListBound<List<SelfItemBound.Item<?>>>
+reject ComparableListBound<List<SelfItemBound.Item<String>>>
 reject ComparableListBound<List<StrList[]>>
 reject ComparableListBound<List<StrList[][]>>
 accept ComparableListBound<List<String>>
@@ -2293,6 +2351,8 @@ reject ComparableListBound<Rec<RecImpl>>
 reject ComparableListBound<Rec>
 reject ComparableListBound<RecImpl>
 reject ComparableListBound<Runnable>
+reject ComparableListBound<SelfItemBound.Item<Integer>>
+reject ComparableListBound<SelfItemBound.Item<String>>
 reject ComparableListBound<Set<Integer>>
 reject ComparableListBound<Set>
 accept ComparableListBound<StrList>
@@ -2358,6 +2418,7 @@ accept EnumComparableListBound<? extends Open>
 accept EnumComparableListBound<? extends RawList>
 accept EnumComparableListBound<? extends RecImpl>
 accept EnumComparableListBound<? extends Runnable>
+accept EnumComparableListBound<? extends SelfItemBound.Item<?>>
 accept EnumComparableListBound<? extends Serializable>
 reject EnumComparableListBound<? extends String>
 accept EnumComparableListBound<? extends Sub>
@@ -2433,6 +2494,8 @@ reject EnumComparableListBound<List<Object>>
 reject EnumComparableListBound<List<Object[]>>
 reject EnumComparableListBound<List<Object[][]>>
 reject EnumComparableListBound<List<Runnable[]>>
+reject EnumComparableListBound<List<SelfItemBound.Item<?>>>
+reject EnumComparableListBound<List<SelfItemBound.Item<String>>>
 reject EnumComparableListBound<List<StrList[]>>
 reject EnumComparableListBound<List<StrList[][]>>
 reject EnumComparableListBound<List<String>>
@@ -2467,6 +2530,8 @@ reject EnumComparableListBound<Rec<RecImpl>>
 reject EnumComparableListBound<Rec>
 reject EnumComparableListBound<RecImpl>
 reject EnumComparableListBound<Runnable>
+reject EnumComparableListBound<SelfItemBound.Item<Integer>>
+reject EnumComparableListBound<SelfItemBound.Item<String>>
 reject EnumComparableListBound<Set<Integer>>
 reject EnumComparableListBound<Set>
 reject EnumComparableListBound<StrList>
@@ -2585,6 +2650,8 @@ reject EnumMap<? extends RecImpl, ?>
 reject EnumMap<? extends RecImpl, String>
 accept EnumMap<? extends Runnable, ?>
 accept EnumMap<? extends Runnable, String>
+reject EnumMap<? extends SelfItemBound.Item<?>, ?>
+reject EnumMap<? extends SelfItemBound.Item<?>, String>
 accept EnumMap<? extends Serializable, ?>
 accept EnumMap<? extends Serializable, String>
 reject EnumMap<? extends String, ?>
@@ -2737,6 +2804,10 @@ reject EnumMap<List<Object[][]>, ?>
 reject EnumMap<List<Object[][]>, String>
 reject EnumMap<List<Runnable[]>, ?>
 reject EnumMap<List<Runnable[]>, String>
+reject EnumMap<List<SelfItemBound.Item<?>>, ?>
+reject EnumMap<List<SelfItemBound.Item<?>>, String>
+reject EnumMap<List<SelfItemBound.Item<String>>, ?>
+reject EnumMap<List<SelfItemBound.Item<String>>, String>
 reject EnumMap<List<StrList[]>, ?>
 reject EnumMap<List<StrList[]>, String>
 reject EnumMap<List<StrList[][]>, ?>
@@ -2803,6 +2874,10 @@ reject EnumMap<RecImpl, ?>
 reject EnumMap<RecImpl, String>
 reject EnumMap<Runnable, ?>
 reject EnumMap<Runnable, String>
+reject EnumMap<SelfItemBound.Item<Integer>, ?>
+reject EnumMap<SelfItemBound.Item<Integer>, String>
+reject EnumMap<SelfItemBound.Item<String>, ?>
+reject EnumMap<SelfItemBound.Item<String>, String>
 reject EnumMap<Set, ?>
 reject EnumMap<Set, String>
 reject EnumMap<Set<Integer>, ?>
@@ -2880,6 +2955,7 @@ reject EnumSet<? extends Open>
 reject EnumSet<? extends RawList>
 reject EnumSet<? extends RecImpl>
 accept EnumSet<? extends Runnable>
+reject EnumSet<? extends SelfItemBound.Item<?>>
 accept EnumSet<? extends Serializable>
 reject EnumSet<? extends String>
 reject EnumSet<? extends Sub>
@@ -2955,6 +3031,8 @@ reject EnumSet<List<Object>>
 reject EnumSet<List<Object[]>>
 reject EnumSet<List<Object[][]>>
 reject EnumSet<List<Runnable[]>>
+reject EnumSet<List<SelfItemBound.Item<?>>>
+reject EnumSet<List<SelfItemBound.Item<String>>>
 reject EnumSet<List<StrList[]>>
 reject EnumSet<List<StrList[][]>>
 reject EnumSet<List<String>>
@@ -2989,6 +3067,8 @@ reject EnumSet<Rec<RecImpl>>
 reject EnumSet<Rec>
 reject EnumSet<RecImpl>
 reject EnumSet<Runnable>
+reject EnumSet<SelfItemBound.Item<Integer>>
+reject EnumSet<SelfItemBound.Item<String>>
 reject EnumSet<Set<Integer>>
 reject EnumSet<Set>
 reject EnumSet<StrList>
@@ -3378,6 +3458,7 @@ accept ExtendsNumberListBound<? extends Open>
 accept ExtendsNumberListBound<? extends RawList>
 accept ExtendsNumberListBound<? extends RecImpl>
 accept ExtendsNumberListBound<? extends Runnable>
+accept ExtendsNumberListBound<? extends SelfItemBound.Item<?>>
 accept ExtendsNumberListBound<? extends Serializable>
 reject ExtendsNumberListBound<? extends String>
 accept ExtendsNumberListBound<? extends Sub>
@@ -3453,6 +3534,8 @@ reject ExtendsNumberListBound<List<Object>>
 reject ExtendsNumberListBound<List<Object[]>>
 reject ExtendsNumberListBound<List<Object[][]>>
 reject ExtendsNumberListBound<List<Runnable[]>>
+reject ExtendsNumberListBound<List<SelfItemBound.Item<?>>>
+reject ExtendsNumberListBound<List<SelfItemBound.Item<String>>>
 reject ExtendsNumberListBound<List<StrList[]>>
 reject ExtendsNumberListBound<List<StrList[][]>>
 reject ExtendsNumberListBound<List<String>>
@@ -3487,6 +3570,8 @@ reject ExtendsNumberListBound<Rec<RecImpl>>
 reject ExtendsNumberListBound<Rec>
 reject ExtendsNumberListBound<RecImpl>
 reject ExtendsNumberListBound<Runnable>
+reject ExtendsNumberListBound<SelfItemBound.Item<Integer>>
+reject ExtendsNumberListBound<SelfItemBound.Item<String>>
 reject ExtendsNumberListBound<Set<Integer>>
 reject ExtendsNumberListBound<Set>
 reject ExtendsNumberListBound<StrList>
@@ -3552,6 +3637,7 @@ reject FinBound<? extends Open>
 reject FinBound<? extends RawList>
 reject FinBound<? extends RecImpl>
 reject FinBound<? extends Runnable>
+reject FinBound<? extends SelfItemBound.Item<?>>
 reject FinBound<? extends Serializable>
 reject FinBound<? extends String>
 reject FinBound<? extends Sub>
@@ -3627,6 +3713,8 @@ reject FinBound<List<Object>>
 reject FinBound<List<Object[]>>
 reject FinBound<List<Object[][]>>
 reject FinBound<List<Runnable[]>>
+reject FinBound<List<SelfItemBound.Item<?>>>
+reject FinBound<List<SelfItemBound.Item<String>>>
 reject FinBound<List<StrList[]>>
 reject FinBound<List<StrList[][]>>
 reject FinBound<List<String>>
@@ -3661,6 +3749,8 @@ reject FinBound<Rec<RecImpl>>
 reject FinBound<Rec>
 reject FinBound<RecImpl>
 reject FinBound<Runnable>
+reject FinBound<SelfItemBound.Item<Integer>>
+reject FinBound<SelfItemBound.Item<String>>
 reject FinBound<Set<Integer>>
 reject FinBound<Set>
 reject FinBound<StrList>
@@ -3726,6 +3816,7 @@ accept Foo<? extends Open>
 accept Foo<? extends RawList>
 accept Foo<? extends RecImpl>
 accept Foo<? extends Runnable>
+accept Foo<? extends SelfItemBound.Item<?>>
 accept Foo<? extends Serializable>
 accept Foo<? extends String>
 accept Foo<? extends Sub>
@@ -3801,6 +3892,8 @@ accept Foo<List<Object>>
 accept Foo<List<Object[]>>
 accept Foo<List<Object[][]>>
 accept Foo<List<Runnable[]>>
+accept Foo<List<SelfItemBound.Item<?>>>
+accept Foo<List<SelfItemBound.Item<String>>>
 accept Foo<List<StrList[]>>
 accept Foo<List<StrList[][]>>
 accept Foo<List<String>>
@@ -3835,6 +3928,8 @@ accept Foo<Rec<RecImpl>>
 accept Foo<Rec>
 accept Foo<RecImpl>
 accept Foo<Runnable>
+accept Foo<SelfItemBound.Item<Integer>>
+accept Foo<SelfItemBound.Item<String>>
 accept Foo<Set<Integer>>
 accept Foo<Set>
 accept Foo<StrList>
@@ -3900,6 +3995,7 @@ accept GenericArrayBound<? extends Open>
 accept GenericArrayBound<? extends RawList>
 accept GenericArrayBound<? extends RecImpl>
 accept GenericArrayBound<? extends Runnable>
+accept GenericArrayBound<? extends SelfItemBound.Item<?>>
 accept GenericArrayBound<? extends Serializable>
 reject GenericArrayBound<? extends String>
 accept GenericArrayBound<? extends Sub>
@@ -3975,6 +4071,8 @@ reject GenericArrayBound<List<Object>>
 reject GenericArrayBound<List<Object[]>>
 reject GenericArrayBound<List<Object[][]>>
 reject GenericArrayBound<List<Runnable[]>>
+reject GenericArrayBound<List<SelfItemBound.Item<?>>>
+reject GenericArrayBound<List<SelfItemBound.Item<String>>>
 accept GenericArrayBound<List<StrList[]>>
 reject GenericArrayBound<List<StrList[][]>>
 reject GenericArrayBound<List<String>>
@@ -4009,6 +4107,8 @@ reject GenericArrayBound<Rec<RecImpl>>
 reject GenericArrayBound<Rec>
 reject GenericArrayBound<RecImpl>
 reject GenericArrayBound<Runnable>
+reject GenericArrayBound<SelfItemBound.Item<Integer>>
+reject GenericArrayBound<SelfItemBound.Item<String>>
 reject GenericArrayBound<Set<Integer>>
 reject GenericArrayBound<Set>
 reject GenericArrayBound<StrList>
@@ -4074,6 +4174,7 @@ accept Ifc<? extends Open>
 accept Ifc<? extends RawList>
 accept Ifc<? extends RecImpl>
 accept Ifc<? extends Runnable>
+accept Ifc<? extends SelfItemBound.Item<?>>
 accept Ifc<? extends Serializable>
 reject Ifc<? extends String>
 accept Ifc<? extends Sub>
@@ -4149,6 +4250,8 @@ reject Ifc<List<Object>>
 reject Ifc<List<Object[]>>
 reject Ifc<List<Object[][]>>
 reject Ifc<List<Runnable[]>>
+reject Ifc<List<SelfItemBound.Item<?>>>
+reject Ifc<List<SelfItemBound.Item<String>>>
 reject Ifc<List<StrList[]>>
 reject Ifc<List<StrList[][]>>
 reject Ifc<List<String>>
@@ -4183,6 +4286,8 @@ reject Ifc<Rec<RecImpl>>
 reject Ifc<Rec>
 reject Ifc<RecImpl>
 accept Ifc<Runnable>
+reject Ifc<SelfItemBound.Item<Integer>>
+reject Ifc<SelfItemBound.Item<String>>
 reject Ifc<Set<Integer>>
 reject Ifc<Set>
 reject Ifc<StrList>
@@ -4248,6 +4353,7 @@ reject InnerBound<? extends Open>
 reject InnerBound<? extends RawList>
 reject InnerBound<? extends RecImpl>
 accept InnerBound<? extends Runnable>
+reject InnerBound<? extends SelfItemBound.Item<?>>
 accept InnerBound<? extends Serializable>
 reject InnerBound<? extends String>
 reject InnerBound<? extends Sub>
@@ -4323,6 +4429,8 @@ reject InnerBound<List<Object>>
 reject InnerBound<List<Object[]>>
 reject InnerBound<List<Object[][]>>
 reject InnerBound<List<Runnable[]>>
+reject InnerBound<List<SelfItemBound.Item<?>>>
+reject InnerBound<List<SelfItemBound.Item<String>>>
 reject InnerBound<List<StrList[]>>
 reject InnerBound<List<StrList[][]>>
 reject InnerBound<List<String>>
@@ -4357,6 +4465,8 @@ reject InnerBound<Rec<RecImpl>>
 reject InnerBound<Rec>
 reject InnerBound<RecImpl>
 reject InnerBound<Runnable>
+reject InnerBound<SelfItemBound.Item<Integer>>
+reject InnerBound<SelfItemBound.Item<String>>
 reject InnerBound<Set<Integer>>
 reject InnerBound<Set>
 reject InnerBound<StrList>
@@ -4369,6 +4479,185 @@ reject InnerBound<Thread.State>
 reject InnerBound<Thread>
 reject InnerBound<TimeUnit>
 reject InnerBound<int[]>
+reject ItemBound<? extends ArrayList<String>>
+reject ItemBound<? extends Box<?>>
+accept ItemBound<? extends CharSequence>
+accept ItemBound<? extends Cloneable>
+accept ItemBound<? extends Collection<? extends Number>>
+accept ItemBound<? extends Collection<String>>
+accept ItemBound<? extends Comparable<?>>
+accept ItemBound<? extends Comparable<Integer>>
+accept ItemBound<? extends Comparable<String>>
+reject ItemBound<? extends Enum<?>>
+reject ItemBound<? extends Fin>
+reject ItemBound<? extends Foo<?>>
+reject ItemBound<? extends Holder<Integer>.Inner>
+reject ItemBound<? extends Holder<String>.Inner>
+reject ItemBound<? extends Integer>
+accept ItemBound<? extends Iterable<String>>
+accept ItemBound<? extends List<? extends Cloneable>>
+accept ItemBound<? extends List<? extends Integer>>
+accept ItemBound<? extends List<? extends Integer[]>>
+accept ItemBound<? extends List<? extends Object>>
+accept ItemBound<? extends List<? extends Runnable>>
+accept ItemBound<? extends List<? extends Runnable[]>>
+accept ItemBound<? extends List<? extends String>>
+accept ItemBound<? extends List<? extends int[]>>
+accept ItemBound<? extends List<? extends long[]>>
+accept ItemBound<? extends List<? super Integer>>
+accept ItemBound<? extends List<? super Integer[]>>
+accept ItemBound<? extends List<? super Number>>
+accept ItemBound<? extends List<? super Object[]>>
+accept ItemBound<? extends List<? super String>>
+accept ItemBound<? extends List<?>>
+accept ItemBound<? extends List<Cloneable>>
+accept ItemBound<? extends List<Integer>>
+accept ItemBound<? extends List<Integer[]>>
+accept ItemBound<? extends List<List<Integer>>>
+accept ItemBound<? extends List<List<String>[]>>
+accept ItemBound<? extends List<Object[]>>
+accept ItemBound<? extends List<Runnable[]>>
+accept ItemBound<? extends List<Runnable[][]>>
+accept ItemBound<? extends List<Serializable[]>>
+accept ItemBound<? extends List<StrList[]>>
+accept ItemBound<? extends List<String>>
+accept ItemBound<? extends List<int[]>>
+accept ItemBound<? extends List<int[][]>>
+accept ItemBound<? extends Map<Integer, Integer>>
+accept ItemBound<? extends Map<String, ?>>
+reject ItemBound<? extends Num<?>>
+reject ItemBound<? extends Number>
+reject ItemBound<? extends Number[]>
+reject ItemBound<? extends Open>
+reject ItemBound<? extends RawList>
+reject ItemBound<? extends RecImpl>
+accept ItemBound<? extends Runnable>
+accept ItemBound<? extends SelfItemBound.Item<?>>
+accept ItemBound<? extends Serializable>
+reject ItemBound<? extends String>
+reject ItemBound<? extends Sub>
+reject ItemBound<? extends Thread>
+reject ItemBound<? super ArrayList<Integer>>
+reject ItemBound<? super ArrayList<String>>
+reject ItemBound<? super Integer>
+reject ItemBound<? super List<? extends Number>>
+reject ItemBound<? super Number>
+reject ItemBound<? super RawList>
+reject ItemBound<? super RecImpl>
+reject ItemBound<? super String>
+reject ItemBound<? super Sub>
+reject ItemBound<? super TimeUnit>
+accept ItemBound<?>
+reject ItemBound<ArrayList<Integer>>
+reject ItemBound<ArrayList<String>>
+reject ItemBound<ArrayList>
+reject ItemBound<Base<Sub>>
+reject ItemBound<Base>
+reject ItemBound<Box<?>>
+reject ItemBound<Box<Integer>>
+reject ItemBound<Box>
+reject ItemBound<Cloneable>
+reject ItemBound<Collection<Integer>>
+reject ItemBound<Collection>
+reject ItemBound<Comparable<Integer>>
+reject ItemBound<Comparable<Number>>
+reject ItemBound<Comparable<Object>>
+reject ItemBound<Comparable<String>>
+reject ItemBound<Comparable>
+reject ItemBound<Date>
+reject ItemBound<Enum<?>>
+reject ItemBound<Enum>
+reject ItemBound<Fin>
+reject ItemBound<Foo<?>>
+reject ItemBound<Foo<String>>
+reject ItemBound<Foo>
+reject ItemBound<HashMap<Number, ? extends Integer>>
+reject ItemBound<HashMap<Number,Integer>>
+reject ItemBound<HashMap<String, ?>>
+reject ItemBound<HashMap>
+reject ItemBound<Holder<Integer>.Inner>
+reject ItemBound<Holder<String>.Inner>
+reject ItemBound<IntStream>
+reject ItemBound<Integer>
+reject ItemBound<Integer[]>
+reject ItemBound<List<? extends Enum<TimeUnit>>>
+reject ItemBound<List<? extends Integer>>
+reject ItemBound<List<? extends Number>>
+reject ItemBound<List<? extends Runnable>>
+reject ItemBound<List<? extends String>>
+reject ItemBound<List<? super Integer>>
+reject ItemBound<List<? super Long>>
+reject ItemBound<List<? super Number>>
+reject ItemBound<List<? super Object>>
+reject ItemBound<List<? super String>>
+reject ItemBound<List<?>>
+reject ItemBound<List<ArrayList<Integer>>>
+reject ItemBound<List<ArrayList<String>[]>>
+reject ItemBound<List<Class<? extends Number>>>
+reject ItemBound<List<Class<Integer>>>
+reject ItemBound<List<Integer>>
+reject ItemBound<List<Integer[]>>
+reject ItemBound<List<Integer[][]>>
+reject ItemBound<List<List<Integer>>>
+reject ItemBound<List<List<List<Integer>>>>
+reject ItemBound<List<List<String>>>
+reject ItemBound<List<List<String>[]>>
+reject ItemBound<List<List>>
+reject ItemBound<List<Number>>
+reject ItemBound<List<Object>>
+reject ItemBound<List<Object[]>>
+reject ItemBound<List<Object[][]>>
+reject ItemBound<List<Runnable[]>>
+reject ItemBound<List<SelfItemBound.Item<?>>>
+reject ItemBound<List<SelfItemBound.Item<String>>>
+reject ItemBound<List<StrList[]>>
+reject ItemBound<List<StrList[][]>>
+reject ItemBound<List<String>>
+reject ItemBound<List<String[]>>
+reject ItemBound<List<Sub[]>>
+reject ItemBound<List<Thread>>
+reject ItemBound<List<TimeUnit>>
+reject ItemBound<List<int[]>>
+reject ItemBound<List<int[][]>>
+reject ItemBound<List<long[]>>
+reject ItemBound<List>
+reject ItemBound<Map<Integer, ?>>
+reject ItemBound<Map<Integer,Integer>>
+reject ItemBound<Map<Number,Number>>
+reject ItemBound<Map<Object, Integer>>
+reject ItemBound<Map<Object,List<Integer>>>
+reject ItemBound<Map<String,ArrayList<Integer>>>
+reject ItemBound<Map<String,List<Integer>>>
+reject ItemBound<Map<String,List<String>>>
+reject ItemBound<Map>
+reject ItemBound<Num<? extends Integer>>
+reject ItemBound<Num<? super Integer>>
+reject ItemBound<Num<?>>
+reject ItemBound<Num<Integer>>
+reject ItemBound<Number>
+reject ItemBound<Number[]>
+reject ItemBound<Object>
+reject ItemBound<Object[]>
+reject ItemBound<Open>
+reject ItemBound<RawList>
+reject ItemBound<Rec<RecImpl>>
+reject ItemBound<Rec>
+reject ItemBound<RecImpl>
+reject ItemBound<Runnable>
+accept ItemBound<SelfItemBound.Item<Integer>>
+reject ItemBound<SelfItemBound.Item<String>>
+reject ItemBound<Set<Integer>>
+reject ItemBound<Set>
+reject ItemBound<StrList>
+reject ItemBound<Stream<String>>
+reject ItemBound<Stream>
+reject ItemBound<String>
+reject ItemBound<Sub>
+reject ItemBound<SubSub>
+reject ItemBound<Thread.State>
+reject ItemBound<Thread>
+reject ItemBound<TimeUnit>
+reject ItemBound<int[]>
 accept LS<? extends ArrayList<String>>
 accept LS<? extends Box<?>>
 accept LS<? extends CharSequence>
@@ -4422,6 +4711,7 @@ accept LS<? extends Open>
 accept LS<? extends RawList>
 accept LS<? extends RecImpl>
 accept LS<? extends Runnable>
+accept LS<? extends SelfItemBound.Item<?>>
 accept LS<? extends Serializable>
 reject LS<? extends String>
 accept LS<? extends Sub>
@@ -4497,6 +4787,8 @@ reject LS<List<Object>>
 reject LS<List<Object[]>>
 reject LS<List<Object[][]>>
 reject LS<List<Runnable[]>>
+reject LS<List<SelfItemBound.Item<?>>>
+reject LS<List<SelfItemBound.Item<String>>>
 reject LS<List<StrList[]>>
 reject LS<List<StrList[][]>>
 accept LS<List<String>>
@@ -4531,6 +4823,8 @@ reject LS<Rec<RecImpl>>
 reject LS<Rec>
 reject LS<RecImpl>
 reject LS<Runnable>
+reject LS<SelfItemBound.Item<Integer>>
+reject LS<SelfItemBound.Item<String>>
 reject LS<Set<Integer>>
 reject LS<Set>
 accept LS<StrList>
@@ -4920,6 +5214,7 @@ accept MapBound<? extends Open>
 accept MapBound<? extends RawList>
 accept MapBound<? extends RecImpl>
 accept MapBound<? extends Runnable>
+accept MapBound<? extends SelfItemBound.Item<?>>
 accept MapBound<? extends Serializable>
 reject MapBound<? extends String>
 accept MapBound<? extends Sub>
@@ -4995,6 +5290,8 @@ reject MapBound<List<Object>>
 reject MapBound<List<Object[]>>
 reject MapBound<List<Object[][]>>
 reject MapBound<List<Runnable[]>>
+reject MapBound<List<SelfItemBound.Item<?>>>
+reject MapBound<List<SelfItemBound.Item<String>>>
 reject MapBound<List<StrList[]>>
 reject MapBound<List<StrList[][]>>
 reject MapBound<List<String>>
@@ -5029,6 +5326,8 @@ reject MapBound<Rec<RecImpl>>
 reject MapBound<Rec>
 reject MapBound<RecImpl>
 reject MapBound<Runnable>
+reject MapBound<SelfItemBound.Item<Integer>>
+reject MapBound<SelfItemBound.Item<String>>
 reject MapBound<Set<Integer>>
 reject MapBound<Set>
 reject MapBound<StrList>
@@ -5418,6 +5717,7 @@ reject Multi<? extends Open>
 reject Multi<? extends RawList>
 reject Multi<? extends RecImpl>
 accept Multi<? extends Runnable>
+reject Multi<? extends SelfItemBound.Item<?>>
 accept Multi<? extends Serializable>
 reject Multi<? extends String>
 reject Multi<? extends Sub>
@@ -5493,6 +5793,8 @@ reject Multi<List<Object>>
 reject Multi<List<Object[]>>
 reject Multi<List<Object[][]>>
 reject Multi<List<Runnable[]>>
+reject Multi<List<SelfItemBound.Item<?>>>
+reject Multi<List<SelfItemBound.Item<String>>>
 reject Multi<List<StrList[]>>
 reject Multi<List<StrList[][]>>
 reject Multi<List<String>>
@@ -5527,6 +5829,8 @@ reject Multi<Rec<RecImpl>>
 reject Multi<Rec>
 reject Multi<RecImpl>
 reject Multi<Runnable>
+reject Multi<SelfItemBound.Item<Integer>>
+reject Multi<SelfItemBound.Item<String>>
 reject Multi<Set<Integer>>
 reject Multi<Set>
 reject Multi<StrList>
@@ -5592,6 +5896,7 @@ accept NBox<? extends Open>
 accept NBox<? extends RawList>
 accept NBox<? extends RecImpl>
 accept NBox<? extends Runnable>
+accept NBox<? extends SelfItemBound.Item<?>>
 accept NBox<? extends Serializable>
 accept NBox<? extends String>
 accept NBox<? extends Sub>
@@ -5667,6 +5972,8 @@ reject NBox<List<Object>>
 reject NBox<List<Object[]>>
 reject NBox<List<Object[][]>>
 reject NBox<List<Runnable[]>>
+reject NBox<List<SelfItemBound.Item<?>>>
+reject NBox<List<SelfItemBound.Item<String>>>
 reject NBox<List<StrList[]>>
 reject NBox<List<StrList[][]>>
 reject NBox<List<String>>
@@ -5701,6 +6008,8 @@ reject NBox<Rec<RecImpl>>
 reject NBox<Rec>
 accept NBox<RecImpl>
 reject NBox<Runnable>
+reject NBox<SelfItemBound.Item<Integer>>
+reject NBox<SelfItemBound.Item<String>>
 reject NBox<Set<Integer>>
 reject NBox<Set>
 reject NBox<StrList>
@@ -5766,6 +6075,7 @@ accept NestedArrayBound<? extends Open>
 accept NestedArrayBound<? extends RawList>
 accept NestedArrayBound<? extends RecImpl>
 accept NestedArrayBound<? extends Runnable>
+accept NestedArrayBound<? extends SelfItemBound.Item<?>>
 accept NestedArrayBound<? extends Serializable>
 reject NestedArrayBound<? extends String>
 accept NestedArrayBound<? extends Sub>
@@ -5841,6 +6151,8 @@ reject NestedArrayBound<List<Object>>
 reject NestedArrayBound<List<Object[]>>
 reject NestedArrayBound<List<Object[][]>>
 reject NestedArrayBound<List<Runnable[]>>
+reject NestedArrayBound<List<SelfItemBound.Item<?>>>
+reject NestedArrayBound<List<SelfItemBound.Item<String>>>
 reject NestedArrayBound<List<StrList[]>>
 reject NestedArrayBound<List<StrList[][]>>
 reject NestedArrayBound<List<String>>
@@ -5875,6 +6187,8 @@ reject NestedArrayBound<Rec<RecImpl>>
 reject NestedArrayBound<Rec>
 reject NestedArrayBound<RecImpl>
 reject NestedArrayBound<Runnable>
+reject NestedArrayBound<SelfItemBound.Item<Integer>>
+reject NestedArrayBound<SelfItemBound.Item<String>>
 reject NestedArrayBound<Set<Integer>>
 reject NestedArrayBound<Set>
 reject NestedArrayBound<StrList>
@@ -5940,6 +6254,7 @@ accept Node<? extends Open>
 accept Node<? extends RawList>
 accept Node<? extends RecImpl>
 accept Node<? extends Runnable>
+accept Node<? extends SelfItemBound.Item<?>>
 accept Node<? extends Serializable>
 accept Node<? extends String>
 accept Node<? extends Sub>
@@ -6015,6 +6330,8 @@ reject Node<List<Object>>
 reject Node<List<Object[]>>
 reject Node<List<Object[][]>>
 reject Node<List<Runnable[]>>
+reject Node<List<SelfItemBound.Item<?>>>
+reject Node<List<SelfItemBound.Item<String>>>
 reject Node<List<StrList[]>>
 reject Node<List<StrList[][]>>
 reject Node<List<String>>
@@ -6049,6 +6366,8 @@ reject Node<Rec<RecImpl>>
 reject Node<Rec>
 accept Node<RecImpl>
 reject Node<Runnable>
+reject Node<SelfItemBound.Item<Integer>>
+reject Node<SelfItemBound.Item<String>>
 reject Node<Set<Integer>>
 reject Node<Set>
 reject Node<StrList>
@@ -6114,6 +6433,7 @@ reject Num<? extends Open>
 reject Num<? extends RawList>
 reject Num<? extends RecImpl>
 accept Num<? extends Runnable>
+reject Num<? extends SelfItemBound.Item<?>>
 accept Num<? extends Serializable>
 reject Num<? extends String>
 reject Num<? extends Sub>
@@ -6189,6 +6509,8 @@ reject Num<List<Object>>
 reject Num<List<Object[]>>
 reject Num<List<Object[][]>>
 reject Num<List<Runnable[]>>
+reject Num<List<SelfItemBound.Item<?>>>
+reject Num<List<SelfItemBound.Item<String>>>
 reject Num<List<StrList[]>>
 reject Num<List<StrList[][]>>
 reject Num<List<String>>
@@ -6223,6 +6545,8 @@ reject Num<Rec<RecImpl>>
 reject Num<Rec>
 reject Num<RecImpl>
 reject Num<Runnable>
+reject Num<SelfItemBound.Item<Integer>>
+reject Num<SelfItemBound.Item<String>>
 reject Num<Set<Integer>>
 reject Num<Set>
 reject Num<StrList>
@@ -6288,6 +6612,7 @@ accept NumberListListBound<? extends Open>
 accept NumberListListBound<? extends RawList>
 accept NumberListListBound<? extends RecImpl>
 accept NumberListListBound<? extends Runnable>
+accept NumberListListBound<? extends SelfItemBound.Item<?>>
 accept NumberListListBound<? extends Serializable>
 reject NumberListListBound<? extends String>
 accept NumberListListBound<? extends Sub>
@@ -6363,6 +6688,8 @@ reject NumberListListBound<List<Object>>
 reject NumberListListBound<List<Object[]>>
 reject NumberListListBound<List<Object[][]>>
 reject NumberListListBound<List<Runnable[]>>
+reject NumberListListBound<List<SelfItemBound.Item<?>>>
+reject NumberListListBound<List<SelfItemBound.Item<String>>>
 reject NumberListListBound<List<StrList[]>>
 reject NumberListListBound<List<StrList[][]>>
 reject NumberListListBound<List<String>>
@@ -6397,6 +6724,8 @@ reject NumberListListBound<Rec<RecImpl>>
 reject NumberListListBound<Rec>
 reject NumberListListBound<RecImpl>
 reject NumberListListBound<Runnable>
+reject NumberListListBound<SelfItemBound.Item<Integer>>
+reject NumberListListBound<SelfItemBound.Item<String>>
 reject NumberListListBound<Set<Integer>>
 reject NumberListListBound<Set>
 reject NumberListListBound<StrList>
@@ -6462,6 +6791,7 @@ accept NumberListMapBound<? extends Open>
 accept NumberListMapBound<? extends RawList>
 accept NumberListMapBound<? extends RecImpl>
 accept NumberListMapBound<? extends Runnable>
+accept NumberListMapBound<? extends SelfItemBound.Item<?>>
 accept NumberListMapBound<? extends Serializable>
 reject NumberListMapBound<? extends String>
 accept NumberListMapBound<? extends Sub>
@@ -6537,6 +6867,8 @@ reject NumberListMapBound<List<Object>>
 reject NumberListMapBound<List<Object[]>>
 reject NumberListMapBound<List<Object[][]>>
 reject NumberListMapBound<List<Runnable[]>>
+reject NumberListMapBound<List<SelfItemBound.Item<?>>>
+reject NumberListMapBound<List<SelfItemBound.Item<String>>>
 reject NumberListMapBound<List<StrList[]>>
 reject NumberListMapBound<List<StrList[][]>>
 reject NumberListMapBound<List<String>>
@@ -6571,6 +6903,8 @@ reject NumberListMapBound<Rec<RecImpl>>
 reject NumberListMapBound<Rec>
 reject NumberListMapBound<RecImpl>
 reject NumberListMapBound<Runnable>
+reject NumberListMapBound<SelfItemBound.Item<Integer>>
+reject NumberListMapBound<SelfItemBound.Item<String>>
 reject NumberListMapBound<Set<Integer>>
 reject NumberListMapBound<Set>
 reject NumberListMapBound<StrList>
@@ -6636,6 +6970,7 @@ accept ObjectArrayBound<? extends Open>
 accept ObjectArrayBound<? extends RawList>
 accept ObjectArrayBound<? extends RecImpl>
 accept ObjectArrayBound<? extends Runnable>
+accept ObjectArrayBound<? extends SelfItemBound.Item<?>>
 accept ObjectArrayBound<? extends Serializable>
 reject ObjectArrayBound<? extends String>
 accept ObjectArrayBound<? extends Sub>
@@ -6711,6 +7046,8 @@ reject ObjectArrayBound<List<Object>>
 accept ObjectArrayBound<List<Object[]>>
 accept ObjectArrayBound<List<Object[][]>>
 accept ObjectArrayBound<List<Runnable[]>>
+reject ObjectArrayBound<List<SelfItemBound.Item<?>>>
+reject ObjectArrayBound<List<SelfItemBound.Item<String>>>
 accept ObjectArrayBound<List<StrList[]>>
 accept ObjectArrayBound<List<StrList[][]>>
 reject ObjectArrayBound<List<String>>
@@ -6745,6 +7082,8 @@ reject ObjectArrayBound<Rec<RecImpl>>
 reject ObjectArrayBound<Rec>
 reject ObjectArrayBound<RecImpl>
 reject ObjectArrayBound<Runnable>
+reject ObjectArrayBound<SelfItemBound.Item<Integer>>
+reject ObjectArrayBound<SelfItemBound.Item<String>>
 reject ObjectArrayBound<Set<Integer>>
 reject ObjectArrayBound<Set>
 reject ObjectArrayBound<StrList>
@@ -6810,6 +7149,7 @@ accept OpenBound<? extends Open>
 reject OpenBound<? extends RawList>
 reject OpenBound<? extends RecImpl>
 accept OpenBound<? extends Runnable>
+reject OpenBound<? extends SelfItemBound.Item<?>>
 accept OpenBound<? extends Serializable>
 reject OpenBound<? extends String>
 reject OpenBound<? extends Sub>
@@ -6885,6 +7225,8 @@ reject OpenBound<List<Object>>
 reject OpenBound<List<Object[]>>
 reject OpenBound<List<Object[][]>>
 reject OpenBound<List<Runnable[]>>
+reject OpenBound<List<SelfItemBound.Item<?>>>
+reject OpenBound<List<SelfItemBound.Item<String>>>
 reject OpenBound<List<StrList[]>>
 reject OpenBound<List<StrList[][]>>
 reject OpenBound<List<String>>
@@ -6919,6 +7261,8 @@ reject OpenBound<Rec<RecImpl>>
 reject OpenBound<Rec>
 reject OpenBound<RecImpl>
 reject OpenBound<Runnable>
+reject OpenBound<SelfItemBound.Item<Integer>>
+reject OpenBound<SelfItemBound.Item<String>>
 reject OpenBound<Set<Integer>>
 reject OpenBound<Set>
 reject OpenBound<StrList>
@@ -7632,6 +7976,7 @@ accept PrimitiveArrayBound<? extends Open>
 accept PrimitiveArrayBound<? extends RawList>
 accept PrimitiveArrayBound<? extends RecImpl>
 accept PrimitiveArrayBound<? extends Runnable>
+accept PrimitiveArrayBound<? extends SelfItemBound.Item<?>>
 accept PrimitiveArrayBound<? extends Serializable>
 reject PrimitiveArrayBound<? extends String>
 accept PrimitiveArrayBound<? extends Sub>
@@ -7707,6 +8052,8 @@ reject PrimitiveArrayBound<List<Object>>
 reject PrimitiveArrayBound<List<Object[]>>
 reject PrimitiveArrayBound<List<Object[][]>>
 reject PrimitiveArrayBound<List<Runnable[]>>
+reject PrimitiveArrayBound<List<SelfItemBound.Item<?>>>
+reject PrimitiveArrayBound<List<SelfItemBound.Item<String>>>
 reject PrimitiveArrayBound<List<StrList[]>>
 reject PrimitiveArrayBound<List<StrList[][]>>
 reject PrimitiveArrayBound<List<String>>
@@ -7741,6 +8088,8 @@ reject PrimitiveArrayBound<Rec<RecImpl>>
 reject PrimitiveArrayBound<Rec>
 reject PrimitiveArrayBound<RecImpl>
 reject PrimitiveArrayBound<Runnable>
+reject PrimitiveArrayBound<SelfItemBound.Item<Integer>>
+reject PrimitiveArrayBound<SelfItemBound.Item<String>>
 reject PrimitiveArrayBound<Set<Integer>>
 reject PrimitiveArrayBound<Set>
 reject PrimitiveArrayBound<StrList>
@@ -7806,6 +8155,7 @@ reject Rec<? extends Open>
 reject Rec<? extends RawList>
 accept Rec<? extends RecImpl>
 accept Rec<? extends Runnable>
+reject Rec<? extends SelfItemBound.Item<?>>
 accept Rec<? extends Serializable>
 reject Rec<? extends String>
 reject Rec<? extends Sub>
@@ -7881,6 +8231,8 @@ reject Rec<List<Object>>
 reject Rec<List<Object[]>>
 reject Rec<List<Object[][]>>
 reject Rec<List<Runnable[]>>
+reject Rec<List<SelfItemBound.Item<?>>>
+reject Rec<List<SelfItemBound.Item<String>>>
 reject Rec<List<StrList[]>>
 reject Rec<List<StrList[][]>>
 reject Rec<List<String>>
@@ -7915,6 +8267,8 @@ reject Rec<Rec<RecImpl>>
 reject Rec<Rec>
 accept Rec<RecImpl>
 reject Rec<Runnable>
+reject Rec<SelfItemBound.Item<Integer>>
+reject Rec<SelfItemBound.Item<String>>
 reject Rec<Set<Integer>>
 reject Rec<Set>
 reject Rec<StrList>
@@ -7980,6 +8334,7 @@ accept RunnableArrayListBound<? extends Open>
 accept RunnableArrayListBound<? extends RawList>
 accept RunnableArrayListBound<? extends RecImpl>
 accept RunnableArrayListBound<? extends Runnable>
+accept RunnableArrayListBound<? extends SelfItemBound.Item<?>>
 accept RunnableArrayListBound<? extends Serializable>
 reject RunnableArrayListBound<? extends String>
 accept RunnableArrayListBound<? extends Sub>
@@ -8055,6 +8410,8 @@ reject RunnableArrayListBound<List<Object>>
 reject RunnableArrayListBound<List<Object[]>>
 reject RunnableArrayListBound<List<Object[][]>>
 accept RunnableArrayListBound<List<Runnable[]>>
+reject RunnableArrayListBound<List<SelfItemBound.Item<?>>>
+reject RunnableArrayListBound<List<SelfItemBound.Item<String>>>
 reject RunnableArrayListBound<List<StrList[]>>
 reject RunnableArrayListBound<List<StrList[][]>>
 reject RunnableArrayListBound<List<String>>
@@ -8089,6 +8446,8 @@ reject RunnableArrayListBound<Rec<RecImpl>>
 reject RunnableArrayListBound<Rec>
 reject RunnableArrayListBound<RecImpl>
 reject RunnableArrayListBound<Runnable>
+reject RunnableArrayListBound<SelfItemBound.Item<Integer>>
+reject RunnableArrayListBound<SelfItemBound.Item<String>>
 reject RunnableArrayListBound<Set<Integer>>
 reject RunnableArrayListBound<Set>
 reject RunnableArrayListBound<StrList>
@@ -8154,6 +8513,7 @@ accept RunnableListBound<? extends Open>
 accept RunnableListBound<? extends RawList>
 accept RunnableListBound<? extends RecImpl>
 accept RunnableListBound<? extends Runnable>
+accept RunnableListBound<? extends SelfItemBound.Item<?>>
 accept RunnableListBound<? extends Serializable>
 reject RunnableListBound<? extends String>
 accept RunnableListBound<? extends Sub>
@@ -8229,6 +8589,8 @@ reject RunnableListBound<List<Object>>
 reject RunnableListBound<List<Object[]>>
 reject RunnableListBound<List<Object[][]>>
 reject RunnableListBound<List<Runnable[]>>
+reject RunnableListBound<List<SelfItemBound.Item<?>>>
+reject RunnableListBound<List<SelfItemBound.Item<String>>>
 reject RunnableListBound<List<StrList[]>>
 reject RunnableListBound<List<StrList[][]>>
 reject RunnableListBound<List<String>>
@@ -8263,6 +8625,8 @@ reject RunnableListBound<Rec<RecImpl>>
 reject RunnableListBound<Rec>
 reject RunnableListBound<RecImpl>
 reject RunnableListBound<Runnable>
+reject RunnableListBound<SelfItemBound.Item<Integer>>
+reject RunnableListBound<SelfItemBound.Item<String>>
 reject RunnableListBound<Set<Integer>>
 reject RunnableListBound<Set>
 reject RunnableListBound<StrList>
@@ -8275,6 +8639,185 @@ reject RunnableListBound<Thread.State>
 reject RunnableListBound<Thread>
 reject RunnableListBound<TimeUnit>
 reject RunnableListBound<int[]>
+reject SelfItemBound<? extends ArrayList<String>>
+accept SelfItemBound<? extends Box<?>>
+accept SelfItemBound<? extends CharSequence>
+accept SelfItemBound<? extends Cloneable>
+reject SelfItemBound<? extends Collection<? extends Number>>
+reject SelfItemBound<? extends Collection<String>>
+accept SelfItemBound<? extends Comparable<?>>
+accept SelfItemBound<? extends Comparable<Integer>>
+accept SelfItemBound<? extends Comparable<String>>
+accept SelfItemBound<? extends Enum<?>>
+reject SelfItemBound<? extends Fin>
+accept SelfItemBound<? extends Foo<?>>
+accept SelfItemBound<? extends Holder<Integer>.Inner>
+accept SelfItemBound<? extends Holder<String>.Inner>
+reject SelfItemBound<? extends Integer>
+reject SelfItemBound<? extends Iterable<String>>
+accept SelfItemBound<? extends List<? extends Cloneable>>
+reject SelfItemBound<? extends List<? extends Integer>>
+reject SelfItemBound<? extends List<? extends Integer[]>>
+accept SelfItemBound<? extends List<? extends Object>>
+accept SelfItemBound<? extends List<? extends Runnable>>
+reject SelfItemBound<? extends List<? extends Runnable[]>>
+reject SelfItemBound<? extends List<? extends String>>
+reject SelfItemBound<? extends List<? extends int[]>>
+reject SelfItemBound<? extends List<? extends long[]>>
+reject SelfItemBound<? extends List<? super Integer>>
+reject SelfItemBound<? extends List<? super Integer[]>>
+reject SelfItemBound<? extends List<? super Number>>
+reject SelfItemBound<? extends List<? super Object[]>>
+reject SelfItemBound<? extends List<? super String>>
+accept SelfItemBound<? extends List<?>>
+reject SelfItemBound<? extends List<Cloneable>>
+reject SelfItemBound<? extends List<Integer>>
+reject SelfItemBound<? extends List<Integer[]>>
+reject SelfItemBound<? extends List<List<Integer>>>
+reject SelfItemBound<? extends List<List<String>[]>>
+reject SelfItemBound<? extends List<Object[]>>
+reject SelfItemBound<? extends List<Runnable[]>>
+reject SelfItemBound<? extends List<Runnable[][]>>
+reject SelfItemBound<? extends List<Serializable[]>>
+reject SelfItemBound<? extends List<StrList[]>>
+reject SelfItemBound<? extends List<String>>
+reject SelfItemBound<? extends List<int[]>>
+reject SelfItemBound<? extends List<int[][]>>
+accept SelfItemBound<? extends Map<Integer, Integer>>
+accept SelfItemBound<? extends Map<String, ?>>
+accept SelfItemBound<? extends Num<?>>
+accept SelfItemBound<? extends Number>
+reject SelfItemBound<? extends Number[]>
+accept SelfItemBound<? extends Open>
+accept SelfItemBound<? extends RawList>
+accept SelfItemBound<? extends RecImpl>
+accept SelfItemBound<? extends Runnable>
+accept SelfItemBound<? extends SelfItemBound.Item<?>>
+accept SelfItemBound<? extends Serializable>
+reject SelfItemBound<? extends String>
+accept SelfItemBound<? extends Sub>
+accept SelfItemBound<? extends Thread>
+reject SelfItemBound<? super ArrayList<Integer>>
+reject SelfItemBound<? super ArrayList<String>>
+reject SelfItemBound<? super Integer>
+reject SelfItemBound<? super List<? extends Number>>
+reject SelfItemBound<? super Number>
+reject SelfItemBound<? super RawList>
+reject SelfItemBound<? super RecImpl>
+reject SelfItemBound<? super String>
+reject SelfItemBound<? super Sub>
+reject SelfItemBound<? super TimeUnit>
+accept SelfItemBound<?>
+reject SelfItemBound<ArrayList<Integer>>
+reject SelfItemBound<ArrayList<String>>
+reject SelfItemBound<ArrayList>
+reject SelfItemBound<Base<Sub>>
+reject SelfItemBound<Base>
+reject SelfItemBound<Box<?>>
+reject SelfItemBound<Box<Integer>>
+reject SelfItemBound<Box>
+reject SelfItemBound<Cloneable>
+reject SelfItemBound<Collection<Integer>>
+reject SelfItemBound<Collection>
+reject SelfItemBound<Comparable<Integer>>
+reject SelfItemBound<Comparable<Number>>
+reject SelfItemBound<Comparable<Object>>
+reject SelfItemBound<Comparable<String>>
+reject SelfItemBound<Comparable>
+reject SelfItemBound<Date>
+reject SelfItemBound<Enum<?>>
+reject SelfItemBound<Enum>
+reject SelfItemBound<Fin>
+reject SelfItemBound<Foo<?>>
+reject SelfItemBound<Foo<String>>
+reject SelfItemBound<Foo>
+reject SelfItemBound<HashMap<Number, ? extends Integer>>
+reject SelfItemBound<HashMap<Number,Integer>>
+reject SelfItemBound<HashMap<String, ?>>
+reject SelfItemBound<HashMap>
+reject SelfItemBound<Holder<Integer>.Inner>
+reject SelfItemBound<Holder<String>.Inner>
+reject SelfItemBound<IntStream>
+reject SelfItemBound<Integer>
+reject SelfItemBound<Integer[]>
+reject SelfItemBound<List<? extends Enum<TimeUnit>>>
+reject SelfItemBound<List<? extends Integer>>
+reject SelfItemBound<List<? extends Number>>
+reject SelfItemBound<List<? extends Runnable>>
+reject SelfItemBound<List<? extends String>>
+reject SelfItemBound<List<? super Integer>>
+reject SelfItemBound<List<? super Long>>
+reject SelfItemBound<List<? super Number>>
+reject SelfItemBound<List<? super Object>>
+reject SelfItemBound<List<? super String>>
+reject SelfItemBound<List<?>>
+reject SelfItemBound<List<ArrayList<Integer>>>
+reject SelfItemBound<List<ArrayList<String>[]>>
+reject SelfItemBound<List<Class<? extends Number>>>
+reject SelfItemBound<List<Class<Integer>>>
+reject SelfItemBound<List<Integer>>
+reject SelfItemBound<List<Integer[]>>
+reject SelfItemBound<List<Integer[][]>>
+reject SelfItemBound<List<List<Integer>>>
+reject SelfItemBound<List<List<List<Integer>>>>
+reject SelfItemBound<List<List<String>>>
+reject SelfItemBound<List<List<String>[]>>
+reject SelfItemBound<List<List>>
+reject SelfItemBound<List<Number>>
+reject SelfItemBound<List<Object>>
+reject SelfItemBound<List<Object[]>>
+reject SelfItemBound<List<Object[][]>>
+reject SelfItemBound<List<Runnable[]>>
+accept SelfItemBound<List<SelfItemBound.Item<?>>>
+accept SelfItemBound<List<SelfItemBound.Item<String>>>
+reject SelfItemBound<List<StrList[]>>
+reject SelfItemBound<List<StrList[][]>>
+reject SelfItemBound<List<String>>
+reject SelfItemBound<List<String[]>>
+reject SelfItemBound<List<Sub[]>>
+reject SelfItemBound<List<Thread>>
+reject SelfItemBound<List<TimeUnit>>
+reject SelfItemBound<List<int[]>>
+reject SelfItemBound<List<int[][]>>
+reject SelfItemBound<List<long[]>>
+reject SelfItemBound<List>
+reject SelfItemBound<Map<Integer, ?>>
+reject SelfItemBound<Map<Integer,Integer>>
+reject SelfItemBound<Map<Number,Number>>
+reject SelfItemBound<Map<Object, Integer>>
+reject SelfItemBound<Map<Object,List<Integer>>>
+reject SelfItemBound<Map<String,ArrayList<Integer>>>
+reject SelfItemBound<Map<String,List<Integer>>>
+reject SelfItemBound<Map<String,List<String>>>
+reject SelfItemBound<Map>
+reject SelfItemBound<Num<? extends Integer>>
+reject SelfItemBound<Num<? super Integer>>
+reject SelfItemBound<Num<?>>
+reject SelfItemBound<Num<Integer>>
+reject SelfItemBound<Number>
+reject SelfItemBound<Number[]>
+reject SelfItemBound<Object>
+reject SelfItemBound<Object[]>
+reject SelfItemBound<Open>
+reject SelfItemBound<RawList>
+reject SelfItemBound<Rec<RecImpl>>
+reject SelfItemBound<Rec>
+reject SelfItemBound<RecImpl>
+reject SelfItemBound<Runnable>
+reject SelfItemBound<SelfItemBound.Item<Integer>>
+reject SelfItemBound<SelfItemBound.Item<String>>
+reject SelfItemBound<Set<Integer>>
+reject SelfItemBound<Set>
+reject SelfItemBound<StrList>
+reject SelfItemBound<Stream<String>>
+reject SelfItemBound<Stream>
+reject SelfItemBound<String>
+reject SelfItemBound<Sub>
+reject SelfItemBound<SubSub>
+reject SelfItemBound<Thread.State>
+reject SelfItemBound<Thread>
+reject SelfItemBound<TimeUnit>
+reject SelfItemBound<int[]>
 accept Ser<? extends ArrayList<String>>
 accept Ser<? extends Box<?>>
 accept Ser<? extends CharSequence>
@@ -8328,6 +8871,7 @@ accept Ser<? extends Open>
 accept Ser<? extends RawList>
 accept Ser<? extends RecImpl>
 accept Ser<? extends Runnable>
+accept Ser<? extends SelfItemBound.Item<?>>
 accept Ser<? extends Serializable>
 accept Ser<? extends String>
 accept Ser<? extends Sub>
@@ -8403,6 +8947,8 @@ reject Ser<List<Object>>
 reject Ser<List<Object[]>>
 reject Ser<List<Object[][]>>
 reject Ser<List<Runnable[]>>
+reject Ser<List<SelfItemBound.Item<?>>>
+reject Ser<List<SelfItemBound.Item<String>>>
 reject Ser<List<StrList[]>>
 reject Ser<List<StrList[][]>>
 reject Ser<List<String>>
@@ -8437,6 +8983,8 @@ reject Ser<Rec<RecImpl>>
 reject Ser<Rec>
 reject Ser<RecImpl>
 reject Ser<Runnable>
+reject Ser<SelfItemBound.Item<Integer>>
+reject Ser<SelfItemBound.Item<String>>
 reject Ser<Set<Integer>>
 reject Ser<Set>
 accept Ser<StrList>
@@ -8502,6 +9050,7 @@ accept StringListArrayBound<? extends Open>
 accept StringListArrayBound<? extends RawList>
 accept StringListArrayBound<? extends RecImpl>
 accept StringListArrayBound<? extends Runnable>
+accept StringListArrayBound<? extends SelfItemBound.Item<?>>
 accept StringListArrayBound<? extends Serializable>
 reject StringListArrayBound<? extends String>
 accept StringListArrayBound<? extends Sub>
@@ -8577,6 +9126,8 @@ reject StringListArrayBound<List<Object>>
 reject StringListArrayBound<List<Object[]>>
 reject StringListArrayBound<List<Object[][]>>
 reject StringListArrayBound<List<Runnable[]>>
+reject StringListArrayBound<List<SelfItemBound.Item<?>>>
+reject StringListArrayBound<List<SelfItemBound.Item<String>>>
 accept StringListArrayBound<List<StrList[]>>
 reject StringListArrayBound<List<StrList[][]>>
 reject StringListArrayBound<List<String>>
@@ -8611,6 +9162,8 @@ reject StringListArrayBound<Rec<RecImpl>>
 reject StringListArrayBound<Rec>
 reject StringListArrayBound<RecImpl>
 reject StringListArrayBound<Runnable>
+reject StringListArrayBound<SelfItemBound.Item<Integer>>
+reject StringListArrayBound<SelfItemBound.Item<String>>
 reject StringListArrayBound<Set<Integer>>
 reject StringListArrayBound<Set>
 reject StringListArrayBound<StrList>
@@ -9324,6 +9877,7 @@ accept SuperListBound<? extends Open>
 accept SuperListBound<? extends RawList>
 accept SuperListBound<? extends RecImpl>
 accept SuperListBound<? extends Runnable>
+accept SuperListBound<? extends SelfItemBound.Item<?>>
 accept SuperListBound<? extends Serializable>
 reject SuperListBound<? extends String>
 accept SuperListBound<? extends Sub>
@@ -9399,6 +9953,8 @@ accept SuperListBound<List<Object>>
 reject SuperListBound<List<Object[]>>
 reject SuperListBound<List<Object[][]>>
 reject SuperListBound<List<Runnable[]>>
+reject SuperListBound<List<SelfItemBound.Item<?>>>
+reject SuperListBound<List<SelfItemBound.Item<String>>>
 reject SuperListBound<List<StrList[]>>
 reject SuperListBound<List<StrList[][]>>
 reject SuperListBound<List<String>>
@@ -9433,6 +9989,8 @@ reject SuperListBound<Rec<RecImpl>>
 reject SuperListBound<Rec>
 reject SuperListBound<RecImpl>
 reject SuperListBound<Runnable>
+reject SuperListBound<SelfItemBound.Item<Integer>>
+reject SuperListBound<SelfItemBound.Item<String>>
 reject SuperListBound<Set<Integer>>
 reject SuperListBound<Set>
 reject SuperListBound<StrList>
@@ -9498,6 +10056,7 @@ accept SuperMapBound<? extends Open>
 accept SuperMapBound<? extends RawList>
 accept SuperMapBound<? extends RecImpl>
 accept SuperMapBound<? extends Runnable>
+accept SuperMapBound<? extends SelfItemBound.Item<?>>
 accept SuperMapBound<? extends Serializable>
 reject SuperMapBound<? extends String>
 accept SuperMapBound<? extends Sub>
@@ -9573,6 +10132,8 @@ reject SuperMapBound<List<Object>>
 reject SuperMapBound<List<Object[]>>
 reject SuperMapBound<List<Object[][]>>
 reject SuperMapBound<List<Runnable[]>>
+reject SuperMapBound<List<SelfItemBound.Item<?>>>
+reject SuperMapBound<List<SelfItemBound.Item<String>>>
 reject SuperMapBound<List<StrList[]>>
 reject SuperMapBound<List<StrList[][]>>
 reject SuperMapBound<List<String>>
@@ -9607,6 +10168,8 @@ reject SuperMapBound<Rec<RecImpl>>
 reject SuperMapBound<Rec>
 reject SuperMapBound<RecImpl>
 reject SuperMapBound<Runnable>
+reject SuperMapBound<SelfItemBound.Item<Integer>>
+reject SuperMapBound<SelfItemBound.Item<String>>
 reject SuperMapBound<Set<Integer>>
 reject SuperMapBound<Set>
 reject SuperMapBound<StrList>

@@ -100,7 +100,9 @@ class BoundsCorpusGeneratorTest {
           "NumberListListBound",
           "NumberListMapBound",
           "ClassListBound",
-          "EnumComparableListBound");
+          "EnumComparableListBound",
+          "SelfItemBound",
+          "ItemBound");
 
   /** Classes taking two arguments, tried with every pair drawn from {@link #PAIRED}. */
   private static final List<String> TWO = List.of("Pair", "PL2", "SupB", "Lst", "Mp", "Sup", "Ext");

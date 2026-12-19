@@ -99,6 +99,14 @@ no | int | List<List<List<Integer>>>
 no | int | List<? super List<Integer>>
 no | int | List<List<? extends Number>>
 no | int | Comparable<List<Integer>>
+no | int | Outer.Nested<String>
+no | int | Outer.Nested<Integer>
+no | int | Outer.Nested<?>
+no | int | Outer.Nested<? extends Number>
+no | int | Outer<Integer>.Sub
+no | int | Outer<String>.Sub
+no | int | List<Outer.Nested<String>>
+no | int | List<? extends Outer.Nested<?>>
 no | long | int
 yes | long | long
 yes | long | double
@@ -197,6 +205,14 @@ no | long | List<List<List<Integer>>>
 no | long | List<? super List<Integer>>
 no | long | List<List<? extends Number>>
 no | long | Comparable<List<Integer>>
+no | long | Outer.Nested<String>
+no | long | Outer.Nested<Integer>
+no | long | Outer.Nested<?>
+no | long | Outer.Nested<? extends Number>
+no | long | Outer<Integer>.Sub
+no | long | Outer<String>.Sub
+no | long | List<Outer.Nested<String>>
+no | long | List<? extends Outer.Nested<?>>
 no | double | int
 no | double | long
 yes | double | double
@@ -295,6 +311,14 @@ no | double | List<List<List<Integer>>>
 no | double | List<? super List<Integer>>
 no | double | List<List<? extends Number>>
 no | double | Comparable<List<Integer>>
+no | double | Outer.Nested<String>
+no | double | Outer.Nested<Integer>
+no | double | Outer.Nested<?>
+no | double | Outer.Nested<? extends Number>
+no | double | Outer<Integer>.Sub
+no | double | Outer<String>.Sub
+no | double | List<Outer.Nested<String>>
+no | double | List<? extends Outer.Nested<?>>
 no | boolean | int
 no | boolean | long
 no | boolean | double
@@ -393,6 +417,14 @@ no | boolean | List<List<List<Integer>>>
 no | boolean | List<? super List<Integer>>
 no | boolean | List<List<? extends Number>>
 no | boolean | Comparable<List<Integer>>
+no | boolean | Outer.Nested<String>
+no | boolean | Outer.Nested<Integer>
+no | boolean | Outer.Nested<?>
+no | boolean | Outer.Nested<? extends Number>
+no | boolean | Outer<Integer>.Sub
+no | boolean | Outer<String>.Sub
+no | boolean | List<Outer.Nested<String>>
+no | boolean | List<? extends Outer.Nested<?>>
 yes | char | int
 yes | char | long
 yes | char | double
@@ -491,6 +523,14 @@ no | char | List<List<List<Integer>>>
 no | char | List<? super List<Integer>>
 no | char | List<List<? extends Number>>
 no | char | Comparable<List<Integer>>
+no | char | Outer.Nested<String>
+no | char | Outer.Nested<Integer>
+no | char | Outer.Nested<?>
+no | char | Outer.Nested<? extends Number>
+no | char | Outer<Integer>.Sub
+no | char | Outer<String>.Sub
+no | char | List<Outer.Nested<String>>
+no | char | List<? extends Outer.Nested<?>>
 yes | byte | int
 yes | byte | long
 yes | byte | double
@@ -589,6 +629,14 @@ no | byte | List<List<List<Integer>>>
 no | byte | List<? super List<Integer>>
 no | byte | List<List<? extends Number>>
 no | byte | Comparable<List<Integer>>
+no | byte | Outer.Nested<String>
+no | byte | Outer.Nested<Integer>
+no | byte | Outer.Nested<?>
+no | byte | Outer.Nested<? extends Number>
+no | byte | Outer<Integer>.Sub
+no | byte | Outer<String>.Sub
+no | byte | List<Outer.Nested<String>>
+no | byte | List<? extends Outer.Nested<?>>
 yes | Integer | int
 yes | Integer | long
 yes | Integer | double
@@ -687,6 +735,14 @@ no | Integer | List<List<List<Integer>>>
 no | Integer | List<? super List<Integer>>
 no | Integer | List<List<? extends Number>>
 no | Integer | Comparable<List<Integer>>
+no | Integer | Outer.Nested<String>
+no | Integer | Outer.Nested<Integer>
+no | Integer | Outer.Nested<?>
+no | Integer | Outer.Nested<? extends Number>
+no | Integer | Outer<Integer>.Sub
+no | Integer | Outer<String>.Sub
+no | Integer | List<Outer.Nested<String>>
+no | Integer | List<? extends Outer.Nested<?>>
 no | Long | int
 yes | Long | long
 yes | Long | double
@@ -785,6 +841,14 @@ no | Long | List<List<List<Integer>>>
 no | Long | List<? super List<Integer>>
 no | Long | List<List<? extends Number>>
 no | Long | Comparable<List<Integer>>
+no | Long | Outer.Nested<String>
+no | Long | Outer.Nested<Integer>
+no | Long | Outer.Nested<?>
+no | Long | Outer.Nested<? extends Number>
+no | Long | Outer<Integer>.Sub
+no | Long | Outer<String>.Sub
+no | Long | List<Outer.Nested<String>>
+no | Long | List<? extends Outer.Nested<?>>
 no | Number | int
 no | Number | long
 no | Number | double
@@ -883,6 +947,14 @@ no | Number | List<List<List<Integer>>>
 no | Number | List<? super List<Integer>>
 no | Number | List<List<? extends Number>>
 no | Number | Comparable<List<Integer>>
+no | Number | Outer.Nested<String>
+no | Number | Outer.Nested<Integer>
+no | Number | Outer.Nested<?>
+no | Number | Outer.Nested<? extends Number>
+no | Number | Outer<Integer>.Sub
+no | Number | Outer<String>.Sub
+no | Number | List<Outer.Nested<String>>
+no | Number | List<? extends Outer.Nested<?>>
 no | Object | int
 no | Object | long
 no | Object | double
@@ -981,6 +1053,14 @@ no | Object | List<List<List<Integer>>>
 no | Object | List<? super List<Integer>>
 no | Object | List<List<? extends Number>>
 no | Object | Comparable<List<Integer>>
+no | Object | Outer.Nested<String>
+no | Object | Outer.Nested<Integer>
+no | Object | Outer.Nested<?>
+no | Object | Outer.Nested<? extends Number>
+no | Object | Outer<Integer>.Sub
+no | Object | Outer<String>.Sub
+no | Object | List<Outer.Nested<String>>
+no | Object | List<? extends Outer.Nested<?>>
 no | String | int
 no | String | long
 no | String | double
@@ -1079,6 +1159,14 @@ no | String | List<List<List<Integer>>>
 no | String | List<? super List<Integer>>
 no | String | List<List<? extends Number>>
 no | String | Comparable<List<Integer>>
+no | String | Outer.Nested<String>
+no | String | Outer.Nested<Integer>
+no | String | Outer.Nested<?>
+no | String | Outer.Nested<? extends Number>
+no | String | Outer<Integer>.Sub
+no | String | Outer<String>.Sub
+no | String | List<Outer.Nested<String>>
+no | String | List<? extends Outer.Nested<?>>
 no | CharSequence | int
 no | CharSequence | long
 no | CharSequence | double
@@ -1177,6 +1265,14 @@ no | CharSequence | List<List<List<Integer>>>
 no | CharSequence | List<? super List<Integer>>
 no | CharSequence | List<List<? extends Number>>
 no | CharSequence | Comparable<List<Integer>>
+no | CharSequence | Outer.Nested<String>
+no | CharSequence | Outer.Nested<Integer>
+no | CharSequence | Outer.Nested<?>
+no | CharSequence | Outer.Nested<? extends Number>
+no | CharSequence | Outer<Integer>.Sub
+no | CharSequence | Outer<String>.Sub
+no | CharSequence | List<Outer.Nested<String>>
+no | CharSequence | List<? extends Outer.Nested<?>>
 no | Serializable | int
 no | Serializable | long
 no | Serializable | double
@@ -1275,6 +1371,14 @@ no | Serializable | List<List<List<Integer>>>
 no | Serializable | List<? super List<Integer>>
 no | Serializable | List<List<? extends Number>>
 no | Serializable | Comparable<List<Integer>>
+no | Serializable | Outer.Nested<String>
+no | Serializable | Outer.Nested<Integer>
+no | Serializable | Outer.Nested<?>
+no | Serializable | Outer.Nested<? extends Number>
+no | Serializable | Outer<Integer>.Sub
+no | Serializable | Outer<String>.Sub
+no | Serializable | List<Outer.Nested<String>>
+no | Serializable | List<? extends Outer.Nested<?>>
 no | Cloneable | int
 no | Cloneable | long
 no | Cloneable | double
@@ -1373,6 +1477,14 @@ no | Cloneable | List<List<List<Integer>>>
 no | Cloneable | List<? super List<Integer>>
 no | Cloneable | List<List<? extends Number>>
 no | Cloneable | Comparable<List<Integer>>
+no | Cloneable | Outer.Nested<String>
+no | Cloneable | Outer.Nested<Integer>
+no | Cloneable | Outer.Nested<?>
+no | Cloneable | Outer.Nested<? extends Number>
+no | Cloneable | Outer<Integer>.Sub
+no | Cloneable | Outer<String>.Sub
+no | Cloneable | List<Outer.Nested<String>>
+no | Cloneable | List<? extends Outer.Nested<?>>
 no | Comparable<String> | int
 no | Comparable<String> | long
 no | Comparable<String> | double
@@ -1471,6 +1583,14 @@ no | Comparable<String> | List<List<List<Integer>>>
 no | Comparable<String> | List<? super List<Integer>>
 no | Comparable<String> | List<List<? extends Number>>
 no | Comparable<String> | Comparable<List<Integer>>
+no | Comparable<String> | Outer.Nested<String>
+no | Comparable<String> | Outer.Nested<Integer>
+no | Comparable<String> | Outer.Nested<?>
+no | Comparable<String> | Outer.Nested<? extends Number>
+no | Comparable<String> | Outer<Integer>.Sub
+no | Comparable<String> | Outer<String>.Sub
+no | Comparable<String> | List<Outer.Nested<String>>
+no | Comparable<String> | List<? extends Outer.Nested<?>>
 no | Comparable<Integer> | int
 no | Comparable<Integer> | long
 no | Comparable<Integer> | double
@@ -1569,6 +1689,14 @@ no | Comparable<Integer> | List<List<List<Integer>>>
 no | Comparable<Integer> | List<? super List<Integer>>
 no | Comparable<Integer> | List<List<? extends Number>>
 no | Comparable<Integer> | Comparable<List<Integer>>
+no | Comparable<Integer> | Outer.Nested<String>
+no | Comparable<Integer> | Outer.Nested<Integer>
+no | Comparable<Integer> | Outer.Nested<?>
+no | Comparable<Integer> | Outer.Nested<? extends Number>
+no | Comparable<Integer> | Outer<Integer>.Sub
+no | Comparable<Integer> | Outer<String>.Sub
+no | Comparable<Integer> | List<Outer.Nested<String>>
+no | Comparable<Integer> | List<? extends Outer.Nested<?>>
 no | Comparable<? super Integer> | int
 no | Comparable<? super Integer> | long
 no | Comparable<? super Integer> | double
@@ -1667,6 +1795,14 @@ no | Comparable<? super Integer> | List<List<List<Integer>>>
 no | Comparable<? super Integer> | List<? super List<Integer>>
 no | Comparable<? super Integer> | List<List<? extends Number>>
 no | Comparable<? super Integer> | Comparable<List<Integer>>
+no | Comparable<? super Integer> | Outer.Nested<String>
+no | Comparable<? super Integer> | Outer.Nested<Integer>
+no | Comparable<? super Integer> | Outer.Nested<?>
+no | Comparable<? super Integer> | Outer.Nested<? extends Number>
+no | Comparable<? super Integer> | Outer<Integer>.Sub
+no | Comparable<? super Integer> | Outer<String>.Sub
+no | Comparable<? super Integer> | List<Outer.Nested<String>>
+no | Comparable<? super Integer> | List<? extends Outer.Nested<?>>
 no | Comparable<? extends Number> | int
 no | Comparable<? extends Number> | long
 no | Comparable<? extends Number> | double
@@ -1765,6 +1901,14 @@ no | Comparable<? extends Number> | List<List<List<Integer>>>
 no | Comparable<? extends Number> | List<? super List<Integer>>
 no | Comparable<? extends Number> | List<List<? extends Number>>
 no | Comparable<? extends Number> | Comparable<List<Integer>>
+no | Comparable<? extends Number> | Outer.Nested<String>
+no | Comparable<? extends Number> | Outer.Nested<Integer>
+no | Comparable<? extends Number> | Outer.Nested<?>
+no | Comparable<? extends Number> | Outer.Nested<? extends Number>
+no | Comparable<? extends Number> | Outer<Integer>.Sub
+no | Comparable<? extends Number> | Outer<String>.Sub
+no | Comparable<? extends Number> | List<Outer.Nested<String>>
+no | Comparable<? extends Number> | List<? extends Outer.Nested<?>>
 no | Comparable<?> | int
 no | Comparable<?> | long
 no | Comparable<?> | double
@@ -1863,6 +2007,14 @@ no | Comparable<?> | List<List<List<Integer>>>
 no | Comparable<?> | List<? super List<Integer>>
 no | Comparable<?> | List<List<? extends Number>>
 no | Comparable<?> | Comparable<List<Integer>>
+no | Comparable<?> | Outer.Nested<String>
+no | Comparable<?> | Outer.Nested<Integer>
+no | Comparable<?> | Outer.Nested<?>
+no | Comparable<?> | Outer.Nested<? extends Number>
+no | Comparable<?> | Outer<Integer>.Sub
+no | Comparable<?> | Outer<String>.Sub
+no | Comparable<?> | List<Outer.Nested<String>>
+no | Comparable<?> | List<? extends Outer.Nested<?>>
 no | List | int
 no | List | long
 no | List | double
@@ -1961,6 +2113,14 @@ unchecked | List | List<List<List<Integer>>>
 unchecked | List | List<? super List<Integer>>
 unchecked | List | List<List<? extends Number>>
 no | List | Comparable<List<Integer>>
+no | List | Outer.Nested<String>
+no | List | Outer.Nested<Integer>
+no | List | Outer.Nested<?>
+no | List | Outer.Nested<? extends Number>
+no | List | Outer<Integer>.Sub
+no | List | Outer<String>.Sub
+unchecked | List | List<Outer.Nested<String>>
+unchecked | List | List<? extends Outer.Nested<?>>
 no | List<String> | int
 no | List<String> | long
 no | List<String> | double
@@ -2059,6 +2219,14 @@ no | List<String> | List<List<List<Integer>>>
 no | List<String> | List<? super List<Integer>>
 no | List<String> | List<List<? extends Number>>
 no | List<String> | Comparable<List<Integer>>
+no | List<String> | Outer.Nested<String>
+no | List<String> | Outer.Nested<Integer>
+no | List<String> | Outer.Nested<?>
+no | List<String> | Outer.Nested<? extends Number>
+no | List<String> | Outer<Integer>.Sub
+no | List<String> | Outer<String>.Sub
+no | List<String> | List<Outer.Nested<String>>
+no | List<String> | List<? extends Outer.Nested<?>>
 no | List<Integer> | int
 no | List<Integer> | long
 no | List<Integer> | double
@@ -2157,6 +2325,14 @@ no | List<Integer> | List<List<List<Integer>>>
 no | List<Integer> | List<? super List<Integer>>
 no | List<Integer> | List<List<? extends Number>>
 no | List<Integer> | Comparable<List<Integer>>
+no | List<Integer> | Outer.Nested<String>
+no | List<Integer> | Outer.Nested<Integer>
+no | List<Integer> | Outer.Nested<?>
+no | List<Integer> | Outer.Nested<? extends Number>
+no | List<Integer> | Outer<Integer>.Sub
+no | List<Integer> | Outer<String>.Sub
+no | List<Integer> | List<Outer.Nested<String>>
+no | List<Integer> | List<? extends Outer.Nested<?>>
 no | List<Number> | int
 no | List<Number> | long
 no | List<Number> | double
@@ -2255,6 +2431,14 @@ no | List<Number> | List<List<List<Integer>>>
 no | List<Number> | List<? super List<Integer>>
 no | List<Number> | List<List<? extends Number>>
 no | List<Number> | Comparable<List<Integer>>
+no | List<Number> | Outer.Nested<String>
+no | List<Number> | Outer.Nested<Integer>
+no | List<Number> | Outer.Nested<?>
+no | List<Number> | Outer.Nested<? extends Number>
+no | List<Number> | Outer<Integer>.Sub
+no | List<Number> | Outer<String>.Sub
+no | List<Number> | List<Outer.Nested<String>>
+no | List<Number> | List<? extends Outer.Nested<?>>
 no | List<Object> | int
 no | List<Object> | long
 no | List<Object> | double
@@ -2353,6 +2537,14 @@ no | List<Object> | List<List<List<Integer>>>
 yes | List<Object> | List<? super List<Integer>>
 no | List<Object> | List<List<? extends Number>>
 no | List<Object> | Comparable<List<Integer>>
+no | List<Object> | Outer.Nested<String>
+no | List<Object> | Outer.Nested<Integer>
+no | List<Object> | Outer.Nested<?>
+no | List<Object> | Outer.Nested<? extends Number>
+no | List<Object> | Outer<Integer>.Sub
+no | List<Object> | Outer<String>.Sub
+no | List<Object> | List<Outer.Nested<String>>
+no | List<Object> | List<? extends Outer.Nested<?>>
 no | List<?> | int
 no | List<?> | long
 no | List<?> | double
@@ -2451,6 +2643,14 @@ no | List<?> | List<List<List<Integer>>>
 no | List<?> | List<? super List<Integer>>
 no | List<?> | List<List<? extends Number>>
 no | List<?> | Comparable<List<Integer>>
+no | List<?> | Outer.Nested<String>
+no | List<?> | Outer.Nested<Integer>
+no | List<?> | Outer.Nested<?>
+no | List<?> | Outer.Nested<? extends Number>
+no | List<?> | Outer<Integer>.Sub
+no | List<?> | Outer<String>.Sub
+no | List<?> | List<Outer.Nested<String>>
+no | List<?> | List<? extends Outer.Nested<?>>
 no | List<? extends Number> | int
 no | List<? extends Number> | long
 no | List<? extends Number> | double
@@ -2549,6 +2749,14 @@ no | List<? extends Number> | List<List<List<Integer>>>
 no | List<? extends Number> | List<? super List<Integer>>
 no | List<? extends Number> | List<List<? extends Number>>
 no | List<? extends Number> | Comparable<List<Integer>>
+no | List<? extends Number> | Outer.Nested<String>
+no | List<? extends Number> | Outer.Nested<Integer>
+no | List<? extends Number> | Outer.Nested<?>
+no | List<? extends Number> | Outer.Nested<? extends Number>
+no | List<? extends Number> | Outer<Integer>.Sub
+no | List<? extends Number> | Outer<String>.Sub
+no | List<? extends Number> | List<Outer.Nested<String>>
+no | List<? extends Number> | List<? extends Outer.Nested<?>>
 no | List<? super Integer> | int
 no | List<? super Integer> | long
 no | List<? super Integer> | double
@@ -2647,6 +2855,14 @@ no | List<? super Integer> | List<List<List<Integer>>>
 no | List<? super Integer> | List<? super List<Integer>>
 no | List<? super Integer> | List<List<? extends Number>>
 no | List<? super Integer> | Comparable<List<Integer>>
+no | List<? super Integer> | Outer.Nested<String>
+no | List<? super Integer> | Outer.Nested<Integer>
+no | List<? super Integer> | Outer.Nested<?>
+no | List<? super Integer> | Outer.Nested<? extends Number>
+no | List<? super Integer> | Outer<Integer>.Sub
+no | List<? super Integer> | Outer<String>.Sub
+no | List<? super Integer> | List<Outer.Nested<String>>
+no | List<? super Integer> | List<? extends Outer.Nested<?>>
 no | List<? extends Integer> | int
 no | List<? extends Integer> | long
 no | List<? extends Integer> | double
@@ -2745,6 +2961,14 @@ no | List<? extends Integer> | List<List<List<Integer>>>
 no | List<? extends Integer> | List<? super List<Integer>>
 no | List<? extends Integer> | List<List<? extends Number>>
 no | List<? extends Integer> | Comparable<List<Integer>>
+no | List<? extends Integer> | Outer.Nested<String>
+no | List<? extends Integer> | Outer.Nested<Integer>
+no | List<? extends Integer> | Outer.Nested<?>
+no | List<? extends Integer> | Outer.Nested<? extends Number>
+no | List<? extends Integer> | Outer<Integer>.Sub
+no | List<? extends Integer> | Outer<String>.Sub
+no | List<? extends Integer> | List<Outer.Nested<String>>
+no | List<? extends Integer> | List<? extends Outer.Nested<?>>
 no | ArrayList | int
 no | ArrayList | long
 no | ArrayList | double
@@ -2843,6 +3067,14 @@ unchecked | ArrayList | List<List<List<Integer>>>
 unchecked | ArrayList | List<? super List<Integer>>
 unchecked | ArrayList | List<List<? extends Number>>
 no | ArrayList | Comparable<List<Integer>>
+no | ArrayList | Outer.Nested<String>
+no | ArrayList | Outer.Nested<Integer>
+no | ArrayList | Outer.Nested<?>
+no | ArrayList | Outer.Nested<? extends Number>
+no | ArrayList | Outer<Integer>.Sub
+no | ArrayList | Outer<String>.Sub
+unchecked | ArrayList | List<Outer.Nested<String>>
+unchecked | ArrayList | List<? extends Outer.Nested<?>>
 no | ArrayList<String> | int
 no | ArrayList<String> | long
 no | ArrayList<String> | double
@@ -2941,6 +3173,14 @@ no | ArrayList<String> | List<List<List<Integer>>>
 no | ArrayList<String> | List<? super List<Integer>>
 no | ArrayList<String> | List<List<? extends Number>>
 no | ArrayList<String> | Comparable<List<Integer>>
+no | ArrayList<String> | Outer.Nested<String>
+no | ArrayList<String> | Outer.Nested<Integer>
+no | ArrayList<String> | Outer.Nested<?>
+no | ArrayList<String> | Outer.Nested<? extends Number>
+no | ArrayList<String> | Outer<Integer>.Sub
+no | ArrayList<String> | Outer<String>.Sub
+no | ArrayList<String> | List<Outer.Nested<String>>
+no | ArrayList<String> | List<? extends Outer.Nested<?>>
 no | ArrayList<Integer> | int
 no | ArrayList<Integer> | long
 no | ArrayList<Integer> | double
@@ -3039,6 +3279,14 @@ no | ArrayList<Integer> | List<List<List<Integer>>>
 no | ArrayList<Integer> | List<? super List<Integer>>
 no | ArrayList<Integer> | List<List<? extends Number>>
 no | ArrayList<Integer> | Comparable<List<Integer>>
+no | ArrayList<Integer> | Outer.Nested<String>
+no | ArrayList<Integer> | Outer.Nested<Integer>
+no | ArrayList<Integer> | Outer.Nested<?>
+no | ArrayList<Integer> | Outer.Nested<? extends Number>
+no | ArrayList<Integer> | Outer<Integer>.Sub
+no | ArrayList<Integer> | Outer<String>.Sub
+no | ArrayList<Integer> | List<Outer.Nested<String>>
+no | ArrayList<Integer> | List<? extends Outer.Nested<?>>
 no | ArrayList<? extends Number> | int
 no | ArrayList<? extends Number> | long
 no | ArrayList<? extends Number> | double
@@ -3137,6 +3385,14 @@ no | ArrayList<? extends Number> | List<List<List<Integer>>>
 no | ArrayList<? extends Number> | List<? super List<Integer>>
 no | ArrayList<? extends Number> | List<List<? extends Number>>
 no | ArrayList<? extends Number> | Comparable<List<Integer>>
+no | ArrayList<? extends Number> | Outer.Nested<String>
+no | ArrayList<? extends Number> | Outer.Nested<Integer>
+no | ArrayList<? extends Number> | Outer.Nested<?>
+no | ArrayList<? extends Number> | Outer.Nested<? extends Number>
+no | ArrayList<? extends Number> | Outer<Integer>.Sub
+no | ArrayList<? extends Number> | Outer<String>.Sub
+no | ArrayList<? extends Number> | List<Outer.Nested<String>>
+no | ArrayList<? extends Number> | List<? extends Outer.Nested<?>>
 no | Collection<String> | int
 no | Collection<String> | long
 no | Collection<String> | double
@@ -3235,6 +3491,14 @@ no | Collection<String> | List<List<List<Integer>>>
 no | Collection<String> | List<? super List<Integer>>
 no | Collection<String> | List<List<? extends Number>>
 no | Collection<String> | Comparable<List<Integer>>
+no | Collection<String> | Outer.Nested<String>
+no | Collection<String> | Outer.Nested<Integer>
+no | Collection<String> | Outer.Nested<?>
+no | Collection<String> | Outer.Nested<? extends Number>
+no | Collection<String> | Outer<Integer>.Sub
+no | Collection<String> | Outer<String>.Sub
+no | Collection<String> | List<Outer.Nested<String>>
+no | Collection<String> | List<? extends Outer.Nested<?>>
 no | Collection<? extends Object> | int
 no | Collection<? extends Object> | long
 no | Collection<? extends Object> | double
@@ -3333,6 +3597,14 @@ no | Collection<? extends Object> | List<List<List<Integer>>>
 no | Collection<? extends Object> | List<? super List<Integer>>
 no | Collection<? extends Object> | List<List<? extends Number>>
 no | Collection<? extends Object> | Comparable<List<Integer>>
+no | Collection<? extends Object> | Outer.Nested<String>
+no | Collection<? extends Object> | Outer.Nested<Integer>
+no | Collection<? extends Object> | Outer.Nested<?>
+no | Collection<? extends Object> | Outer.Nested<? extends Number>
+no | Collection<? extends Object> | Outer<Integer>.Sub
+no | Collection<? extends Object> | Outer<String>.Sub
+no | Collection<? extends Object> | List<Outer.Nested<String>>
+no | Collection<? extends Object> | List<? extends Outer.Nested<?>>
 no | Iterable<String> | int
 no | Iterable<String> | long
 no | Iterable<String> | double
@@ -3431,6 +3703,14 @@ no | Iterable<String> | List<List<List<Integer>>>
 no | Iterable<String> | List<? super List<Integer>>
 no | Iterable<String> | List<List<? extends Number>>
 no | Iterable<String> | Comparable<List<Integer>>
+no | Iterable<String> | Outer.Nested<String>
+no | Iterable<String> | Outer.Nested<Integer>
+no | Iterable<String> | Outer.Nested<?>
+no | Iterable<String> | Outer.Nested<? extends Number>
+no | Iterable<String> | Outer<Integer>.Sub
+no | Iterable<String> | Outer<String>.Sub
+no | Iterable<String> | List<Outer.Nested<String>>
+no | Iterable<String> | List<? extends Outer.Nested<?>>
 no | Map | int
 no | Map | long
 no | Map | double
@@ -3529,6 +3809,14 @@ no | Map | List<List<List<Integer>>>
 no | Map | List<? super List<Integer>>
 no | Map | List<List<? extends Number>>
 no | Map | Comparable<List<Integer>>
+no | Map | Outer.Nested<String>
+no | Map | Outer.Nested<Integer>
+no | Map | Outer.Nested<?>
+no | Map | Outer.Nested<? extends Number>
+no | Map | Outer<Integer>.Sub
+no | Map | Outer<String>.Sub
+no | Map | List<Outer.Nested<String>>
+no | Map | List<? extends Outer.Nested<?>>
 no | Map<String, Integer> | int
 no | Map<String, Integer> | long
 no | Map<String, Integer> | double
@@ -3627,6 +3915,14 @@ no | Map<String, Integer> | List<List<List<Integer>>>
 no | Map<String, Integer> | List<? super List<Integer>>
 no | Map<String, Integer> | List<List<? extends Number>>
 no | Map<String, Integer> | Comparable<List<Integer>>
+no | Map<String, Integer> | Outer.Nested<String>
+no | Map<String, Integer> | Outer.Nested<Integer>
+no | Map<String, Integer> | Outer.Nested<?>
+no | Map<String, Integer> | Outer.Nested<? extends Number>
+no | Map<String, Integer> | Outer<Integer>.Sub
+no | Map<String, Integer> | Outer<String>.Sub
+no | Map<String, Integer> | List<Outer.Nested<String>>
+no | Map<String, Integer> | List<? extends Outer.Nested<?>>
 no | Map<String, ? extends Number> | int
 no | Map<String, ? extends Number> | long
 no | Map<String, ? extends Number> | double
@@ -3725,6 +4021,14 @@ no | Map<String, ? extends Number> | List<List<List<Integer>>>
 no | Map<String, ? extends Number> | List<? super List<Integer>>
 no | Map<String, ? extends Number> | List<List<? extends Number>>
 no | Map<String, ? extends Number> | Comparable<List<Integer>>
+no | Map<String, ? extends Number> | Outer.Nested<String>
+no | Map<String, ? extends Number> | Outer.Nested<Integer>
+no | Map<String, ? extends Number> | Outer.Nested<?>
+no | Map<String, ? extends Number> | Outer.Nested<? extends Number>
+no | Map<String, ? extends Number> | Outer<Integer>.Sub
+no | Map<String, ? extends Number> | Outer<String>.Sub
+no | Map<String, ? extends Number> | List<Outer.Nested<String>>
+no | Map<String, ? extends Number> | List<? extends Outer.Nested<?>>
 no | HashMap<String, Integer> | int
 no | HashMap<String, Integer> | long
 no | HashMap<String, Integer> | double
@@ -3823,6 +4127,14 @@ no | HashMap<String, Integer> | List<List<List<Integer>>>
 no | HashMap<String, Integer> | List<? super List<Integer>>
 no | HashMap<String, Integer> | List<List<? extends Number>>
 no | HashMap<String, Integer> | Comparable<List<Integer>>
+no | HashMap<String, Integer> | Outer.Nested<String>
+no | HashMap<String, Integer> | Outer.Nested<Integer>
+no | HashMap<String, Integer> | Outer.Nested<?>
+no | HashMap<String, Integer> | Outer.Nested<? extends Number>
+no | HashMap<String, Integer> | Outer<Integer>.Sub
+no | HashMap<String, Integer> | Outer<String>.Sub
+no | HashMap<String, Integer> | List<Outer.Nested<String>>
+no | HashMap<String, Integer> | List<? extends Outer.Nested<?>>
 no | List<List<String>> | int
 no | List<List<String>> | long
 no | List<List<String>> | double
@@ -3921,6 +4233,14 @@ no | List<List<String>> | List<List<List<Integer>>>
 no | List<List<String>> | List<? super List<Integer>>
 no | List<List<String>> | List<List<? extends Number>>
 no | List<List<String>> | Comparable<List<Integer>>
+no | List<List<String>> | Outer.Nested<String>
+no | List<List<String>> | Outer.Nested<Integer>
+no | List<List<String>> | Outer.Nested<?>
+no | List<List<String>> | Outer.Nested<? extends Number>
+no | List<List<String>> | Outer<Integer>.Sub
+no | List<List<String>> | Outer<String>.Sub
+no | List<List<String>> | List<Outer.Nested<String>>
+no | List<List<String>> | List<? extends Outer.Nested<?>>
 no | List<? extends List<String>> | int
 no | List<? extends List<String>> | long
 no | List<? extends List<String>> | double
@@ -4019,6 +4339,14 @@ no | List<? extends List<String>> | List<List<List<Integer>>>
 no | List<? extends List<String>> | List<? super List<Integer>>
 no | List<? extends List<String>> | List<List<? extends Number>>
 no | List<? extends List<String>> | Comparable<List<Integer>>
+no | List<? extends List<String>> | Outer.Nested<String>
+no | List<? extends List<String>> | Outer.Nested<Integer>
+no | List<? extends List<String>> | Outer.Nested<?>
+no | List<? extends List<String>> | Outer.Nested<? extends Number>
+no | List<? extends List<String>> | Outer<Integer>.Sub
+no | List<? extends List<String>> | Outer<String>.Sub
+no | List<? extends List<String>> | List<Outer.Nested<String>>
+no | List<? extends List<String>> | List<? extends Outer.Nested<?>>
 no | List<ArrayList<String>> | int
 no | List<ArrayList<String>> | long
 no | List<ArrayList<String>> | double
@@ -4117,6 +4445,14 @@ no | List<ArrayList<String>> | List<List<List<Integer>>>
 no | List<ArrayList<String>> | List<? super List<Integer>>
 no | List<ArrayList<String>> | List<List<? extends Number>>
 no | List<ArrayList<String>> | Comparable<List<Integer>>
+no | List<ArrayList<String>> | Outer.Nested<String>
+no | List<ArrayList<String>> | Outer.Nested<Integer>
+no | List<ArrayList<String>> | Outer.Nested<?>
+no | List<ArrayList<String>> | Outer.Nested<? extends Number>
+no | List<ArrayList<String>> | Outer<Integer>.Sub
+no | List<ArrayList<String>> | Outer<String>.Sub
+no | List<ArrayList<String>> | List<Outer.Nested<String>>
+no | List<ArrayList<String>> | List<? extends Outer.Nested<?>>
 no | List<? extends List<? extends Number>> | int
 no | List<? extends List<? extends Number>> | long
 no | List<? extends List<? extends Number>> | double
@@ -4215,6 +4551,14 @@ no | List<? extends List<? extends Number>> | List<List<List<Integer>>>
 no | List<? extends List<? extends Number>> | List<? super List<Integer>>
 no | List<? extends List<? extends Number>> | List<List<? extends Number>>
 no | List<? extends List<? extends Number>> | Comparable<List<Integer>>
+no | List<? extends List<? extends Number>> | Outer.Nested<String>
+no | List<? extends List<? extends Number>> | Outer.Nested<Integer>
+no | List<? extends List<? extends Number>> | Outer.Nested<?>
+no | List<? extends List<? extends Number>> | Outer.Nested<? extends Number>
+no | List<? extends List<? extends Number>> | Outer<Integer>.Sub
+no | List<? extends List<? extends Number>> | Outer<String>.Sub
+no | List<? extends List<? extends Number>> | List<Outer.Nested<String>>
+no | List<? extends List<? extends Number>> | List<? extends Outer.Nested<?>>
 no | int[] | int
 no | int[] | long
 no | int[] | double
@@ -4313,6 +4657,14 @@ no | int[] | List<List<List<Integer>>>
 no | int[] | List<? super List<Integer>>
 no | int[] | List<List<? extends Number>>
 no | int[] | Comparable<List<Integer>>
+no | int[] | Outer.Nested<String>
+no | int[] | Outer.Nested<Integer>
+no | int[] | Outer.Nested<?>
+no | int[] | Outer.Nested<? extends Number>
+no | int[] | Outer<Integer>.Sub
+no | int[] | Outer<String>.Sub
+no | int[] | List<Outer.Nested<String>>
+no | int[] | List<? extends Outer.Nested<?>>
 no | long[] | int
 no | long[] | long
 no | long[] | double
@@ -4411,6 +4763,14 @@ no | long[] | List<List<List<Integer>>>
 no | long[] | List<? super List<Integer>>
 no | long[] | List<List<? extends Number>>
 no | long[] | Comparable<List<Integer>>
+no | long[] | Outer.Nested<String>
+no | long[] | Outer.Nested<Integer>
+no | long[] | Outer.Nested<?>
+no | long[] | Outer.Nested<? extends Number>
+no | long[] | Outer<Integer>.Sub
+no | long[] | Outer<String>.Sub
+no | long[] | List<Outer.Nested<String>>
+no | long[] | List<? extends Outer.Nested<?>>
 no | Integer[] | int
 no | Integer[] | long
 no | Integer[] | double
@@ -4509,6 +4869,14 @@ no | Integer[] | List<List<List<Integer>>>
 no | Integer[] | List<? super List<Integer>>
 no | Integer[] | List<List<? extends Number>>
 no | Integer[] | Comparable<List<Integer>>
+no | Integer[] | Outer.Nested<String>
+no | Integer[] | Outer.Nested<Integer>
+no | Integer[] | Outer.Nested<?>
+no | Integer[] | Outer.Nested<? extends Number>
+no | Integer[] | Outer<Integer>.Sub
+no | Integer[] | Outer<String>.Sub
+no | Integer[] | List<Outer.Nested<String>>
+no | Integer[] | List<? extends Outer.Nested<?>>
 no | Number[] | int
 no | Number[] | long
 no | Number[] | double
@@ -4607,6 +4975,14 @@ no | Number[] | List<List<List<Integer>>>
 no | Number[] | List<? super List<Integer>>
 no | Number[] | List<List<? extends Number>>
 no | Number[] | Comparable<List<Integer>>
+no | Number[] | Outer.Nested<String>
+no | Number[] | Outer.Nested<Integer>
+no | Number[] | Outer.Nested<?>
+no | Number[] | Outer.Nested<? extends Number>
+no | Number[] | Outer<Integer>.Sub
+no | Number[] | Outer<String>.Sub
+no | Number[] | List<Outer.Nested<String>>
+no | Number[] | List<? extends Outer.Nested<?>>
 no | Object[] | int
 no | Object[] | long
 no | Object[] | double
@@ -4705,6 +5081,14 @@ no | Object[] | List<List<List<Integer>>>
 no | Object[] | List<? super List<Integer>>
 no | Object[] | List<List<? extends Number>>
 no | Object[] | Comparable<List<Integer>>
+no | Object[] | Outer.Nested<String>
+no | Object[] | Outer.Nested<Integer>
+no | Object[] | Outer.Nested<?>
+no | Object[] | Outer.Nested<? extends Number>
+no | Object[] | Outer<Integer>.Sub
+no | Object[] | Outer<String>.Sub
+no | Object[] | List<Outer.Nested<String>>
+no | Object[] | List<? extends Outer.Nested<?>>
 no | String[] | int
 no | String[] | long
 no | String[] | double
@@ -4803,6 +5187,14 @@ no | String[] | List<List<List<Integer>>>
 no | String[] | List<? super List<Integer>>
 no | String[] | List<List<? extends Number>>
 no | String[] | Comparable<List<Integer>>
+no | String[] | Outer.Nested<String>
+no | String[] | Outer.Nested<Integer>
+no | String[] | Outer.Nested<?>
+no | String[] | Outer.Nested<? extends Number>
+no | String[] | Outer<Integer>.Sub
+no | String[] | Outer<String>.Sub
+no | String[] | List<Outer.Nested<String>>
+no | String[] | List<? extends Outer.Nested<?>>
 no | Object[][] | int
 no | Object[][] | long
 no | Object[][] | double
@@ -4901,6 +5293,14 @@ no | Object[][] | List<List<List<Integer>>>
 no | Object[][] | List<? super List<Integer>>
 no | Object[][] | List<List<? extends Number>>
 no | Object[][] | Comparable<List<Integer>>
+no | Object[][] | Outer.Nested<String>
+no | Object[][] | Outer.Nested<Integer>
+no | Object[][] | Outer.Nested<?>
+no | Object[][] | Outer.Nested<? extends Number>
+no | Object[][] | Outer<Integer>.Sub
+no | Object[][] | Outer<String>.Sub
+no | Object[][] | List<Outer.Nested<String>>
+no | Object[][] | List<? extends Outer.Nested<?>>
 no | String[][] | int
 no | String[][] | long
 no | String[][] | double
@@ -4999,6 +5399,14 @@ no | String[][] | List<List<List<Integer>>>
 no | String[][] | List<? super List<Integer>>
 no | String[][] | List<List<? extends Number>>
 no | String[][] | Comparable<List<Integer>>
+no | String[][] | Outer.Nested<String>
+no | String[][] | Outer.Nested<Integer>
+no | String[][] | Outer.Nested<?>
+no | String[][] | Outer.Nested<? extends Number>
+no | String[][] | Outer<Integer>.Sub
+no | String[][] | Outer<String>.Sub
+no | String[][] | List<Outer.Nested<String>>
+no | String[][] | List<? extends Outer.Nested<?>>
 no | Serializable[] | int
 no | Serializable[] | long
 no | Serializable[] | double
@@ -5097,6 +5505,14 @@ no | Serializable[] | List<List<List<Integer>>>
 no | Serializable[] | List<? super List<Integer>>
 no | Serializable[] | List<List<? extends Number>>
 no | Serializable[] | Comparable<List<Integer>>
+no | Serializable[] | Outer.Nested<String>
+no | Serializable[] | Outer.Nested<Integer>
+no | Serializable[] | Outer.Nested<?>
+no | Serializable[] | Outer.Nested<? extends Number>
+no | Serializable[] | Outer<Integer>.Sub
+no | Serializable[] | Outer<String>.Sub
+no | Serializable[] | List<Outer.Nested<String>>
+no | Serializable[] | List<? extends Outer.Nested<?>>
 no | Cloneable[] | int
 no | Cloneable[] | long
 no | Cloneable[] | double
@@ -5195,6 +5611,14 @@ no | Cloneable[] | List<List<List<Integer>>>
 no | Cloneable[] | List<? super List<Integer>>
 no | Cloneable[] | List<List<? extends Number>>
 no | Cloneable[] | Comparable<List<Integer>>
+no | Cloneable[] | Outer.Nested<String>
+no | Cloneable[] | Outer.Nested<Integer>
+no | Cloneable[] | Outer.Nested<?>
+no | Cloneable[] | Outer.Nested<? extends Number>
+no | Cloneable[] | Outer<Integer>.Sub
+no | Cloneable[] | Outer<String>.Sub
+no | Cloneable[] | List<Outer.Nested<String>>
+no | Cloneable[] | List<? extends Outer.Nested<?>>
 no | List<String>[] | int
 no | List<String>[] | long
 no | List<String>[] | double
@@ -5293,6 +5717,14 @@ no | List<String>[] | List<List<List<Integer>>>
 no | List<String>[] | List<? super List<Integer>>
 no | List<String>[] | List<List<? extends Number>>
 no | List<String>[] | Comparable<List<Integer>>
+no | List<String>[] | Outer.Nested<String>
+no | List<String>[] | Outer.Nested<Integer>
+no | List<String>[] | Outer.Nested<?>
+no | List<String>[] | Outer.Nested<? extends Number>
+no | List<String>[] | Outer<Integer>.Sub
+no | List<String>[] | Outer<String>.Sub
+no | List<String>[] | List<Outer.Nested<String>>
+no | List<String>[] | List<? extends Outer.Nested<?>>
 no | List<?>[] | int
 no | List<?>[] | long
 no | List<?>[] | double
@@ -5391,6 +5823,14 @@ no | List<?>[] | List<List<List<Integer>>>
 no | List<?>[] | List<? super List<Integer>>
 no | List<?>[] | List<List<? extends Number>>
 no | List<?>[] | Comparable<List<Integer>>
+no | List<?>[] | Outer.Nested<String>
+no | List<?>[] | Outer.Nested<Integer>
+no | List<?>[] | Outer.Nested<?>
+no | List<?>[] | Outer.Nested<? extends Number>
+no | List<?>[] | Outer<Integer>.Sub
+no | List<?>[] | Outer<String>.Sub
+no | List<?>[] | List<Outer.Nested<String>>
+no | List<?>[] | List<? extends Outer.Nested<?>>
 no | List[] | int
 no | List[] | long
 no | List[] | double
@@ -5489,6 +5929,14 @@ no | List[] | List<List<List<Integer>>>
 no | List[] | List<? super List<Integer>>
 no | List[] | List<List<? extends Number>>
 no | List[] | Comparable<List<Integer>>
+no | List[] | Outer.Nested<String>
+no | List[] | Outer.Nested<Integer>
+no | List[] | Outer.Nested<?>
+no | List[] | Outer.Nested<? extends Number>
+no | List[] | Outer<Integer>.Sub
+no | List[] | Outer<String>.Sub
+no | List[] | List<Outer.Nested<String>>
+no | List[] | List<? extends Outer.Nested<?>>
 no | Comparable<String>[] | int
 no | Comparable<String>[] | long
 no | Comparable<String>[] | double
@@ -5587,6 +6035,14 @@ no | Comparable<String>[] | List<List<List<Integer>>>
 no | Comparable<String>[] | List<? super List<Integer>>
 no | Comparable<String>[] | List<List<? extends Number>>
 no | Comparable<String>[] | Comparable<List<Integer>>
+no | Comparable<String>[] | Outer.Nested<String>
+no | Comparable<String>[] | Outer.Nested<Integer>
+no | Comparable<String>[] | Outer.Nested<?>
+no | Comparable<String>[] | Outer.Nested<? extends Number>
+no | Comparable<String>[] | Outer<Integer>.Sub
+no | Comparable<String>[] | Outer<String>.Sub
+no | Comparable<String>[] | List<Outer.Nested<String>>
+no | Comparable<String>[] | List<? extends Outer.Nested<?>>
 no | Outer<String>.Inner | int
 no | Outer<String>.Inner | long
 no | Outer<String>.Inner | double
@@ -5685,6 +6141,14 @@ no | Outer<String>.Inner | List<List<List<Integer>>>
 no | Outer<String>.Inner | List<? super List<Integer>>
 no | Outer<String>.Inner | List<List<? extends Number>>
 no | Outer<String>.Inner | Comparable<List<Integer>>
+no | Outer<String>.Inner | Outer.Nested<String>
+no | Outer<String>.Inner | Outer.Nested<Integer>
+no | Outer<String>.Inner | Outer.Nested<?>
+no | Outer<String>.Inner | Outer.Nested<? extends Number>
+no | Outer<String>.Inner | Outer<Integer>.Sub
+no | Outer<String>.Inner | Outer<String>.Sub
+no | Outer<String>.Inner | List<Outer.Nested<String>>
+no | Outer<String>.Inner | List<? extends Outer.Nested<?>>
 no | Outer<Integer>.Inner | int
 no | Outer<Integer>.Inner | long
 no | Outer<Integer>.Inner | double
@@ -5783,6 +6247,14 @@ no | Outer<Integer>.Inner | List<List<List<Integer>>>
 no | Outer<Integer>.Inner | List<? super List<Integer>>
 no | Outer<Integer>.Inner | List<List<? extends Number>>
 no | Outer<Integer>.Inner | Comparable<List<Integer>>
+no | Outer<Integer>.Inner | Outer.Nested<String>
+no | Outer<Integer>.Inner | Outer.Nested<Integer>
+no | Outer<Integer>.Inner | Outer.Nested<?>
+no | Outer<Integer>.Inner | Outer.Nested<? extends Number>
+no | Outer<Integer>.Inner | Outer<Integer>.Sub
+no | Outer<Integer>.Inner | Outer<String>.Sub
+no | Outer<Integer>.Inner | List<Outer.Nested<String>>
+no | Outer<Integer>.Inner | List<? extends Outer.Nested<?>>
 no | Outer<?>.Inner | int
 no | Outer<?>.Inner | long
 no | Outer<?>.Inner | double
@@ -5881,6 +6353,14 @@ no | Outer<?>.Inner | List<List<List<Integer>>>
 no | Outer<?>.Inner | List<? super List<Integer>>
 no | Outer<?>.Inner | List<List<? extends Number>>
 no | Outer<?>.Inner | Comparable<List<Integer>>
+no | Outer<?>.Inner | Outer.Nested<String>
+no | Outer<?>.Inner | Outer.Nested<Integer>
+no | Outer<?>.Inner | Outer.Nested<?>
+no | Outer<?>.Inner | Outer.Nested<? extends Number>
+no | Outer<?>.Inner | Outer<Integer>.Sub
+no | Outer<?>.Inner | Outer<String>.Sub
+no | Outer<?>.Inner | List<Outer.Nested<String>>
+no | Outer<?>.Inner | List<? extends Outer.Nested<?>>
 no | Outer.Inner | int
 no | Outer.Inner | long
 no | Outer.Inner | double
@@ -5979,6 +6459,14 @@ no | Outer.Inner | List<List<List<Integer>>>
 no | Outer.Inner | List<? super List<Integer>>
 no | Outer.Inner | List<List<? extends Number>>
 no | Outer.Inner | Comparable<List<Integer>>
+no | Outer.Inner | Outer.Nested<String>
+no | Outer.Inner | Outer.Nested<Integer>
+no | Outer.Inner | Outer.Nested<?>
+no | Outer.Inner | Outer.Nested<? extends Number>
+no | Outer.Inner | Outer<Integer>.Sub
+no | Outer.Inner | Outer<String>.Sub
+no | Outer.Inner | List<Outer.Nested<String>>
+no | Outer.Inner | List<? extends Outer.Nested<?>>
 no | TimeUnit | int
 no | TimeUnit | long
 no | TimeUnit | double
@@ -6077,6 +6565,14 @@ no | TimeUnit | List<List<List<Integer>>>
 no | TimeUnit | List<? super List<Integer>>
 no | TimeUnit | List<List<? extends Number>>
 no | TimeUnit | Comparable<List<Integer>>
+no | TimeUnit | Outer.Nested<String>
+no | TimeUnit | Outer.Nested<Integer>
+no | TimeUnit | Outer.Nested<?>
+no | TimeUnit | Outer.Nested<? extends Number>
+no | TimeUnit | Outer<Integer>.Sub
+no | TimeUnit | Outer<String>.Sub
+no | TimeUnit | List<Outer.Nested<String>>
+no | TimeUnit | List<? extends Outer.Nested<?>>
 no | Enum<TimeUnit> | int
 no | Enum<TimeUnit> | long
 no | Enum<TimeUnit> | double
@@ -6175,6 +6671,14 @@ no | Enum<TimeUnit> | List<List<List<Integer>>>
 no | Enum<TimeUnit> | List<? super List<Integer>>
 no | Enum<TimeUnit> | List<List<? extends Number>>
 no | Enum<TimeUnit> | Comparable<List<Integer>>
+no | Enum<TimeUnit> | Outer.Nested<String>
+no | Enum<TimeUnit> | Outer.Nested<Integer>
+no | Enum<TimeUnit> | Outer.Nested<?>
+no | Enum<TimeUnit> | Outer.Nested<? extends Number>
+no | Enum<TimeUnit> | Outer<Integer>.Sub
+no | Enum<TimeUnit> | Outer<String>.Sub
+no | Enum<TimeUnit> | List<Outer.Nested<String>>
+no | Enum<TimeUnit> | List<? extends Outer.Nested<?>>
 no | Comparable<TimeUnit> | int
 no | Comparable<TimeUnit> | long
 no | Comparable<TimeUnit> | double
@@ -6273,6 +6777,14 @@ no | Comparable<TimeUnit> | List<List<List<Integer>>>
 no | Comparable<TimeUnit> | List<? super List<Integer>>
 no | Comparable<TimeUnit> | List<List<? extends Number>>
 no | Comparable<TimeUnit> | Comparable<List<Integer>>
+no | Comparable<TimeUnit> | Outer.Nested<String>
+no | Comparable<TimeUnit> | Outer.Nested<Integer>
+no | Comparable<TimeUnit> | Outer.Nested<?>
+no | Comparable<TimeUnit> | Outer.Nested<? extends Number>
+no | Comparable<TimeUnit> | Outer<Integer>.Sub
+no | Comparable<TimeUnit> | Outer<String>.Sub
+no | Comparable<TimeUnit> | List<Outer.Nested<String>>
+no | Comparable<TimeUnit> | List<? extends Outer.Nested<?>>
 no | Enum<?> | int
 no | Enum<?> | long
 no | Enum<?> | double
@@ -6371,6 +6883,14 @@ no | Enum<?> | List<List<List<Integer>>>
 no | Enum<?> | List<? super List<Integer>>
 no | Enum<?> | List<List<? extends Number>>
 no | Enum<?> | Comparable<List<Integer>>
+no | Enum<?> | Outer.Nested<String>
+no | Enum<?> | Outer.Nested<Integer>
+no | Enum<?> | Outer.Nested<?>
+no | Enum<?> | Outer.Nested<? extends Number>
+no | Enum<?> | Outer<Integer>.Sub
+no | Enum<?> | Outer<String>.Sub
+no | Enum<?> | List<Outer.Nested<String>>
+no | Enum<?> | List<? extends Outer.Nested<?>>
 no | N | int
 no | N | long
 no | N | double
@@ -6469,6 +6989,14 @@ no | N | List<List<List<Integer>>>
 no | N | List<? super List<Integer>>
 no | N | List<List<? extends Number>>
 no | N | Comparable<List<Integer>>
+no | N | Outer.Nested<String>
+no | N | Outer.Nested<Integer>
+no | N | Outer.Nested<?>
+no | N | Outer.Nested<? extends Number>
+no | N | Outer<Integer>.Sub
+no | N | Outer<String>.Sub
+no | N | List<Outer.Nested<String>>
+no | N | List<? extends Outer.Nested<?>>
 no | T | int
 no | T | long
 no | T | double
@@ -6567,6 +7095,14 @@ no | T | List<List<List<Integer>>>
 no | T | List<? super List<Integer>>
 no | T | List<List<? extends Number>>
 no | T | Comparable<List<Integer>>
+no | T | Outer.Nested<String>
+no | T | Outer.Nested<Integer>
+no | T | Outer.Nested<?>
+no | T | Outer.Nested<? extends Number>
+no | T | Outer<Integer>.Sub
+no | T | Outer<String>.Sub
+no | T | List<Outer.Nested<String>>
+no | T | List<? extends Outer.Nested<?>>
 no | L | int
 no | L | long
 no | L | double
@@ -6665,6 +7201,14 @@ no | L | List<List<List<Integer>>>
 no | L | List<? super List<Integer>>
 no | L | List<List<? extends Number>>
 no | L | Comparable<List<Integer>>
+no | L | Outer.Nested<String>
+no | L | Outer.Nested<Integer>
+no | L | Outer.Nested<?>
+no | L | Outer.Nested<? extends Number>
+no | L | Outer<Integer>.Sub
+no | L | Outer<String>.Sub
+no | L | List<Outer.Nested<String>>
+no | L | List<? extends Outer.Nested<?>>
 no | N[] | int
 no | N[] | long
 no | N[] | double
@@ -6763,6 +7307,14 @@ no | N[] | List<List<List<Integer>>>
 no | N[] | List<? super List<Integer>>
 no | N[] | List<List<? extends Number>>
 no | N[] | Comparable<List<Integer>>
+no | N[] | Outer.Nested<String>
+no | N[] | Outer.Nested<Integer>
+no | N[] | Outer.Nested<?>
+no | N[] | Outer.Nested<? extends Number>
+no | N[] | Outer<Integer>.Sub
+no | N[] | Outer<String>.Sub
+no | N[] | List<Outer.Nested<String>>
+no | N[] | List<? extends Outer.Nested<?>>
 no | T[] | int
 no | T[] | long
 no | T[] | double
@@ -6861,6 +7413,14 @@ no | T[] | List<List<List<Integer>>>
 no | T[] | List<? super List<Integer>>
 no | T[] | List<List<? extends Number>>
 no | T[] | Comparable<List<Integer>>
+no | T[] | Outer.Nested<String>
+no | T[] | Outer.Nested<Integer>
+no | T[] | Outer.Nested<?>
+no | T[] | Outer.Nested<? extends Number>
+no | T[] | Outer<Integer>.Sub
+no | T[] | Outer<String>.Sub
+no | T[] | List<Outer.Nested<String>>
+no | T[] | List<? extends Outer.Nested<?>>
 no | List<N> | int
 no | List<N> | long
 no | List<N> | double
@@ -6959,6 +7519,14 @@ no | List<N> | List<List<List<Integer>>>
 no | List<N> | List<? super List<Integer>>
 no | List<N> | List<List<? extends Number>>
 no | List<N> | Comparable<List<Integer>>
+no | List<N> | Outer.Nested<String>
+no | List<N> | Outer.Nested<Integer>
+no | List<N> | Outer.Nested<?>
+no | List<N> | Outer.Nested<? extends Number>
+no | List<N> | Outer<Integer>.Sub
+no | List<N> | Outer<String>.Sub
+no | List<N> | List<Outer.Nested<String>>
+no | List<N> | List<? extends Outer.Nested<?>>
 no | List<T> | int
 no | List<T> | long
 no | List<T> | double
@@ -7057,6 +7625,14 @@ no | List<T> | List<List<List<Integer>>>
 no | List<T> | List<? super List<Integer>>
 no | List<T> | List<List<? extends Number>>
 no | List<T> | Comparable<List<Integer>>
+no | List<T> | Outer.Nested<String>
+no | List<T> | Outer.Nested<Integer>
+no | List<T> | Outer.Nested<?>
+no | List<T> | Outer.Nested<? extends Number>
+no | List<T> | Outer<Integer>.Sub
+no | List<T> | Outer<String>.Sub
+no | List<T> | List<Outer.Nested<String>>
+no | List<T> | List<? extends Outer.Nested<?>>
 no | List<? extends N> | int
 no | List<? extends N> | long
 no | List<? extends N> | double
@@ -7155,6 +7731,14 @@ no | List<? extends N> | List<List<List<Integer>>>
 no | List<? extends N> | List<? super List<Integer>>
 no | List<? extends N> | List<List<? extends Number>>
 no | List<? extends N> | Comparable<List<Integer>>
+no | List<? extends N> | Outer.Nested<String>
+no | List<? extends N> | Outer.Nested<Integer>
+no | List<? extends N> | Outer.Nested<?>
+no | List<? extends N> | Outer.Nested<? extends Number>
+no | List<? extends N> | Outer<Integer>.Sub
+no | List<? extends N> | Outer<String>.Sub
+no | List<? extends N> | List<Outer.Nested<String>>
+no | List<? extends N> | List<? extends Outer.Nested<?>>
 no | List<? super N> | int
 no | List<? super N> | long
 no | List<? super N> | double
@@ -7253,6 +7837,14 @@ no | List<? super N> | List<List<List<Integer>>>
 no | List<? super N> | List<? super List<Integer>>
 no | List<? super N> | List<List<? extends Number>>
 no | List<? super N> | Comparable<List<Integer>>
+no | List<? super N> | Outer.Nested<String>
+no | List<? super N> | Outer.Nested<Integer>
+no | List<? super N> | Outer.Nested<?>
+no | List<? super N> | Outer.Nested<? extends Number>
+no | List<? super N> | Outer<Integer>.Sub
+no | List<? super N> | Outer<String>.Sub
+no | List<? super N> | List<Outer.Nested<String>>
+no | List<? super N> | List<? extends Outer.Nested<?>>
 no | List<List> | int
 no | List<List> | long
 no | List<List> | double
@@ -7351,6 +7943,14 @@ no | List<List> | List<List<List<Integer>>>
 yes | List<List> | List<? super List<Integer>>
 no | List<List> | List<List<? extends Number>>
 no | List<List> | Comparable<List<Integer>>
+no | List<List> | Outer.Nested<String>
+no | List<List> | Outer.Nested<Integer>
+no | List<List> | Outer.Nested<?>
+no | List<List> | Outer.Nested<? extends Number>
+no | List<List> | Outer<Integer>.Sub
+no | List<List> | Outer<String>.Sub
+no | List<List> | List<Outer.Nested<String>>
+no | List<List> | List<? extends Outer.Nested<?>>
 no | List<? extends List> | int
 no | List<? extends List> | long
 no | List<? extends List> | double
@@ -7449,6 +8049,14 @@ no | List<? extends List> | List<List<List<Integer>>>
 no | List<? extends List> | List<? super List<Integer>>
 no | List<? extends List> | List<List<? extends Number>>
 no | List<? extends List> | Comparable<List<Integer>>
+no | List<? extends List> | Outer.Nested<String>
+no | List<? extends List> | Outer.Nested<Integer>
+no | List<? extends List> | Outer.Nested<?>
+no | List<? extends List> | Outer.Nested<? extends Number>
+no | List<? extends List> | Outer<Integer>.Sub
+no | List<? extends List> | Outer<String>.Sub
+no | List<? extends List> | List<Outer.Nested<String>>
+no | List<? extends List> | List<? extends Outer.Nested<?>>
 no | List<ArrayList> | int
 no | List<ArrayList> | long
 no | List<ArrayList> | double
@@ -7547,6 +8155,14 @@ no | List<ArrayList> | List<List<List<Integer>>>
 no | List<ArrayList> | List<? super List<Integer>>
 no | List<ArrayList> | List<List<? extends Number>>
 no | List<ArrayList> | Comparable<List<Integer>>
+no | List<ArrayList> | Outer.Nested<String>
+no | List<ArrayList> | Outer.Nested<Integer>
+no | List<ArrayList> | Outer.Nested<?>
+no | List<ArrayList> | Outer.Nested<? extends Number>
+no | List<ArrayList> | Outer<Integer>.Sub
+no | List<ArrayList> | Outer<String>.Sub
+no | List<ArrayList> | List<Outer.Nested<String>>
+no | List<ArrayList> | List<? extends Outer.Nested<?>>
 no | Collection<? extends List> | int
 no | Collection<? extends List> | long
 no | Collection<? extends List> | double
@@ -7645,6 +8261,14 @@ no | Collection<? extends List> | List<List<List<Integer>>>
 no | Collection<? extends List> | List<? super List<Integer>>
 no | Collection<? extends List> | List<List<? extends Number>>
 no | Collection<? extends List> | Comparable<List<Integer>>
+no | Collection<? extends List> | Outer.Nested<String>
+no | Collection<? extends List> | Outer.Nested<Integer>
+no | Collection<? extends List> | Outer.Nested<?>
+no | Collection<? extends List> | Outer.Nested<? extends Number>
+no | Collection<? extends List> | Outer<Integer>.Sub
+no | Collection<? extends List> | Outer<String>.Sub
+no | Collection<? extends List> | List<Outer.Nested<String>>
+no | Collection<? extends List> | List<? extends Outer.Nested<?>>
 no | List<? extends Comparable<?>> | int
 no | List<? extends Comparable<?>> | long
 no | List<? extends Comparable<?>> | double
@@ -7743,6 +8367,14 @@ no | List<? extends Comparable<?>> | List<List<List<Integer>>>
 no | List<? extends Comparable<?>> | List<? super List<Integer>>
 no | List<? extends Comparable<?>> | List<List<? extends Number>>
 no | List<? extends Comparable<?>> | Comparable<List<Integer>>
+no | List<? extends Comparable<?>> | Outer.Nested<String>
+no | List<? extends Comparable<?>> | Outer.Nested<Integer>
+no | List<? extends Comparable<?>> | Outer.Nested<?>
+no | List<? extends Comparable<?>> | Outer.Nested<? extends Number>
+no | List<? extends Comparable<?>> | Outer<Integer>.Sub
+no | List<? extends Comparable<?>> | Outer<String>.Sub
+no | List<? extends Comparable<?>> | List<Outer.Nested<String>>
+no | List<? extends Comparable<?>> | List<? extends Outer.Nested<?>>
 no | List<ArrayList<Integer>> | int
 no | List<ArrayList<Integer>> | long
 no | List<ArrayList<Integer>> | double
@@ -7841,6 +8473,14 @@ no | List<ArrayList<Integer>> | List<List<List<Integer>>>
 no | List<ArrayList<Integer>> | List<? super List<Integer>>
 no | List<ArrayList<Integer>> | List<List<? extends Number>>
 no | List<ArrayList<Integer>> | Comparable<List<Integer>>
+no | List<ArrayList<Integer>> | Outer.Nested<String>
+no | List<ArrayList<Integer>> | Outer.Nested<Integer>
+no | List<ArrayList<Integer>> | Outer.Nested<?>
+no | List<ArrayList<Integer>> | Outer.Nested<? extends Number>
+no | List<ArrayList<Integer>> | Outer<Integer>.Sub
+no | List<ArrayList<Integer>> | Outer<String>.Sub
+no | List<ArrayList<Integer>> | List<Outer.Nested<String>>
+no | List<ArrayList<Integer>> | List<? extends Outer.Nested<?>>
 no | List<List<Integer>> | int
 no | List<List<Integer>> | long
 no | List<List<Integer>> | double
@@ -7939,6 +8579,14 @@ no | List<List<Integer>> | List<List<List<Integer>>>
 yes | List<List<Integer>> | List<? super List<Integer>>
 no | List<List<Integer>> | List<List<? extends Number>>
 no | List<List<Integer>> | Comparable<List<Integer>>
+no | List<List<Integer>> | Outer.Nested<String>
+no | List<List<Integer>> | Outer.Nested<Integer>
+no | List<List<Integer>> | Outer.Nested<?>
+no | List<List<Integer>> | Outer.Nested<? extends Number>
+no | List<List<Integer>> | Outer<Integer>.Sub
+no | List<List<Integer>> | Outer<String>.Sub
+no | List<List<Integer>> | List<Outer.Nested<String>>
+no | List<List<Integer>> | List<? extends Outer.Nested<?>>
 no | List<? extends List<?>> | int
 no | List<? extends List<?>> | long
 no | List<? extends List<?>> | double
@@ -8037,6 +8685,14 @@ no | List<? extends List<?>> | List<List<List<Integer>>>
 no | List<? extends List<?>> | List<? super List<Integer>>
 no | List<? extends List<?>> | List<List<? extends Number>>
 no | List<? extends List<?>> | Comparable<List<Integer>>
+no | List<? extends List<?>> | Outer.Nested<String>
+no | List<? extends List<?>> | Outer.Nested<Integer>
+no | List<? extends List<?>> | Outer.Nested<?>
+no | List<? extends List<?>> | Outer.Nested<? extends Number>
+no | List<? extends List<?>> | Outer<Integer>.Sub
+no | List<? extends List<?>> | Outer<String>.Sub
+no | List<? extends List<?>> | List<Outer.Nested<String>>
+no | List<? extends List<?>> | List<? extends Outer.Nested<?>>
 no | Collection<? extends Collection<? extends Number>> | int
 no | Collection<? extends Collection<? extends Number>> | long
 no | Collection<? extends Collection<? extends Number>> | double
@@ -8135,6 +8791,14 @@ no | Collection<? extends Collection<? extends Number>> | List<List<List<Integer
 no | Collection<? extends Collection<? extends Number>> | List<? super List<Integer>>
 no | Collection<? extends Collection<? extends Number>> | List<List<? extends Number>>
 no | Collection<? extends Collection<? extends Number>> | Comparable<List<Integer>>
+no | Collection<? extends Collection<? extends Number>> | Outer.Nested<String>
+no | Collection<? extends Collection<? extends Number>> | Outer.Nested<Integer>
+no | Collection<? extends Collection<? extends Number>> | Outer.Nested<?>
+no | Collection<? extends Collection<? extends Number>> | Outer.Nested<? extends Number>
+no | Collection<? extends Collection<? extends Number>> | Outer<Integer>.Sub
+no | Collection<? extends Collection<? extends Number>> | Outer<String>.Sub
+no | Collection<? extends Collection<? extends Number>> | List<Outer.Nested<String>>
+no | Collection<? extends Collection<? extends Number>> | List<? extends Outer.Nested<?>>
 no | Iterable<? extends Iterable<? extends Comparable<?>>> | int
 no | Iterable<? extends Iterable<? extends Comparable<?>>> | long
 no | Iterable<? extends Iterable<? extends Comparable<?>>> | double
@@ -8233,6 +8897,14 @@ no | Iterable<? extends Iterable<? extends Comparable<?>>> | List<List<List<Inte
 no | Iterable<? extends Iterable<? extends Comparable<?>>> | List<? super List<Integer>>
 no | Iterable<? extends Iterable<? extends Comparable<?>>> | List<List<? extends Number>>
 no | Iterable<? extends Iterable<? extends Comparable<?>>> | Comparable<List<Integer>>
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | Outer.Nested<String>
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | Outer.Nested<Integer>
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | Outer.Nested<?>
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | Outer.Nested<? extends Number>
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | Outer<Integer>.Sub
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | Outer<String>.Sub
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | List<Outer.Nested<String>>
+no | Iterable<? extends Iterable<? extends Comparable<?>>> | List<? extends Outer.Nested<?>>
 no | Map<String, List<Integer>> | int
 no | Map<String, List<Integer>> | long
 no | Map<String, List<Integer>> | double
@@ -8331,6 +9003,14 @@ no | Map<String, List<Integer>> | List<List<List<Integer>>>
 no | Map<String, List<Integer>> | List<? super List<Integer>>
 no | Map<String, List<Integer>> | List<List<? extends Number>>
 no | Map<String, List<Integer>> | Comparable<List<Integer>>
+no | Map<String, List<Integer>> | Outer.Nested<String>
+no | Map<String, List<Integer>> | Outer.Nested<Integer>
+no | Map<String, List<Integer>> | Outer.Nested<?>
+no | Map<String, List<Integer>> | Outer.Nested<? extends Number>
+no | Map<String, List<Integer>> | Outer<Integer>.Sub
+no | Map<String, List<Integer>> | Outer<String>.Sub
+no | Map<String, List<Integer>> | List<Outer.Nested<String>>
+no | Map<String, List<Integer>> | List<? extends Outer.Nested<?>>
 no | Map<String, ? extends List<? extends Number>> | int
 no | Map<String, ? extends List<? extends Number>> | long
 no | Map<String, ? extends List<? extends Number>> | double
@@ -8429,6 +9109,14 @@ no | Map<String, ? extends List<? extends Number>> | List<List<List<Integer>>>
 no | Map<String, ? extends List<? extends Number>> | List<? super List<Integer>>
 no | Map<String, ? extends List<? extends Number>> | List<List<? extends Number>>
 no | Map<String, ? extends List<? extends Number>> | Comparable<List<Integer>>
+no | Map<String, ? extends List<? extends Number>> | Outer.Nested<String>
+no | Map<String, ? extends List<? extends Number>> | Outer.Nested<Integer>
+no | Map<String, ? extends List<? extends Number>> | Outer.Nested<?>
+no | Map<String, ? extends List<? extends Number>> | Outer.Nested<? extends Number>
+no | Map<String, ? extends List<? extends Number>> | Outer<Integer>.Sub
+no | Map<String, ? extends List<? extends Number>> | Outer<String>.Sub
+no | Map<String, ? extends List<? extends Number>> | List<Outer.Nested<String>>
+no | Map<String, ? extends List<? extends Number>> | List<? extends Outer.Nested<?>>
 no | Map<? extends CharSequence, ? extends Collection<?>> | int
 no | Map<? extends CharSequence, ? extends Collection<?>> | long
 no | Map<? extends CharSequence, ? extends Collection<?>> | double
@@ -8527,6 +9215,14 @@ no | Map<? extends CharSequence, ? extends Collection<?>> | List<List<List<Integ
 no | Map<? extends CharSequence, ? extends Collection<?>> | List<? super List<Integer>>
 no | Map<? extends CharSequence, ? extends Collection<?>> | List<List<? extends Number>>
 no | Map<? extends CharSequence, ? extends Collection<?>> | Comparable<List<Integer>>
+no | Map<? extends CharSequence, ? extends Collection<?>> | Outer.Nested<String>
+no | Map<? extends CharSequence, ? extends Collection<?>> | Outer.Nested<Integer>
+no | Map<? extends CharSequence, ? extends Collection<?>> | Outer.Nested<?>
+no | Map<? extends CharSequence, ? extends Collection<?>> | Outer.Nested<? extends Number>
+no | Map<? extends CharSequence, ? extends Collection<?>> | Outer<Integer>.Sub
+no | Map<? extends CharSequence, ? extends Collection<?>> | Outer<String>.Sub
+no | Map<? extends CharSequence, ? extends Collection<?>> | List<Outer.Nested<String>>
+no | Map<? extends CharSequence, ? extends Collection<?>> | List<? extends Outer.Nested<?>>
 no | List<Class<Integer>> | int
 no | List<Class<Integer>> | long
 no | List<Class<Integer>> | double
@@ -8625,6 +9321,14 @@ no | List<Class<Integer>> | List<List<List<Integer>>>
 no | List<Class<Integer>> | List<? super List<Integer>>
 no | List<Class<Integer>> | List<List<? extends Number>>
 no | List<Class<Integer>> | Comparable<List<Integer>>
+no | List<Class<Integer>> | Outer.Nested<String>
+no | List<Class<Integer>> | Outer.Nested<Integer>
+no | List<Class<Integer>> | Outer.Nested<?>
+no | List<Class<Integer>> | Outer.Nested<? extends Number>
+no | List<Class<Integer>> | Outer<Integer>.Sub
+no | List<Class<Integer>> | Outer<String>.Sub
+no | List<Class<Integer>> | List<Outer.Nested<String>>
+no | List<Class<Integer>> | List<? extends Outer.Nested<?>>
 no | List<? extends Class<?>> | int
 no | List<? extends Class<?>> | long
 no | List<? extends Class<?>> | double
@@ -8723,6 +9427,14 @@ no | List<? extends Class<?>> | List<List<List<Integer>>>
 no | List<? extends Class<?>> | List<? super List<Integer>>
 no | List<? extends Class<?>> | List<List<? extends Number>>
 no | List<? extends Class<?>> | Comparable<List<Integer>>
+no | List<? extends Class<?>> | Outer.Nested<String>
+no | List<? extends Class<?>> | Outer.Nested<Integer>
+no | List<? extends Class<?>> | Outer.Nested<?>
+no | List<? extends Class<?>> | Outer.Nested<? extends Number>
+no | List<? extends Class<?>> | Outer<Integer>.Sub
+no | List<? extends Class<?>> | Outer<String>.Sub
+no | List<? extends Class<?>> | List<Outer.Nested<String>>
+no | List<? extends Class<?>> | List<? extends Outer.Nested<?>>
 no | List<TimeUnit> | int
 no | List<TimeUnit> | long
 no | List<TimeUnit> | double
@@ -8821,6 +9533,14 @@ no | List<TimeUnit> | List<List<List<Integer>>>
 no | List<TimeUnit> | List<? super List<Integer>>
 no | List<TimeUnit> | List<List<? extends Number>>
 no | List<TimeUnit> | Comparable<List<Integer>>
+no | List<TimeUnit> | Outer.Nested<String>
+no | List<TimeUnit> | Outer.Nested<Integer>
+no | List<TimeUnit> | Outer.Nested<?>
+no | List<TimeUnit> | Outer.Nested<? extends Number>
+no | List<TimeUnit> | Outer<Integer>.Sub
+no | List<TimeUnit> | Outer<String>.Sub
+no | List<TimeUnit> | List<Outer.Nested<String>>
+no | List<TimeUnit> | List<? extends Outer.Nested<?>>
 no | List<? extends Enum<?>> | int
 no | List<? extends Enum<?>> | long
 no | List<? extends Enum<?>> | double
@@ -8919,6 +9639,14 @@ no | List<? extends Enum<?>> | List<List<List<Integer>>>
 no | List<? extends Enum<?>> | List<? super List<Integer>>
 no | List<? extends Enum<?>> | List<List<? extends Number>>
 no | List<? extends Enum<?>> | Comparable<List<Integer>>
+no | List<? extends Enum<?>> | Outer.Nested<String>
+no | List<? extends Enum<?>> | Outer.Nested<Integer>
+no | List<? extends Enum<?>> | Outer.Nested<?>
+no | List<? extends Enum<?>> | Outer.Nested<? extends Number>
+no | List<? extends Enum<?>> | Outer<Integer>.Sub
+no | List<? extends Enum<?>> | Outer<String>.Sub
+no | List<? extends Enum<?>> | List<Outer.Nested<String>>
+no | List<? extends Enum<?>> | List<? extends Outer.Nested<?>>
 no | List<? extends Comparable<? extends Enum<?>>> | int
 no | List<? extends Comparable<? extends Enum<?>>> | long
 no | List<? extends Comparable<? extends Enum<?>>> | double
@@ -9017,6 +9745,14 @@ no | List<? extends Comparable<? extends Enum<?>>> | List<List<List<Integer>>>
 no | List<? extends Comparable<? extends Enum<?>>> | List<? super List<Integer>>
 no | List<? extends Comparable<? extends Enum<?>>> | List<List<? extends Number>>
 no | List<? extends Comparable<? extends Enum<?>>> | Comparable<List<Integer>>
+no | List<? extends Comparable<? extends Enum<?>>> | Outer.Nested<String>
+no | List<? extends Comparable<? extends Enum<?>>> | Outer.Nested<Integer>
+no | List<? extends Comparable<? extends Enum<?>>> | Outer.Nested<?>
+no | List<? extends Comparable<? extends Enum<?>>> | Outer.Nested<? extends Number>
+no | List<? extends Comparable<? extends Enum<?>>> | Outer<Integer>.Sub
+no | List<? extends Comparable<? extends Enum<?>>> | Outer<String>.Sub
+no | List<? extends Comparable<? extends Enum<?>>> | List<Outer.Nested<String>>
+no | List<? extends Comparable<? extends Enum<?>>> | List<? extends Outer.Nested<?>>
 no | List<Outer<String>.Inner> | int
 no | List<Outer<String>.Inner> | long
 no | List<Outer<String>.Inner> | double
@@ -9115,6 +9851,14 @@ no | List<Outer<String>.Inner> | List<List<List<Integer>>>
 no | List<Outer<String>.Inner> | List<? super List<Integer>>
 no | List<Outer<String>.Inner> | List<List<? extends Number>>
 no | List<Outer<String>.Inner> | Comparable<List<Integer>>
+no | List<Outer<String>.Inner> | Outer.Nested<String>
+no | List<Outer<String>.Inner> | Outer.Nested<Integer>
+no | List<Outer<String>.Inner> | Outer.Nested<?>
+no | List<Outer<String>.Inner> | Outer.Nested<? extends Number>
+no | List<Outer<String>.Inner> | Outer<Integer>.Sub
+no | List<Outer<String>.Inner> | Outer<String>.Sub
+no | List<Outer<String>.Inner> | List<Outer.Nested<String>>
+no | List<Outer<String>.Inner> | List<? extends Outer.Nested<?>>
 no | List<? extends Outer<?>.Inner> | int
 no | List<? extends Outer<?>.Inner> | long
 no | List<? extends Outer<?>.Inner> | double
@@ -9213,6 +9957,14 @@ no | List<? extends Outer<?>.Inner> | List<List<List<Integer>>>
 no | List<? extends Outer<?>.Inner> | List<? super List<Integer>>
 no | List<? extends Outer<?>.Inner> | List<List<? extends Number>>
 no | List<? extends Outer<?>.Inner> | Comparable<List<Integer>>
+no | List<? extends Outer<?>.Inner> | Outer.Nested<String>
+no | List<? extends Outer<?>.Inner> | Outer.Nested<Integer>
+no | List<? extends Outer<?>.Inner> | Outer.Nested<?>
+no | List<? extends Outer<?>.Inner> | Outer.Nested<? extends Number>
+no | List<? extends Outer<?>.Inner> | Outer<Integer>.Sub
+no | List<? extends Outer<?>.Inner> | Outer<String>.Sub
+no | List<? extends Outer<?>.Inner> | List<Outer.Nested<String>>
+no | List<? extends Outer<?>.Inner> | List<? extends Outer.Nested<?>>
 no | List<List<List<Integer>>> | int
 no | List<List<List<Integer>>> | long
 no | List<List<List<Integer>>> | double
@@ -9311,6 +10063,14 @@ yes | List<List<List<Integer>>> | List<List<List<Integer>>>
 no | List<List<List<Integer>>> | List<? super List<Integer>>
 no | List<List<List<Integer>>> | List<List<? extends Number>>
 no | List<List<List<Integer>>> | Comparable<List<Integer>>
+no | List<List<List<Integer>>> | Outer.Nested<String>
+no | List<List<List<Integer>>> | Outer.Nested<Integer>
+no | List<List<List<Integer>>> | Outer.Nested<?>
+no | List<List<List<Integer>>> | Outer.Nested<? extends Number>
+no | List<List<List<Integer>>> | Outer<Integer>.Sub
+no | List<List<List<Integer>>> | Outer<String>.Sub
+no | List<List<List<Integer>>> | List<Outer.Nested<String>>
+no | List<List<List<Integer>>> | List<? extends Outer.Nested<?>>
 no | List<? super List<Integer>> | int
 no | List<? super List<Integer>> | long
 no | List<? super List<Integer>> | double
@@ -9409,6 +10169,14 @@ no | List<? super List<Integer>> | List<List<List<Integer>>>
 yes | List<? super List<Integer>> | List<? super List<Integer>>
 no | List<? super List<Integer>> | List<List<? extends Number>>
 no | List<? super List<Integer>> | Comparable<List<Integer>>
+no | List<? super List<Integer>> | Outer.Nested<String>
+no | List<? super List<Integer>> | Outer.Nested<Integer>
+no | List<? super List<Integer>> | Outer.Nested<?>
+no | List<? super List<Integer>> | Outer.Nested<? extends Number>
+no | List<? super List<Integer>> | Outer<Integer>.Sub
+no | List<? super List<Integer>> | Outer<String>.Sub
+no | List<? super List<Integer>> | List<Outer.Nested<String>>
+no | List<? super List<Integer>> | List<? extends Outer.Nested<?>>
 no | List<List<? extends Number>> | int
 no | List<List<? extends Number>> | long
 no | List<List<? extends Number>> | double
@@ -9507,6 +10275,14 @@ no | List<List<? extends Number>> | List<List<List<Integer>>>
 yes | List<List<? extends Number>> | List<? super List<Integer>>
 yes | List<List<? extends Number>> | List<List<? extends Number>>
 no | List<List<? extends Number>> | Comparable<List<Integer>>
+no | List<List<? extends Number>> | Outer.Nested<String>
+no | List<List<? extends Number>> | Outer.Nested<Integer>
+no | List<List<? extends Number>> | Outer.Nested<?>
+no | List<List<? extends Number>> | Outer.Nested<? extends Number>
+no | List<List<? extends Number>> | Outer<Integer>.Sub
+no | List<List<? extends Number>> | Outer<String>.Sub
+no | List<List<? extends Number>> | List<Outer.Nested<String>>
+no | List<List<? extends Number>> | List<? extends Outer.Nested<?>>
 no | Comparable<List<Integer>> | int
 no | Comparable<List<Integer>> | long
 no | Comparable<List<Integer>> | double
@@ -9605,3 +10381,859 @@ no | Comparable<List<Integer>> | List<List<List<Integer>>>
 no | Comparable<List<Integer>> | List<? super List<Integer>>
 no | Comparable<List<Integer>> | List<List<? extends Number>>
 yes | Comparable<List<Integer>> | Comparable<List<Integer>>
+no | Comparable<List<Integer>> | Outer.Nested<String>
+no | Comparable<List<Integer>> | Outer.Nested<Integer>
+no | Comparable<List<Integer>> | Outer.Nested<?>
+no | Comparable<List<Integer>> | Outer.Nested<? extends Number>
+no | Comparable<List<Integer>> | Outer<Integer>.Sub
+no | Comparable<List<Integer>> | Outer<String>.Sub
+no | Comparable<List<Integer>> | List<Outer.Nested<String>>
+no | Comparable<List<Integer>> | List<? extends Outer.Nested<?>>
+no | Outer.Nested<String> | int
+no | Outer.Nested<String> | long
+no | Outer.Nested<String> | double
+no | Outer.Nested<String> | boolean
+no | Outer.Nested<String> | char
+no | Outer.Nested<String> | byte
+no | Outer.Nested<String> | Integer
+no | Outer.Nested<String> | Long
+no | Outer.Nested<String> | Number
+yes | Outer.Nested<String> | Object
+no | Outer.Nested<String> | String
+no | Outer.Nested<String> | CharSequence
+no | Outer.Nested<String> | Serializable
+no | Outer.Nested<String> | Cloneable
+no | Outer.Nested<String> | Comparable<String>
+no | Outer.Nested<String> | Comparable<Integer>
+no | Outer.Nested<String> | Comparable<? super Integer>
+no | Outer.Nested<String> | Comparable<? extends Number>
+no | Outer.Nested<String> | Comparable<?>
+no | Outer.Nested<String> | List
+no | Outer.Nested<String> | List<String>
+no | Outer.Nested<String> | List<Integer>
+no | Outer.Nested<String> | List<Number>
+no | Outer.Nested<String> | List<Object>
+no | Outer.Nested<String> | List<?>
+no | Outer.Nested<String> | List<? extends Number>
+no | Outer.Nested<String> | List<? super Integer>
+no | Outer.Nested<String> | List<? extends Integer>
+no | Outer.Nested<String> | ArrayList
+no | Outer.Nested<String> | ArrayList<String>
+no | Outer.Nested<String> | ArrayList<Integer>
+no | Outer.Nested<String> | ArrayList<? extends Number>
+no | Outer.Nested<String> | Collection<String>
+no | Outer.Nested<String> | Collection<? extends Object>
+no | Outer.Nested<String> | Iterable<String>
+no | Outer.Nested<String> | Map
+no | Outer.Nested<String> | Map<String, Integer>
+no | Outer.Nested<String> | Map<String, ? extends Number>
+no | Outer.Nested<String> | HashMap<String, Integer>
+no | Outer.Nested<String> | List<List<String>>
+no | Outer.Nested<String> | List<? extends List<String>>
+no | Outer.Nested<String> | List<ArrayList<String>>
+no | Outer.Nested<String> | List<? extends List<? extends Number>>
+no | Outer.Nested<String> | int[]
+no | Outer.Nested<String> | long[]
+no | Outer.Nested<String> | Integer[]
+no | Outer.Nested<String> | Number[]
+no | Outer.Nested<String> | Object[]
+no | Outer.Nested<String> | String[]
+no | Outer.Nested<String> | Object[][]
+no | Outer.Nested<String> | String[][]
+no | Outer.Nested<String> | Serializable[]
+no | Outer.Nested<String> | Cloneable[]
+no | Outer.Nested<String> | List<String>[]
+no | Outer.Nested<String> | List<?>[]
+no | Outer.Nested<String> | List[]
+no | Outer.Nested<String> | Comparable<String>[]
+no | Outer.Nested<String> | Outer<String>.Inner
+no | Outer.Nested<String> | Outer<Integer>.Inner
+no | Outer.Nested<String> | Outer<?>.Inner
+no | Outer.Nested<String> | Outer.Inner
+no | Outer.Nested<String> | TimeUnit
+no | Outer.Nested<String> | Enum<TimeUnit>
+no | Outer.Nested<String> | Comparable<TimeUnit>
+no | Outer.Nested<String> | Enum<?>
+no | Outer.Nested<String> | N
+no | Outer.Nested<String> | T
+no | Outer.Nested<String> | L
+no | Outer.Nested<String> | N[]
+no | Outer.Nested<String> | T[]
+no | Outer.Nested<String> | List<N>
+no | Outer.Nested<String> | List<T>
+no | Outer.Nested<String> | List<? extends N>
+no | Outer.Nested<String> | List<? super N>
+no | Outer.Nested<String> | List<List>
+no | Outer.Nested<String> | List<? extends List>
+no | Outer.Nested<String> | List<ArrayList>
+no | Outer.Nested<String> | Collection<? extends List>
+no | Outer.Nested<String> | List<? extends Comparable<?>>
+no | Outer.Nested<String> | List<ArrayList<Integer>>
+no | Outer.Nested<String> | List<List<Integer>>
+no | Outer.Nested<String> | List<? extends List<?>>
+no | Outer.Nested<String> | Collection<? extends Collection<? extends Number>>
+no | Outer.Nested<String> | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | Outer.Nested<String> | Map<String, List<Integer>>
+no | Outer.Nested<String> | Map<String, ? extends List<? extends Number>>
+no | Outer.Nested<String> | Map<? extends CharSequence, ? extends Collection<?>>
+no | Outer.Nested<String> | List<Class<Integer>>
+no | Outer.Nested<String> | List<? extends Class<?>>
+no | Outer.Nested<String> | List<TimeUnit>
+no | Outer.Nested<String> | List<? extends Enum<?>>
+no | Outer.Nested<String> | List<? extends Comparable<? extends Enum<?>>>
+no | Outer.Nested<String> | List<Outer<String>.Inner>
+no | Outer.Nested<String> | List<? extends Outer<?>.Inner>
+no | Outer.Nested<String> | List<List<List<Integer>>>
+no | Outer.Nested<String> | List<? super List<Integer>>
+no | Outer.Nested<String> | List<List<? extends Number>>
+no | Outer.Nested<String> | Comparable<List<Integer>>
+yes | Outer.Nested<String> | Outer.Nested<String>
+no | Outer.Nested<String> | Outer.Nested<Integer>
+yes | Outer.Nested<String> | Outer.Nested<?>
+no | Outer.Nested<String> | Outer.Nested<? extends Number>
+no | Outer.Nested<String> | Outer<Integer>.Sub
+no | Outer.Nested<String> | Outer<String>.Sub
+no | Outer.Nested<String> | List<Outer.Nested<String>>
+no | Outer.Nested<String> | List<? extends Outer.Nested<?>>
+no | Outer.Nested<Integer> | int
+no | Outer.Nested<Integer> | long
+no | Outer.Nested<Integer> | double
+no | Outer.Nested<Integer> | boolean
+no | Outer.Nested<Integer> | char
+no | Outer.Nested<Integer> | byte
+no | Outer.Nested<Integer> | Integer
+no | Outer.Nested<Integer> | Long
+no | Outer.Nested<Integer> | Number
+yes | Outer.Nested<Integer> | Object
+no | Outer.Nested<Integer> | String
+no | Outer.Nested<Integer> | CharSequence
+no | Outer.Nested<Integer> | Serializable
+no | Outer.Nested<Integer> | Cloneable
+no | Outer.Nested<Integer> | Comparable<String>
+no | Outer.Nested<Integer> | Comparable<Integer>
+no | Outer.Nested<Integer> | Comparable<? super Integer>
+no | Outer.Nested<Integer> | Comparable<? extends Number>
+no | Outer.Nested<Integer> | Comparable<?>
+no | Outer.Nested<Integer> | List
+no | Outer.Nested<Integer> | List<String>
+no | Outer.Nested<Integer> | List<Integer>
+no | Outer.Nested<Integer> | List<Number>
+no | Outer.Nested<Integer> | List<Object>
+no | Outer.Nested<Integer> | List<?>
+no | Outer.Nested<Integer> | List<? extends Number>
+no | Outer.Nested<Integer> | List<? super Integer>
+no | Outer.Nested<Integer> | List<? extends Integer>
+no | Outer.Nested<Integer> | ArrayList
+no | Outer.Nested<Integer> | ArrayList<String>
+no | Outer.Nested<Integer> | ArrayList<Integer>
+no | Outer.Nested<Integer> | ArrayList<? extends Number>
+no | Outer.Nested<Integer> | Collection<String>
+no | Outer.Nested<Integer> | Collection<? extends Object>
+no | Outer.Nested<Integer> | Iterable<String>
+no | Outer.Nested<Integer> | Map
+no | Outer.Nested<Integer> | Map<String, Integer>
+no | Outer.Nested<Integer> | Map<String, ? extends Number>
+no | Outer.Nested<Integer> | HashMap<String, Integer>
+no | Outer.Nested<Integer> | List<List<String>>
+no | Outer.Nested<Integer> | List<? extends List<String>>
+no | Outer.Nested<Integer> | List<ArrayList<String>>
+no | Outer.Nested<Integer> | List<? extends List<? extends Number>>
+no | Outer.Nested<Integer> | int[]
+no | Outer.Nested<Integer> | long[]
+no | Outer.Nested<Integer> | Integer[]
+no | Outer.Nested<Integer> | Number[]
+no | Outer.Nested<Integer> | Object[]
+no | Outer.Nested<Integer> | String[]
+no | Outer.Nested<Integer> | Object[][]
+no | Outer.Nested<Integer> | String[][]
+no | Outer.Nested<Integer> | Serializable[]
+no | Outer.Nested<Integer> | Cloneable[]
+no | Outer.Nested<Integer> | List<String>[]
+no | Outer.Nested<Integer> | List<?>[]
+no | Outer.Nested<Integer> | List[]
+no | Outer.Nested<Integer> | Comparable<String>[]
+no | Outer.Nested<Integer> | Outer<String>.Inner
+no | Outer.Nested<Integer> | Outer<Integer>.Inner
+no | Outer.Nested<Integer> | Outer<?>.Inner
+no | Outer.Nested<Integer> | Outer.Inner
+no | Outer.Nested<Integer> | TimeUnit
+no | Outer.Nested<Integer> | Enum<TimeUnit>
+no | Outer.Nested<Integer> | Comparable<TimeUnit>
+no | Outer.Nested<Integer> | Enum<?>
+no | Outer.Nested<Integer> | N
+no | Outer.Nested<Integer> | T
+no | Outer.Nested<Integer> | L
+no | Outer.Nested<Integer> | N[]
+no | Outer.Nested<Integer> | T[]
+no | Outer.Nested<Integer> | List<N>
+no | Outer.Nested<Integer> | List<T>
+no | Outer.Nested<Integer> | List<? extends N>
+no | Outer.Nested<Integer> | List<? super N>
+no | Outer.Nested<Integer> | List<List>
+no | Outer.Nested<Integer> | List<? extends List>
+no | Outer.Nested<Integer> | List<ArrayList>
+no | Outer.Nested<Integer> | Collection<? extends List>
+no | Outer.Nested<Integer> | List<? extends Comparable<?>>
+no | Outer.Nested<Integer> | List<ArrayList<Integer>>
+no | Outer.Nested<Integer> | List<List<Integer>>
+no | Outer.Nested<Integer> | List<? extends List<?>>
+no | Outer.Nested<Integer> | Collection<? extends Collection<? extends Number>>
+no | Outer.Nested<Integer> | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | Outer.Nested<Integer> | Map<String, List<Integer>>
+no | Outer.Nested<Integer> | Map<String, ? extends List<? extends Number>>
+no | Outer.Nested<Integer> | Map<? extends CharSequence, ? extends Collection<?>>
+no | Outer.Nested<Integer> | List<Class<Integer>>
+no | Outer.Nested<Integer> | List<? extends Class<?>>
+no | Outer.Nested<Integer> | List<TimeUnit>
+no | Outer.Nested<Integer> | List<? extends Enum<?>>
+no | Outer.Nested<Integer> | List<? extends Comparable<? extends Enum<?>>>
+no | Outer.Nested<Integer> | List<Outer<String>.Inner>
+no | Outer.Nested<Integer> | List<? extends Outer<?>.Inner>
+no | Outer.Nested<Integer> | List<List<List<Integer>>>
+no | Outer.Nested<Integer> | List<? super List<Integer>>
+no | Outer.Nested<Integer> | List<List<? extends Number>>
+no | Outer.Nested<Integer> | Comparable<List<Integer>>
+no | Outer.Nested<Integer> | Outer.Nested<String>
+yes | Outer.Nested<Integer> | Outer.Nested<Integer>
+yes | Outer.Nested<Integer> | Outer.Nested<?>
+yes | Outer.Nested<Integer> | Outer.Nested<? extends Number>
+no | Outer.Nested<Integer> | Outer<Integer>.Sub
+no | Outer.Nested<Integer> | Outer<String>.Sub
+no | Outer.Nested<Integer> | List<Outer.Nested<String>>
+no | Outer.Nested<Integer> | List<? extends Outer.Nested<?>>
+no | Outer.Nested<?> | int
+no | Outer.Nested<?> | long
+no | Outer.Nested<?> | double
+no | Outer.Nested<?> | boolean
+no | Outer.Nested<?> | char
+no | Outer.Nested<?> | byte
+no | Outer.Nested<?> | Integer
+no | Outer.Nested<?> | Long
+no | Outer.Nested<?> | Number
+yes | Outer.Nested<?> | Object
+no | Outer.Nested<?> | String
+no | Outer.Nested<?> | CharSequence
+no | Outer.Nested<?> | Serializable
+no | Outer.Nested<?> | Cloneable
+no | Outer.Nested<?> | Comparable<String>
+no | Outer.Nested<?> | Comparable<Integer>
+no | Outer.Nested<?> | Comparable<? super Integer>
+no | Outer.Nested<?> | Comparable<? extends Number>
+no | Outer.Nested<?> | Comparable<?>
+no | Outer.Nested<?> | List
+no | Outer.Nested<?> | List<String>
+no | Outer.Nested<?> | List<Integer>
+no | Outer.Nested<?> | List<Number>
+no | Outer.Nested<?> | List<Object>
+no | Outer.Nested<?> | List<?>
+no | Outer.Nested<?> | List<? extends Number>
+no | Outer.Nested<?> | List<? super Integer>
+no | Outer.Nested<?> | List<? extends Integer>
+no | Outer.Nested<?> | ArrayList
+no | Outer.Nested<?> | ArrayList<String>
+no | Outer.Nested<?> | ArrayList<Integer>
+no | Outer.Nested<?> | ArrayList<? extends Number>
+no | Outer.Nested<?> | Collection<String>
+no | Outer.Nested<?> | Collection<? extends Object>
+no | Outer.Nested<?> | Iterable<String>
+no | Outer.Nested<?> | Map
+no | Outer.Nested<?> | Map<String, Integer>
+no | Outer.Nested<?> | Map<String, ? extends Number>
+no | Outer.Nested<?> | HashMap<String, Integer>
+no | Outer.Nested<?> | List<List<String>>
+no | Outer.Nested<?> | List<? extends List<String>>
+no | Outer.Nested<?> | List<ArrayList<String>>
+no | Outer.Nested<?> | List<? extends List<? extends Number>>
+no | Outer.Nested<?> | int[]
+no | Outer.Nested<?> | long[]
+no | Outer.Nested<?> | Integer[]
+no | Outer.Nested<?> | Number[]
+no | Outer.Nested<?> | Object[]
+no | Outer.Nested<?> | String[]
+no | Outer.Nested<?> | Object[][]
+no | Outer.Nested<?> | String[][]
+no | Outer.Nested<?> | Serializable[]
+no | Outer.Nested<?> | Cloneable[]
+no | Outer.Nested<?> | List<String>[]
+no | Outer.Nested<?> | List<?>[]
+no | Outer.Nested<?> | List[]
+no | Outer.Nested<?> | Comparable<String>[]
+no | Outer.Nested<?> | Outer<String>.Inner
+no | Outer.Nested<?> | Outer<Integer>.Inner
+no | Outer.Nested<?> | Outer<?>.Inner
+no | Outer.Nested<?> | Outer.Inner
+no | Outer.Nested<?> | TimeUnit
+no | Outer.Nested<?> | Enum<TimeUnit>
+no | Outer.Nested<?> | Comparable<TimeUnit>
+no | Outer.Nested<?> | Enum<?>
+no | Outer.Nested<?> | N
+no | Outer.Nested<?> | T
+no | Outer.Nested<?> | L
+no | Outer.Nested<?> | N[]
+no | Outer.Nested<?> | T[]
+no | Outer.Nested<?> | List<N>
+no | Outer.Nested<?> | List<T>
+no | Outer.Nested<?> | List<? extends N>
+no | Outer.Nested<?> | List<? super N>
+no | Outer.Nested<?> | List<List>
+no | Outer.Nested<?> | List<? extends List>
+no | Outer.Nested<?> | List<ArrayList>
+no | Outer.Nested<?> | Collection<? extends List>
+no | Outer.Nested<?> | List<? extends Comparable<?>>
+no | Outer.Nested<?> | List<ArrayList<Integer>>
+no | Outer.Nested<?> | List<List<Integer>>
+no | Outer.Nested<?> | List<? extends List<?>>
+no | Outer.Nested<?> | Collection<? extends Collection<? extends Number>>
+no | Outer.Nested<?> | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | Outer.Nested<?> | Map<String, List<Integer>>
+no | Outer.Nested<?> | Map<String, ? extends List<? extends Number>>
+no | Outer.Nested<?> | Map<? extends CharSequence, ? extends Collection<?>>
+no | Outer.Nested<?> | List<Class<Integer>>
+no | Outer.Nested<?> | List<? extends Class<?>>
+no | Outer.Nested<?> | List<TimeUnit>
+no | Outer.Nested<?> | List<? extends Enum<?>>
+no | Outer.Nested<?> | List<? extends Comparable<? extends Enum<?>>>
+no | Outer.Nested<?> | List<Outer<String>.Inner>
+no | Outer.Nested<?> | List<? extends Outer<?>.Inner>
+no | Outer.Nested<?> | List<List<List<Integer>>>
+no | Outer.Nested<?> | List<? super List<Integer>>
+no | Outer.Nested<?> | List<List<? extends Number>>
+no | Outer.Nested<?> | Comparable<List<Integer>>
+no | Outer.Nested<?> | Outer.Nested<String>
+no | Outer.Nested<?> | Outer.Nested<Integer>
+yes | Outer.Nested<?> | Outer.Nested<?>
+no | Outer.Nested<?> | Outer.Nested<? extends Number>
+no | Outer.Nested<?> | Outer<Integer>.Sub
+no | Outer.Nested<?> | Outer<String>.Sub
+no | Outer.Nested<?> | List<Outer.Nested<String>>
+no | Outer.Nested<?> | List<? extends Outer.Nested<?>>
+no | Outer.Nested<? extends Number> | int
+no | Outer.Nested<? extends Number> | long
+no | Outer.Nested<? extends Number> | double
+no | Outer.Nested<? extends Number> | boolean
+no | Outer.Nested<? extends Number> | char
+no | Outer.Nested<? extends Number> | byte
+no | Outer.Nested<? extends Number> | Integer
+no | Outer.Nested<? extends Number> | Long
+no | Outer.Nested<? extends Number> | Number
+yes | Outer.Nested<? extends Number> | Object
+no | Outer.Nested<? extends Number> | String
+no | Outer.Nested<? extends Number> | CharSequence
+no | Outer.Nested<? extends Number> | Serializable
+no | Outer.Nested<? extends Number> | Cloneable
+no | Outer.Nested<? extends Number> | Comparable<String>
+no | Outer.Nested<? extends Number> | Comparable<Integer>
+no | Outer.Nested<? extends Number> | Comparable<? super Integer>
+no | Outer.Nested<? extends Number> | Comparable<? extends Number>
+no | Outer.Nested<? extends Number> | Comparable<?>
+no | Outer.Nested<? extends Number> | List
+no | Outer.Nested<? extends Number> | List<String>
+no | Outer.Nested<? extends Number> | List<Integer>
+no | Outer.Nested<? extends Number> | List<Number>
+no | Outer.Nested<? extends Number> | List<Object>
+no | Outer.Nested<? extends Number> | List<?>
+no | Outer.Nested<? extends Number> | List<? extends Number>
+no | Outer.Nested<? extends Number> | List<? super Integer>
+no | Outer.Nested<? extends Number> | List<? extends Integer>
+no | Outer.Nested<? extends Number> | ArrayList
+no | Outer.Nested<? extends Number> | ArrayList<String>
+no | Outer.Nested<? extends Number> | ArrayList<Integer>
+no | Outer.Nested<? extends Number> | ArrayList<? extends Number>
+no | Outer.Nested<? extends Number> | Collection<String>
+no | Outer.Nested<? extends Number> | Collection<? extends Object>
+no | Outer.Nested<? extends Number> | Iterable<String>
+no | Outer.Nested<? extends Number> | Map
+no | Outer.Nested<? extends Number> | Map<String, Integer>
+no | Outer.Nested<? extends Number> | Map<String, ? extends Number>
+no | Outer.Nested<? extends Number> | HashMap<String, Integer>
+no | Outer.Nested<? extends Number> | List<List<String>>
+no | Outer.Nested<? extends Number> | List<? extends List<String>>
+no | Outer.Nested<? extends Number> | List<ArrayList<String>>
+no | Outer.Nested<? extends Number> | List<? extends List<? extends Number>>
+no | Outer.Nested<? extends Number> | int[]
+no | Outer.Nested<? extends Number> | long[]
+no | Outer.Nested<? extends Number> | Integer[]
+no | Outer.Nested<? extends Number> | Number[]
+no | Outer.Nested<? extends Number> | Object[]
+no | Outer.Nested<? extends Number> | String[]
+no | Outer.Nested<? extends Number> | Object[][]
+no | Outer.Nested<? extends Number> | String[][]
+no | Outer.Nested<? extends Number> | Serializable[]
+no | Outer.Nested<? extends Number> | Cloneable[]
+no | Outer.Nested<? extends Number> | List<String>[]
+no | Outer.Nested<? extends Number> | List<?>[]
+no | Outer.Nested<? extends Number> | List[]
+no | Outer.Nested<? extends Number> | Comparable<String>[]
+no | Outer.Nested<? extends Number> | Outer<String>.Inner
+no | Outer.Nested<? extends Number> | Outer<Integer>.Inner
+no | Outer.Nested<? extends Number> | Outer<?>.Inner
+no | Outer.Nested<? extends Number> | Outer.Inner
+no | Outer.Nested<? extends Number> | TimeUnit
+no | Outer.Nested<? extends Number> | Enum<TimeUnit>
+no | Outer.Nested<? extends Number> | Comparable<TimeUnit>
+no | Outer.Nested<? extends Number> | Enum<?>
+no | Outer.Nested<? extends Number> | N
+no | Outer.Nested<? extends Number> | T
+no | Outer.Nested<? extends Number> | L
+no | Outer.Nested<? extends Number> | N[]
+no | Outer.Nested<? extends Number> | T[]
+no | Outer.Nested<? extends Number> | List<N>
+no | Outer.Nested<? extends Number> | List<T>
+no | Outer.Nested<? extends Number> | List<? extends N>
+no | Outer.Nested<? extends Number> | List<? super N>
+no | Outer.Nested<? extends Number> | List<List>
+no | Outer.Nested<? extends Number> | List<? extends List>
+no | Outer.Nested<? extends Number> | List<ArrayList>
+no | Outer.Nested<? extends Number> | Collection<? extends List>
+no | Outer.Nested<? extends Number> | List<? extends Comparable<?>>
+no | Outer.Nested<? extends Number> | List<ArrayList<Integer>>
+no | Outer.Nested<? extends Number> | List<List<Integer>>
+no | Outer.Nested<? extends Number> | List<? extends List<?>>
+no | Outer.Nested<? extends Number> | Collection<? extends Collection<? extends Number>>
+no | Outer.Nested<? extends Number> | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | Outer.Nested<? extends Number> | Map<String, List<Integer>>
+no | Outer.Nested<? extends Number> | Map<String, ? extends List<? extends Number>>
+no | Outer.Nested<? extends Number> | Map<? extends CharSequence, ? extends Collection<?>>
+no | Outer.Nested<? extends Number> | List<Class<Integer>>
+no | Outer.Nested<? extends Number> | List<? extends Class<?>>
+no | Outer.Nested<? extends Number> | List<TimeUnit>
+no | Outer.Nested<? extends Number> | List<? extends Enum<?>>
+no | Outer.Nested<? extends Number> | List<? extends Comparable<? extends Enum<?>>>
+no | Outer.Nested<? extends Number> | List<Outer<String>.Inner>
+no | Outer.Nested<? extends Number> | List<? extends Outer<?>.Inner>
+no | Outer.Nested<? extends Number> | List<List<List<Integer>>>
+no | Outer.Nested<? extends Number> | List<? super List<Integer>>
+no | Outer.Nested<? extends Number> | List<List<? extends Number>>
+no | Outer.Nested<? extends Number> | Comparable<List<Integer>>
+no | Outer.Nested<? extends Number> | Outer.Nested<String>
+no | Outer.Nested<? extends Number> | Outer.Nested<Integer>
+yes | Outer.Nested<? extends Number> | Outer.Nested<?>
+yes | Outer.Nested<? extends Number> | Outer.Nested<? extends Number>
+no | Outer.Nested<? extends Number> | Outer<Integer>.Sub
+no | Outer.Nested<? extends Number> | Outer<String>.Sub
+no | Outer.Nested<? extends Number> | List<Outer.Nested<String>>
+no | Outer.Nested<? extends Number> | List<? extends Outer.Nested<?>>
+no | Outer<Integer>.Sub | int
+no | Outer<Integer>.Sub | long
+no | Outer<Integer>.Sub | double
+no | Outer<Integer>.Sub | boolean
+no | Outer<Integer>.Sub | char
+no | Outer<Integer>.Sub | byte
+no | Outer<Integer>.Sub | Integer
+no | Outer<Integer>.Sub | Long
+no | Outer<Integer>.Sub | Number
+yes | Outer<Integer>.Sub | Object
+no | Outer<Integer>.Sub | String
+no | Outer<Integer>.Sub | CharSequence
+no | Outer<Integer>.Sub | Serializable
+no | Outer<Integer>.Sub | Cloneable
+no | Outer<Integer>.Sub | Comparable<String>
+no | Outer<Integer>.Sub | Comparable<Integer>
+no | Outer<Integer>.Sub | Comparable<? super Integer>
+no | Outer<Integer>.Sub | Comparable<? extends Number>
+no | Outer<Integer>.Sub | Comparable<?>
+no | Outer<Integer>.Sub | List
+no | Outer<Integer>.Sub | List<String>
+no | Outer<Integer>.Sub | List<Integer>
+no | Outer<Integer>.Sub | List<Number>
+no | Outer<Integer>.Sub | List<Object>
+no | Outer<Integer>.Sub | List<?>
+no | Outer<Integer>.Sub | List<? extends Number>
+no | Outer<Integer>.Sub | List<? super Integer>
+no | Outer<Integer>.Sub | List<? extends Integer>
+no | Outer<Integer>.Sub | ArrayList
+no | Outer<Integer>.Sub | ArrayList<String>
+no | Outer<Integer>.Sub | ArrayList<Integer>
+no | Outer<Integer>.Sub | ArrayList<? extends Number>
+no | Outer<Integer>.Sub | Collection<String>
+no | Outer<Integer>.Sub | Collection<? extends Object>
+no | Outer<Integer>.Sub | Iterable<String>
+no | Outer<Integer>.Sub | Map
+no | Outer<Integer>.Sub | Map<String, Integer>
+no | Outer<Integer>.Sub | Map<String, ? extends Number>
+no | Outer<Integer>.Sub | HashMap<String, Integer>
+no | Outer<Integer>.Sub | List<List<String>>
+no | Outer<Integer>.Sub | List<? extends List<String>>
+no | Outer<Integer>.Sub | List<ArrayList<String>>
+no | Outer<Integer>.Sub | List<? extends List<? extends Number>>
+no | Outer<Integer>.Sub | int[]
+no | Outer<Integer>.Sub | long[]
+no | Outer<Integer>.Sub | Integer[]
+no | Outer<Integer>.Sub | Number[]
+no | Outer<Integer>.Sub | Object[]
+no | Outer<Integer>.Sub | String[]
+no | Outer<Integer>.Sub | Object[][]
+no | Outer<Integer>.Sub | String[][]
+no | Outer<Integer>.Sub | Serializable[]
+no | Outer<Integer>.Sub | Cloneable[]
+no | Outer<Integer>.Sub | List<String>[]
+no | Outer<Integer>.Sub | List<?>[]
+no | Outer<Integer>.Sub | List[]
+no | Outer<Integer>.Sub | Comparable<String>[]
+no | Outer<Integer>.Sub | Outer<String>.Inner
+no | Outer<Integer>.Sub | Outer<Integer>.Inner
+no | Outer<Integer>.Sub | Outer<?>.Inner
+no | Outer<Integer>.Sub | Outer.Inner
+no | Outer<Integer>.Sub | TimeUnit
+no | Outer<Integer>.Sub | Enum<TimeUnit>
+no | Outer<Integer>.Sub | Comparable<TimeUnit>
+no | Outer<Integer>.Sub | Enum<?>
+no | Outer<Integer>.Sub | N
+no | Outer<Integer>.Sub | T
+no | Outer<Integer>.Sub | L
+no | Outer<Integer>.Sub | N[]
+no | Outer<Integer>.Sub | T[]
+no | Outer<Integer>.Sub | List<N>
+no | Outer<Integer>.Sub | List<T>
+no | Outer<Integer>.Sub | List<? extends N>
+no | Outer<Integer>.Sub | List<? super N>
+no | Outer<Integer>.Sub | List<List>
+no | Outer<Integer>.Sub | List<? extends List>
+no | Outer<Integer>.Sub | List<ArrayList>
+no | Outer<Integer>.Sub | Collection<? extends List>
+no | Outer<Integer>.Sub | List<? extends Comparable<?>>
+no | Outer<Integer>.Sub | List<ArrayList<Integer>>
+no | Outer<Integer>.Sub | List<List<Integer>>
+no | Outer<Integer>.Sub | List<? extends List<?>>
+no | Outer<Integer>.Sub | Collection<? extends Collection<? extends Number>>
+no | Outer<Integer>.Sub | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | Outer<Integer>.Sub | Map<String, List<Integer>>
+no | Outer<Integer>.Sub | Map<String, ? extends List<? extends Number>>
+no | Outer<Integer>.Sub | Map<? extends CharSequence, ? extends Collection<?>>
+no | Outer<Integer>.Sub | List<Class<Integer>>
+no | Outer<Integer>.Sub | List<? extends Class<?>>
+no | Outer<Integer>.Sub | List<TimeUnit>
+no | Outer<Integer>.Sub | List<? extends Enum<?>>
+no | Outer<Integer>.Sub | List<? extends Comparable<? extends Enum<?>>>
+no | Outer<Integer>.Sub | List<Outer<String>.Inner>
+no | Outer<Integer>.Sub | List<? extends Outer<?>.Inner>
+no | Outer<Integer>.Sub | List<List<List<Integer>>>
+no | Outer<Integer>.Sub | List<? super List<Integer>>
+no | Outer<Integer>.Sub | List<List<? extends Number>>
+no | Outer<Integer>.Sub | Comparable<List<Integer>>
+no | Outer<Integer>.Sub | Outer.Nested<String>
+yes | Outer<Integer>.Sub | Outer.Nested<Integer>
+yes | Outer<Integer>.Sub | Outer.Nested<?>
+yes | Outer<Integer>.Sub | Outer.Nested<? extends Number>
+yes | Outer<Integer>.Sub | Outer<Integer>.Sub
+no | Outer<Integer>.Sub | Outer<String>.Sub
+no | Outer<Integer>.Sub | List<Outer.Nested<String>>
+no | Outer<Integer>.Sub | List<? extends Outer.Nested<?>>
+no | Outer<String>.Sub | int
+no | Outer<String>.Sub | long
+no | Outer<String>.Sub | double
+no | Outer<String>.Sub | boolean
+no | Outer<String>.Sub | char
+no | Outer<String>.Sub | byte
+no | Outer<String>.Sub | Integer
+no | Outer<String>.Sub | Long
+no | Outer<String>.Sub | Number
+yes | Outer<String>.Sub | Object
+no | Outer<String>.Sub | String
+no | Outer<String>.Sub | CharSequence
+no | Outer<String>.Sub | Serializable
+no | Outer<String>.Sub | Cloneable
+no | Outer<String>.Sub | Comparable<String>
+no | Outer<String>.Sub | Comparable<Integer>
+no | Outer<String>.Sub | Comparable<? super Integer>
+no | Outer<String>.Sub | Comparable<? extends Number>
+no | Outer<String>.Sub | Comparable<?>
+no | Outer<String>.Sub | List
+no | Outer<String>.Sub | List<String>
+no | Outer<String>.Sub | List<Integer>
+no | Outer<String>.Sub | List<Number>
+no | Outer<String>.Sub | List<Object>
+no | Outer<String>.Sub | List<?>
+no | Outer<String>.Sub | List<? extends Number>
+no | Outer<String>.Sub | List<? super Integer>
+no | Outer<String>.Sub | List<? extends Integer>
+no | Outer<String>.Sub | ArrayList
+no | Outer<String>.Sub | ArrayList<String>
+no | Outer<String>.Sub | ArrayList<Integer>
+no | Outer<String>.Sub | ArrayList<? extends Number>
+no | Outer<String>.Sub | Collection<String>
+no | Outer<String>.Sub | Collection<? extends Object>
+no | Outer<String>.Sub | Iterable<String>
+no | Outer<String>.Sub | Map
+no | Outer<String>.Sub | Map<String, Integer>
+no | Outer<String>.Sub | Map<String, ? extends Number>
+no | Outer<String>.Sub | HashMap<String, Integer>
+no | Outer<String>.Sub | List<List<String>>
+no | Outer<String>.Sub | List<? extends List<String>>
+no | Outer<String>.Sub | List<ArrayList<String>>
+no | Outer<String>.Sub | List<? extends List<? extends Number>>
+no | Outer<String>.Sub | int[]
+no | Outer<String>.Sub | long[]
+no | Outer<String>.Sub | Integer[]
+no | Outer<String>.Sub | Number[]
+no | Outer<String>.Sub | Object[]
+no | Outer<String>.Sub | String[]
+no | Outer<String>.Sub | Object[][]
+no | Outer<String>.Sub | String[][]
+no | Outer<String>.Sub | Serializable[]
+no | Outer<String>.Sub | Cloneable[]
+no | Outer<String>.Sub | List<String>[]
+no | Outer<String>.Sub | List<?>[]
+no | Outer<String>.Sub | List[]
+no | Outer<String>.Sub | Comparable<String>[]
+no | Outer<String>.Sub | Outer<String>.Inner
+no | Outer<String>.Sub | Outer<Integer>.Inner
+no | Outer<String>.Sub | Outer<?>.Inner
+no | Outer<String>.Sub | Outer.Inner
+no | Outer<String>.Sub | TimeUnit
+no | Outer<String>.Sub | Enum<TimeUnit>
+no | Outer<String>.Sub | Comparable<TimeUnit>
+no | Outer<String>.Sub | Enum<?>
+no | Outer<String>.Sub | N
+no | Outer<String>.Sub | T
+no | Outer<String>.Sub | L
+no | Outer<String>.Sub | N[]
+no | Outer<String>.Sub | T[]
+no | Outer<String>.Sub | List<N>
+no | Outer<String>.Sub | List<T>
+no | Outer<String>.Sub | List<? extends N>
+no | Outer<String>.Sub | List<? super N>
+no | Outer<String>.Sub | List<List>
+no | Outer<String>.Sub | List<? extends List>
+no | Outer<String>.Sub | List<ArrayList>
+no | Outer<String>.Sub | Collection<? extends List>
+no | Outer<String>.Sub | List<? extends Comparable<?>>
+no | Outer<String>.Sub | List<ArrayList<Integer>>
+no | Outer<String>.Sub | List<List<Integer>>
+no | Outer<String>.Sub | List<? extends List<?>>
+no | Outer<String>.Sub | Collection<? extends Collection<? extends Number>>
+no | Outer<String>.Sub | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | Outer<String>.Sub | Map<String, List<Integer>>
+no | Outer<String>.Sub | Map<String, ? extends List<? extends Number>>
+no | Outer<String>.Sub | Map<? extends CharSequence, ? extends Collection<?>>
+no | Outer<String>.Sub | List<Class<Integer>>
+no | Outer<String>.Sub | List<? extends Class<?>>
+no | Outer<String>.Sub | List<TimeUnit>
+no | Outer<String>.Sub | List<? extends Enum<?>>
+no | Outer<String>.Sub | List<? extends Comparable<? extends Enum<?>>>
+no | Outer<String>.Sub | List<Outer<String>.Inner>
+no | Outer<String>.Sub | List<? extends Outer<?>.Inner>
+no | Outer<String>.Sub | List<List<List<Integer>>>
+no | Outer<String>.Sub | List<? super List<Integer>>
+no | Outer<String>.Sub | List<List<? extends Number>>
+no | Outer<String>.Sub | Comparable<List<Integer>>
+yes | Outer<String>.Sub | Outer.Nested<String>
+no | Outer<String>.Sub | Outer.Nested<Integer>
+yes | Outer<String>.Sub | Outer.Nested<?>
+no | Outer<String>.Sub | Outer.Nested<? extends Number>
+no | Outer<String>.Sub | Outer<Integer>.Sub
+yes | Outer<String>.Sub | Outer<String>.Sub
+no | Outer<String>.Sub | List<Outer.Nested<String>>
+no | Outer<String>.Sub | List<? extends Outer.Nested<?>>
+no | List<Outer.Nested<String>> | int
+no | List<Outer.Nested<String>> | long
+no | List<Outer.Nested<String>> | double
+no | List<Outer.Nested<String>> | boolean
+no | List<Outer.Nested<String>> | char
+no | List<Outer.Nested<String>> | byte
+no | List<Outer.Nested<String>> | Integer
+no | List<Outer.Nested<String>> | Long
+no | List<Outer.Nested<String>> | Number
+yes | List<Outer.Nested<String>> | Object
+no | List<Outer.Nested<String>> | String
+no | List<Outer.Nested<String>> | CharSequence
+no | List<Outer.Nested<String>> | Serializable
+no | List<Outer.Nested<String>> | Cloneable
+no | List<Outer.Nested<String>> | Comparable<String>
+no | List<Outer.Nested<String>> | Comparable<Integer>
+no | List<Outer.Nested<String>> | Comparable<? super Integer>
+no | List<Outer.Nested<String>> | Comparable<? extends Number>
+no | List<Outer.Nested<String>> | Comparable<?>
+yes | List<Outer.Nested<String>> | List
+no | List<Outer.Nested<String>> | List<String>
+no | List<Outer.Nested<String>> | List<Integer>
+no | List<Outer.Nested<String>> | List<Number>
+no | List<Outer.Nested<String>> | List<Object>
+yes | List<Outer.Nested<String>> | List<?>
+no | List<Outer.Nested<String>> | List<? extends Number>
+no | List<Outer.Nested<String>> | List<? super Integer>
+no | List<Outer.Nested<String>> | List<? extends Integer>
+no | List<Outer.Nested<String>> | ArrayList
+no | List<Outer.Nested<String>> | ArrayList<String>
+no | List<Outer.Nested<String>> | ArrayList<Integer>
+no | List<Outer.Nested<String>> | ArrayList<? extends Number>
+no | List<Outer.Nested<String>> | Collection<String>
+yes | List<Outer.Nested<String>> | Collection<? extends Object>
+no | List<Outer.Nested<String>> | Iterable<String>
+no | List<Outer.Nested<String>> | Map
+no | List<Outer.Nested<String>> | Map<String, Integer>
+no | List<Outer.Nested<String>> | Map<String, ? extends Number>
+no | List<Outer.Nested<String>> | HashMap<String, Integer>
+no | List<Outer.Nested<String>> | List<List<String>>
+no | List<Outer.Nested<String>> | List<? extends List<String>>
+no | List<Outer.Nested<String>> | List<ArrayList<String>>
+no | List<Outer.Nested<String>> | List<? extends List<? extends Number>>
+no | List<Outer.Nested<String>> | int[]
+no | List<Outer.Nested<String>> | long[]
+no | List<Outer.Nested<String>> | Integer[]
+no | List<Outer.Nested<String>> | Number[]
+no | List<Outer.Nested<String>> | Object[]
+no | List<Outer.Nested<String>> | String[]
+no | List<Outer.Nested<String>> | Object[][]
+no | List<Outer.Nested<String>> | String[][]
+no | List<Outer.Nested<String>> | Serializable[]
+no | List<Outer.Nested<String>> | Cloneable[]
+no | List<Outer.Nested<String>> | List<String>[]
+no | List<Outer.Nested<String>> | List<?>[]
+no | List<Outer.Nested<String>> | List[]
+no | List<Outer.Nested<String>> | Comparable<String>[]
+no | List<Outer.Nested<String>> | Outer<String>.Inner
+no | List<Outer.Nested<String>> | Outer<Integer>.Inner
+no | List<Outer.Nested<String>> | Outer<?>.Inner
+no | List<Outer.Nested<String>> | Outer.Inner
+no | List<Outer.Nested<String>> | TimeUnit
+no | List<Outer.Nested<String>> | Enum<TimeUnit>
+no | List<Outer.Nested<String>> | Comparable<TimeUnit>
+no | List<Outer.Nested<String>> | Enum<?>
+no | List<Outer.Nested<String>> | N
+no | List<Outer.Nested<String>> | T
+no | List<Outer.Nested<String>> | L
+no | List<Outer.Nested<String>> | N[]
+no | List<Outer.Nested<String>> | T[]
+no | List<Outer.Nested<String>> | List<N>
+no | List<Outer.Nested<String>> | List<T>
+no | List<Outer.Nested<String>> | List<? extends N>
+no | List<Outer.Nested<String>> | List<? super N>
+no | List<Outer.Nested<String>> | List<List>
+no | List<Outer.Nested<String>> | List<? extends List>
+no | List<Outer.Nested<String>> | List<ArrayList>
+no | List<Outer.Nested<String>> | Collection<? extends List>
+no | List<Outer.Nested<String>> | List<? extends Comparable<?>>
+no | List<Outer.Nested<String>> | List<ArrayList<Integer>>
+no | List<Outer.Nested<String>> | List<List<Integer>>
+no | List<Outer.Nested<String>> | List<? extends List<?>>
+no | List<Outer.Nested<String>> | Collection<? extends Collection<? extends Number>>
+no | List<Outer.Nested<String>> | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | List<Outer.Nested<String>> | Map<String, List<Integer>>
+no | List<Outer.Nested<String>> | Map<String, ? extends List<? extends Number>>
+no | List<Outer.Nested<String>> | Map<? extends CharSequence, ? extends Collection<?>>
+no | List<Outer.Nested<String>> | List<Class<Integer>>
+no | List<Outer.Nested<String>> | List<? extends Class<?>>
+no | List<Outer.Nested<String>> | List<TimeUnit>
+no | List<Outer.Nested<String>> | List<? extends Enum<?>>
+no | List<Outer.Nested<String>> | List<? extends Comparable<? extends Enum<?>>>
+no | List<Outer.Nested<String>> | List<Outer<String>.Inner>
+no | List<Outer.Nested<String>> | List<? extends Outer<?>.Inner>
+no | List<Outer.Nested<String>> | List<List<List<Integer>>>
+no | List<Outer.Nested<String>> | List<? super List<Integer>>
+no | List<Outer.Nested<String>> | List<List<? extends Number>>
+no | List<Outer.Nested<String>> | Comparable<List<Integer>>
+no | List<Outer.Nested<String>> | Outer.Nested<String>
+no | List<Outer.Nested<String>> | Outer.Nested<Integer>
+no | List<Outer.Nested<String>> | Outer.Nested<?>
+no | List<Outer.Nested<String>> | Outer.Nested<? extends Number>
+no | List<Outer.Nested<String>> | Outer<Integer>.Sub
+no | List<Outer.Nested<String>> | Outer<String>.Sub
+yes | List<Outer.Nested<String>> | List<Outer.Nested<String>>
+yes | List<Outer.Nested<String>> | List<? extends Outer.Nested<?>>
+no | List<? extends Outer.Nested<?>> | int
+no | List<? extends Outer.Nested<?>> | long
+no | List<? extends Outer.Nested<?>> | double
+no | List<? extends Outer.Nested<?>> | boolean
+no | List<? extends Outer.Nested<?>> | char
+no | List<? extends Outer.Nested<?>> | byte
+no | List<? extends Outer.Nested<?>> | Integer
+no | List<? extends Outer.Nested<?>> | Long
+no | List<? extends Outer.Nested<?>> | Number
+yes | List<? extends Outer.Nested<?>> | Object
+no | List<? extends Outer.Nested<?>> | String
+no | List<? extends Outer.Nested<?>> | CharSequence
+no | List<? extends Outer.Nested<?>> | Serializable
+no | List<? extends Outer.Nested<?>> | Cloneable
+no | List<? extends Outer.Nested<?>> | Comparable<String>
+no | List<? extends Outer.Nested<?>> | Comparable<Integer>
+no | List<? extends Outer.Nested<?>> | Comparable<? super Integer>
+no | List<? extends Outer.Nested<?>> | Comparable<? extends Number>
+no | List<? extends Outer.Nested<?>> | Comparable<?>
+yes | List<? extends Outer.Nested<?>> | List
+no | List<? extends Outer.Nested<?>> | List<String>
+no | List<? extends Outer.Nested<?>> | List<Integer>
+no | List<? extends Outer.Nested<?>> | List<Number>
+no | List<? extends Outer.Nested<?>> | List<Object>
+yes | List<? extends Outer.Nested<?>> | List<?>
+no | List<? extends Outer.Nested<?>> | List<? extends Number>
+no | List<? extends Outer.Nested<?>> | List<? super Integer>
+no | List<? extends Outer.Nested<?>> | List<? extends Integer>
+no | List<? extends Outer.Nested<?>> | ArrayList
+no | List<? extends Outer.Nested<?>> | ArrayList<String>
+no | List<? extends Outer.Nested<?>> | ArrayList<Integer>
+no | List<? extends Outer.Nested<?>> | ArrayList<? extends Number>
+no | List<? extends Outer.Nested<?>> | Collection<String>
+yes | List<? extends Outer.Nested<?>> | Collection<? extends Object>
+no | List<? extends Outer.Nested<?>> | Iterable<String>
+no | List<? extends Outer.Nested<?>> | Map
+no | List<? extends Outer.Nested<?>> | Map<String, Integer>
+no | List<? extends Outer.Nested<?>> | Map<String, ? extends Number>
+no | List<? extends Outer.Nested<?>> | HashMap<String, Integer>
+no | List<? extends Outer.Nested<?>> | List<List<String>>
+no | List<? extends Outer.Nested<?>> | List<? extends List<String>>
+no | List<? extends Outer.Nested<?>> | List<ArrayList<String>>
+no | List<? extends Outer.Nested<?>> | List<? extends List<? extends Number>>
+no | List<? extends Outer.Nested<?>> | int[]
+no | List<? extends Outer.Nested<?>> | long[]
+no | List<? extends Outer.Nested<?>> | Integer[]
+no | List<? extends Outer.Nested<?>> | Number[]
+no | List<? extends Outer.Nested<?>> | Object[]
+no | List<? extends Outer.Nested<?>> | String[]
+no | List<? extends Outer.Nested<?>> | Object[][]
+no | List<? extends Outer.Nested<?>> | String[][]
+no | List<? extends Outer.Nested<?>> | Serializable[]
+no | List<? extends Outer.Nested<?>> | Cloneable[]
+no | List<? extends Outer.Nested<?>> | List<String>[]
+no | List<? extends Outer.Nested<?>> | List<?>[]
+no | List<? extends Outer.Nested<?>> | List[]
+no | List<? extends Outer.Nested<?>> | Comparable<String>[]
+no | List<? extends Outer.Nested<?>> | Outer<String>.Inner
+no | List<? extends Outer.Nested<?>> | Outer<Integer>.Inner
+no | List<? extends Outer.Nested<?>> | Outer<?>.Inner
+no | List<? extends Outer.Nested<?>> | Outer.Inner
+no | List<? extends Outer.Nested<?>> | TimeUnit
+no | List<? extends Outer.Nested<?>> | Enum<TimeUnit>
+no | List<? extends Outer.Nested<?>> | Comparable<TimeUnit>
+no | List<? extends Outer.Nested<?>> | Enum<?>
+no | List<? extends Outer.Nested<?>> | N
+no | List<? extends Outer.Nested<?>> | T
+no | List<? extends Outer.Nested<?>> | L
+no | List<? extends Outer.Nested<?>> | N[]
+no | List<? extends Outer.Nested<?>> | T[]
+no | List<? extends Outer.Nested<?>> | List<N>
+no | List<? extends Outer.Nested<?>> | List<T>
+no | List<? extends Outer.Nested<?>> | List<? extends N>
+no | List<? extends Outer.Nested<?>> | List<? super N>
+no | List<? extends Outer.Nested<?>> | List<List>
+no | List<? extends Outer.Nested<?>> | List<? extends List>
+no | List<? extends Outer.Nested<?>> | List<ArrayList>
+no | List<? extends Outer.Nested<?>> | Collection<? extends List>
+no | List<? extends Outer.Nested<?>> | List<? extends Comparable<?>>
+no | List<? extends Outer.Nested<?>> | List<ArrayList<Integer>>
+no | List<? extends Outer.Nested<?>> | List<List<Integer>>
+no | List<? extends Outer.Nested<?>> | List<? extends List<?>>
+no | List<? extends Outer.Nested<?>> | Collection<? extends Collection<? extends Number>>
+no | List<? extends Outer.Nested<?>> | Iterable<? extends Iterable<? extends Comparable<?>>>
+no | List<? extends Outer.Nested<?>> | Map<String, List<Integer>>
+no | List<? extends Outer.Nested<?>> | Map<String, ? extends List<? extends Number>>
+no | List<? extends Outer.Nested<?>> | Map<? extends CharSequence, ? extends Collection<?>>
+no | List<? extends Outer.Nested<?>> | List<Class<Integer>>
+no | List<? extends Outer.Nested<?>> | List<? extends Class<?>>
+no | List<? extends Outer.Nested<?>> | List<TimeUnit>
+no | List<? extends Outer.Nested<?>> | List<? extends Enum<?>>
+no | List<? extends Outer.Nested<?>> | List<? extends Comparable<? extends Enum<?>>>
+no | List<? extends Outer.Nested<?>> | List<Outer<String>.Inner>
+no | List<? extends Outer.Nested<?>> | List<? extends Outer<?>.Inner>
+no | List<? extends Outer.Nested<?>> | List<List<List<Integer>>>
+no | List<? extends Outer.Nested<?>> | List<? super List<Integer>>
+no | List<? extends Outer.Nested<?>> | List<List<? extends Number>>
+no | List<? extends Outer.Nested<?>> | Comparable<List<Integer>>
+no | List<? extends Outer.Nested<?>> | Outer.Nested<String>
+no | List<? extends Outer.Nested<?>> | Outer.Nested<Integer>
+no | List<? extends Outer.Nested<?>> | Outer.Nested<?>
+no | List<? extends Outer.Nested<?>> | Outer.Nested<? extends Number>
+no | List<? extends Outer.Nested<?>> | Outer<Integer>.Sub
+no | List<? extends Outer.Nested<?>> | Outer<String>.Sub
+no | List<? extends Outer.Nested<?>> | List<Outer.Nested<String>>
+yes | List<? extends Outer.Nested<?>> | List<? extends Outer.Nested<?>>
