@@ -88,7 +88,9 @@ class TypeRefBoundsJavacTest {
 
   static class LS<T extends List<String>> {}
 
-  static class StrList extends ArrayList<String> {}
+  static class StrList extends ArrayList<String> {
+    private static final long serialVersionUID = 1L;
+  }
 
   static class PL2<A, B extends List<? extends A>> {}
 
@@ -138,7 +140,10 @@ class TypeRefBoundsJavacTest {
   static class BaseArrayBound<T extends List<? extends Base<Sub>[]>> {}
 
   /** Raw on purpose: its supertypes reach ArrayList's variables unbound. */
-  static class RawList extends ArrayList {}
+  @SuppressWarnings("rawtypes") // the raw supertype is the point of this fixture
+  static class RawList extends ArrayList {
+    private static final long serialVersionUID = 1L;
+  }
 
   static class ExtendsNumberListBound<T extends List<? extends Number>> {}
 
@@ -709,6 +714,7 @@ class TypeRefBoundsJavacTest {
     List<List<? extends Enum<TimeUnit>>> n13;
 
     @Written("List<List>")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     List<List<List>> n14;
 
     @Written("List<SelfItemBound.Item<String>>")

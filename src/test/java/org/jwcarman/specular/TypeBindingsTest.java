@@ -43,7 +43,9 @@ class TypeBindingsTest {
 
     @Test
     void binds_through_its_interfaces() {
-      class Strings extends ArrayList<String> {}
+      class Strings extends ArrayList<String> {
+        private static final long serialVersionUID = 1L;
+      }
 
       assertThat(TypeBindings.of(Strings.class, Collection.class))
           .hasValueSatisfying(

@@ -129,6 +129,7 @@ class TypeRefAssignableJavacTest {
     Comparable<?> t18;
 
     @Written("List")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     List t19;
 
     @Written("List<String>")
@@ -156,6 +157,7 @@ class TypeRefAssignableJavacTest {
     List<? extends Integer> t27;
 
     @Written("ArrayList")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     ArrayList t28;
 
     @Written("ArrayList<String>")
@@ -177,6 +179,7 @@ class TypeRefAssignableJavacTest {
     Iterable<String> t34;
 
     @Written("Map")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     Map t35;
 
     @Written("Map<String, Integer>")
@@ -237,6 +240,7 @@ class TypeRefAssignableJavacTest {
     List<?>[] t54;
 
     @Written("List[]")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     List[] t55;
 
     @Written("Comparable<String>[]")
@@ -252,6 +256,7 @@ class TypeRefAssignableJavacTest {
     Outer<?>.Inner t59;
 
     @Written("Outer.Inner")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     Outer.Inner t60;
 
     @Written("TimeUnit")
@@ -294,15 +299,19 @@ class TypeRefAssignableJavacTest {
     List<? super N> t73;
 
     @Written("List<List>")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     List<List> t74;
 
     @Written("List<? extends List>")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     List<? extends List> t75;
 
     @Written("List<ArrayList>")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     List<ArrayList> t76;
 
     @Written("Collection<? extends List>")
+    @SuppressWarnings("rawtypes") // a raw type is one of the cases javac judges
     Collection<? extends List> t77;
 
     @Written("List<? extends Comparable<?>>")

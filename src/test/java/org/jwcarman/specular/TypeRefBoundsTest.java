@@ -66,7 +66,9 @@ class TypeRefBoundsTest {
 
   static class Strings<T extends List<String>> {}
 
-  static class StringList extends ArrayList<String> {}
+  static class StringList extends ArrayList<String> {
+    private static final long serialVersionUID = 1L;
+  }
 
   static class Numbers<T extends Number> {}
 
