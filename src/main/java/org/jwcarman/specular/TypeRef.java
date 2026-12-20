@@ -1080,6 +1080,9 @@ public abstract class TypeRef<T> {
    * The type-token bridge: the one place the erased class is asserted to be {@code Class<T>}.
    * Isolated so the unchecked cast has exactly one line to live on.
    */
+  // Java offers no checked conversion from Class<?> to Class<T>; rawClass() documents when the
+  // claim is sound, and this is the only unchecked cast in the library.
+  @SuppressWarnings("unchecked")
   private static <T> Class<T> uncheckedTypeToken(Class<?> raw) {
     return (Class<T>) raw;
   }
