@@ -31,7 +31,10 @@ import org.junit.jupiter.api.Test;
 @DisplayNameGeneration(DisplayNameGenerator.ReplaceUnderscores.class)
 class TypeRefProjectionTest {
 
-  static class RawSub extends ArrayList {}
+  @SuppressWarnings("rawtypes") // a raw subclass is a starting point under test
+  static class RawSub extends ArrayList {
+    private static final long serialVersionUID = 1L;
+  }
 
   abstract static class Mid<X> extends TypeRef<List<X>> {}
 
@@ -74,6 +77,7 @@ class TypeRefProjectionTest {
     }
 
     @Test
+    @SuppressWarnings("rawtypes") // capturing through a raw subclass is what is under test
     void cannot_capture_through_a_raw_subclass() {
       assertThatThrownBy(() -> new Mid() {})
           .isInstanceOf(IllegalArgumentException.class)

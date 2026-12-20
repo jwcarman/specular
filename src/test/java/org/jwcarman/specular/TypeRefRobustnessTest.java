@@ -71,11 +71,13 @@ class TypeRefRobustnessTest {
     private final TypeRef unrelated = TypeRef.of(String.class);
 
     @Test
+    @SuppressWarnings("unchecked") // the call goes through the raw reference above, on purpose
     void type_argument_is_empty_rather_than_throwing() {
       assertThat(unrelated.typeArgument(Set.class, 0)).isEmpty();
     }
 
     @Test
+    @SuppressWarnings("unchecked") // the call goes through the raw reference above, on purpose
     void supertype_reports_the_mismatch() {
       assertThatThrownBy(() -> unrelated.supertype(Set.class))
           .isInstanceOf(IllegalArgumentException.class)
