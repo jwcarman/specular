@@ -70,6 +70,33 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.superfences
 
+# Declaring plugins replaces MkDocs' default list, so search is named here too.
+plugins:
+  - search
+  # https://llmstxt.org: an index of the docs for coding agents at /llms.txt, every page in
+  # one file at /llms-full.txt, and a Markdown copy of each page beside its HTML.
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        Specular is a Java 21 library with no runtime dependencies for generic types that survive
+        erasure: capture a type with TypeRef<T>, resolve the type variables of fields, methods and
+        supertypes against a concrete subtype, and check assignability exactly as javac does.
+        Maven coordinates: `org.jwcarman:specular`. Specular is pre-1.0. The changelog says what
+        each version has: https://github.com/jwcarman/specular/blob/main/CHANGELOG.md.
+      sections:
+        Start here:
+          - index.md: what Specular is and why
+          - guides/getting-started.md: the dependency, capturing a type, asking what it is, assignability, resolving a type variable
+        Guides:
+          - guides/naming-a-type.md: every way to get a TypeRef, and coerced()
+          - guides/resolving.md: supertypes, members against a context, where templates, unresolvable variables
+          - guides/recipes.md: worked recipes for handlers, containers, primitives and generic methods
+          - guides/assignability.md: isAssignableFrom and isAssignableTo, held to javac's verdicts
+          - guides/cache-keys.md: equality across Type implementations, and TypeRef as a map key
+          - guides/interop.md: converting to and from Guava, Gson and Jackson types
+        Optional:
+          - guides/alternatives.md: Specular next to Guava, Spring, Jackson and CDI
+
 extra_css:
   - stylesheets/jwcarman.css
   - stylesheets/specular.css

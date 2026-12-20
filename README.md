@@ -6,17 +6,18 @@
 </h1>
 
 [![CI](https://github.com/jwcarman/specular/actions/workflows/maven.yml/badge.svg)](https://github.com/jwcarman/specular/actions/workflows/maven.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman/specular)](https://central.sonatype.com/namespace/org.jwcarman)
+[![Javadoc](https://img.shields.io/badge/javadoc-API-blue)](https://jwcarman.org/specular/api/latest/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Java](https://img.shields.io/badge/Java-21%2B-orange)](https://openjdk.org/)
-[![Maven Central](https://img.shields.io/maven-central/v/org.jwcarman/specular)](https://central.sonatype.com/artifact/org.jwcarman/specular)
-[![javadoc](https://javadoc.io/badge2/org.jwcarman/specular/javadoc.svg)](https://javadoc.io/doc/org.jwcarman/specular)
+[![Java](https://img.shields.io/badge/dynamic/xml?url=https://raw.githubusercontent.com/jwcarman/specular/main/pom.xml&query=//*[local-name()='java.release']/text()&label=Java&color=orange)](https://github.com/jwcarman/specular/blob/main/pom.xml)
+[![CodeQL](https://github.com/jwcarman/specular/actions/workflows/codeql.yml/badge.svg)](https://github.com/jwcarman/specular/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jwcarman/specular/badge)](https://scorecard.dev/viewer/?uri=github.com/jwcarman/specular)
 
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=jwcarman_specular&metric=coverage)](https://sonarcloud.io/summary/new_code?id=jwcarman_specular)
-[![Mutation testing](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fjwcarman%2Fspecular%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/jwcarman/specular/main)
 
 Java generics, resolved. Capture a type with TypeRef, then ask what its fields, methods, and supertypes really are.
 
@@ -201,6 +202,12 @@ Specular aims to be the minimal, framework-neutral option: one small API, no run
 
 - Java 21+
 - No runtime dependencies
+
+## Acknowledgements
+
+Mutation testing runs on [PIT](https://pitest.org) with [Arcmutate](https://www.arcmutate.com),
+which reports surviving mutants on every pull request. Arcmutate provides Specular's licence free
+of charge. Thank you.
 
 ## License
 
