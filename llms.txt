@@ -1,0 +1,52 @@
+# Specular
+
+> Specular is a Java 21 library, with no runtime dependencies, for generic types that survive erasure. Capture a type with `TypeRef<T>`, resolve the type variables of fields, methods and supertypes against a concrete subtype, and ask whether one type is assignable to another the way javac answers it.
+
+Maven coordinates: `org.jwcarman:specular` (one artifact, module `org.jwcarman.specular`, package
+`org.jwcarman.specular`). Pre-1.0: the API may still change; the changelog says what each version
+has. The rules an agent needs:
+
+- Capture a compile-time type with an anonymous subclass, `new TypeRef<List<String>>() {}`: the
+  trailing `{}` is required. Never `var ref = new TypeRef<>() {}`, which captures `Object`, and
+  never `new TypeRef<T>() {}` for a type variable `T`, which throws `IllegalArgumentException`.
+- A type known only at run time: `TypeRef.of(Class)` (typed), `TypeRef.of(Type)` (`TypeRef<?>`),
+  the builders `listOf`, `setOf`, `optionalOf`, `mapOf`, `arrayOf` and `parameterized(raw, args...)`.
+- Reflection: `TypeRef.fieldType`, `returnType` and `parameterType` take a `Field`, `Method` or
+  `Parameter` plus an optional context (a `Class` or a `TypeRef`) that resolves the declaring
+  class's type variables. They return `TypeRef<?>`; `coerced()` claims a type unchecked.
+- A generic method builds a parameterized reference with no unchecked cast through `where`:
+  `new TypeRef<Box<E>>() {}.where(new TypeParameter<>() {}, element)`. `unresolvedVariables()`
+  lists what is left; `resolved()` throws `IllegalStateException` if anything is.
+- Supertypes: `supertype(Class)` returns the resolved supertype and throws
+  `IllegalArgumentException` for an unrelated class; `typeArgument(Class, int)` returns
+  `Optional<TypeRef<?>>`, empty for a raw type rather than guessing.
+- Assignability: `isAssignableFrom` and `isAssignableTo` take a `Type`, `Class` or `TypeRef` and
+  follow JLS assignment conversion: invariant generics, wildcards, raw types (unchecked conversion
+  allowed), boxing of primitives. A type variable is one fixed unknown type, so `List<Integer>`
+  is not assignable to `List<N>`. A null argument throws `NullPointerException`.
+- `TypeRef` equality is the type's structural equality: equal references hash alike whichever
+  `Type` implementation they hold (JDK, Guava, Gson, Jackson), so they work as map keys. The one
+  exception: an inner class of a generic outer class built by `parameterized` loses the outer
+  class's arguments.
+- Errors: `NullPointerException` for a null argument, `IllegalArgumentException` for a type that
+  cannot be built (primitive type arguments, an argument outside its parameter's bound, a context
+  that isn't a subtype), `IllegalStateException` from `resolved()`.
+
+## Setup
+
+- [Getting Started](https://jwcarman.org/specular/guides/getting-started/index.md): the dependency, capturing a type, asking what it is, assignability, resolving a type variable
+
+## Guides
+
+- [Naming a Type](https://jwcarman.org/specular/guides/naming-a-type/index.md): every way to get a `TypeRef`: captured, built, from reflection, from a `Type`, and `coerced()`
+- [Resolving Type Variables](https://jwcarman.org/specular/guides/resolving/index.md): supertypes, members against a context, `where` templates, and what happens when a variable can't be resolved
+- [Recipes](https://jwcarman.org/specular/guides/recipes/index.md): handler types, container element types, primitive parameters, generic methods' own variables, dispatch by handled type
+- [Assignability](https://jwcarman.org/specular/guides/assignability/index.md): both directions, invariance, raw types and primitives, type variables, javac as the reference
+- [Using References as Keys](https://jwcarman.org/specular/guides/cache-keys/index.md): equality across `Type` implementations, registries, the one exception
+- [Working With Other Libraries](https://jwcarman.org/specular/guides/interop/index.md): converting to and from Guava, Gson and Jackson types
+
+## Optional
+
+- [Choosing a Library](https://jwcarman.org/specular/guides/alternatives/index.md): Specular next to Guava's `TypeToken`, Spring's `ResolvableType`, Jackson's `TypeReference` and CDI's `TypeLiteral`
+- [Changelog](https://github.com/jwcarman/specular/blob/main/CHANGELOG.md)
+- [Every page in one file](https://jwcarman.org/specular/llms-full.txt)

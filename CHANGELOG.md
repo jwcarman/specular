@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Releases are built on `org.jwcarman:oss-parent` and the shared release workflow: each one carries a CycloneDX SBOM (`specular-<version>-cyclonedx.json`, on Maven Central and the GitHub release) and SLSA build provenance. The jar itself is unchanged.
+
+### Documentation
+
+- `llms.txt` and `context7.json` for coding agents, and the docs site serves `/llms.txt`, `/llms-full.txt` and a Markdown copy of each page.
+- API docs for each release are published at `https://jwcarman.org/specular/api/`.
+- Mutation testing runs PIT with [Arcmutate](https://www.arcmutate.com), which provides Specular's licence free of charge.
+
 ## [0.6.0] - 2026-12-16
 
 ### Changed

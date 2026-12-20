@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/jwcarman/specular",
+  "projectTitle": "Specular (Java generics, resolved)",
+  "description": "Specular (org.jwcarman:specular) is a Java 21 library with no runtime dependencies for generic types that survive erasure: capture a type with the TypeRef<T> super type token, resolve the type variables of fields, methods and supertypes against a concrete subtype, and check assignability exactly as javac does. References compare equal across JDK, Guava, Gson and Jackson Type implementations, so they work as map keys.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFolders": [
+    "docs/stylesheets",
+    "docs/assets"
+  ],
+  "rules": [
+    "Specular is pre-1.0: the API may still change; check https://github.com/jwcarman/specular/blob/main/CHANGELOG.md for what a version contains.",
+    "Capture a type with an anonymous subclass, new TypeRef<List<String>>() {}, with the trailing {} and an explicit type argument: var with the diamond captures Object, and capturing a type variable T throws IllegalArgumentException.",
+    "Read member types with TypeRef.fieldType, returnType and parameterType, passing the concrete subtype as the context so the declaring class's type variables resolve; they return TypeRef<?>.",
+    "In a generic method, build a parameterized reference with new TypeRef<Box<E>>() {}.where(new TypeParameter<>() {}, element) instead of an unchecked cast.",
+    "isAssignableFrom and isAssignableTo follow javac's assignment rules (invariant generics, wildcards, raw types, boxing); TypeRef equality is structural and works as a map key."
+  ]
+}
