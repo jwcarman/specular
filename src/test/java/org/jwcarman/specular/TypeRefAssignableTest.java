@@ -204,6 +204,64 @@ class TypeRefAssignableTest {
     }
   }
 
+  /**
+   * Reflection never builds a {@code GenericArrayType} of a primitive, but other code can. Such a
+   * type is the same type as the class array, and javac converts neither by boxing nor by widening
+   * the component.
+   */
+  @Nested
+  class A_generic_array_of_a_primitive {
+
+    private final Type ofInt = new SyntheticGenericArrayType(int.class);
+    private final Type ofInteger = new SyntheticGenericArrayType(Integer.class);
+    private final Type ofLong = new SyntheticGenericArrayType(long.class);
+
+    @Test
+    void accepts_the_matching_primitive_array_class() {
+      assertThat(TypeRef.of(ofInt).isAssignableFrom(int[].class)).isTrue();
+    }
+
+    @Test
+    void is_assignable_to_the_matching_primitive_array_class() {
+      assertThat(TypeRef.of(int[].class).isAssignableFrom(ofInt)).isTrue();
+    }
+
+    @Test
+    void does_not_box_a_primitive_array_class() {
+      assertThat(TypeRef.of(ofInteger).isAssignableFrom(int[].class)).isFalse();
+    }
+
+    @Test
+    void does_not_widen_a_primitive_array_class() {
+      assertThat(TypeRef.of(ofLong).isAssignableFrom(int[].class)).isFalse();
+    }
+
+    @Test
+    void does_not_unbox_a_wrapper_array_class() {
+      assertThat(TypeRef.of(ofInt).isAssignableFrom(Integer[].class)).isFalse();
+    }
+
+    @Test
+    void does_not_box_into_a_generic_wrapper_array() {
+      assertThat(TypeRef.of(ofInteger).isAssignableFrom(ofInt)).isFalse();
+    }
+
+    @Test
+    void does_not_unbox_from_a_generic_wrapper_array() {
+      assertThat(TypeRef.of(ofInt).isAssignableFrom(ofInteger)).isFalse();
+    }
+
+    @Test
+    void is_not_assignable_to_a_wrapper_array_class() {
+      assertThat(TypeRef.of(Integer[].class).isAssignableFrom(ofInt)).isFalse();
+    }
+
+    @Test
+    void is_not_assignable_to_a_wider_primitive_array_class() {
+      assertThat(TypeRef.of(long[].class).isAssignableFrom(ofInt)).isFalse();
+    }
+  }
+
   @Nested
   class A_null_source {
 
