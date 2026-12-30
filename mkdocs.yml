@@ -23,6 +23,11 @@ edit_uri: edit/main/docs/
 
 docs_dir: docs
 
+exclude_docs: |
+  /superpowers/
+  /requirements.*
+  overrides/
+
 validation:
   anchors: warn
   links:
@@ -30,6 +35,7 @@ validation:
 
 theme:
   name: material
+  custom_dir: docs/overrides
   # The header is ink in both schemes, so it takes the light-on-dark mark.
   logo: assets/logo/glint-small-dark.svg
   favicon: assets/logo/favicon.svg
