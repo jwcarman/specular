@@ -12,10 +12,12 @@
     "docs/assets"
   ],
   "rules": [
+    "The whole API is two types: import org.jwcarman.specular.TypeRef and, for where() in a generic method, org.jwcarman.specular.TypeParameter. Dependency org.jwcarman:specular, Java 21 or newer.",
     "Specular is pre-1.0: the API may still change; check https://github.com/jwcarman/specular/blob/main/CHANGELOG.md for what a version contains.",
     "Capture a type with an anonymous subclass, new TypeRef<List<String>>() {}, with the trailing {} and an explicit type argument: var with the diamond captures Object, and capturing a type variable T throws IllegalArgumentException.",
     "Read member types with TypeRef.fieldType, returnType and parameterType, passing the concrete subtype as the context so the declaring class's type variables resolve; they return TypeRef<?>.",
-    "In a generic method, build a parameterized reference with new TypeRef<Box<E>>() {}.where(new TypeParameter<>() {}, element) instead of an unchecked cast.",
-    "isAssignableFrom and isAssignableTo follow javac's assignment rules (invariant generics, wildcards, raw types, boxing); TypeRef equality is structural and works as a map key."
+    "In a generic method, build a parameterized reference with new TypeRef<Box<E>>() {}.where(new TypeParameter<>() {}, element).resolved() instead of an unchecked cast.",
+    "isAssignableFrom and isAssignableTo follow javac's assignment rules (invariant generics, wildcards, raw types, boxing); TypeRef equality is structural and works as a map key.",
+    "Not supported: the type argument of a lambda (typeArgument returns Optional.empty()), annotations on type arguments, creating instances, inferring type arguments from a call, and checking a collection's elements: rawClass().cast checks the raw class only."
   ]
 }

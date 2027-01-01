@@ -11,6 +11,11 @@ Two references naming the same type are equal and hash alike, whichever
 implementation each holds.
 
 ```java
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.jwcarman.specular.TypeRef;
+
 Map<TypeRef<?>, String> registry = new HashMap<>();
 registry.put(new TypeRef<List<Integer>>() {}, "registered");
 

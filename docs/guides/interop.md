@@ -11,6 +11,10 @@ every one of these libraries already speaks.
 ## The conversions
 
 ```java
+import org.jwcarman.specular.TypeRef;
+import org.springframework.core.ResolvableType;
+import tools.jackson.databind.JavaType;   // Jackson 2: com.fasterxml.jackson.databind.JavaType
+
 TypeRef<?> resolved = TypeRef.fieldType(field, new TypeRef<Box<String>>() {});
 
 // Gson
@@ -67,7 +71,7 @@ So the project tests this rather than assuming it. `InteropTest` asserts each
 library's own view of a Specular type and, where the library allows, round-trips
 a value through it.
 
-Verified against the versions the build pins: **Gson 2.15.0**, **Jackson 3.3.0**,
+Verified against the versions the build pins: **Gson 2.15.0**, **Jackson 3.3.1**,
 **Guava 33.8.0-jre**. All three accept every shape Specular produces, including
 generic arrays, substituted wildcards and types with a parameterized owner.
 

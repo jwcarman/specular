@@ -9,6 +9,10 @@ A method declared in a generic base class names its type variable. Resolve it
 against the class you actually hold, and you get the type it was bound to:
 
 ```java
+import java.lang.reflect.Method;
+import java.util.List;
+import org.jwcarman.specular.TypeRef;
+
 abstract class BaseHandler<T> implements Handler<T> {
     public void handle(T payload) { ... }
     public List<T> recent() { ... }
