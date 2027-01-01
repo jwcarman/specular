@@ -7,6 +7,8 @@ arguments intact.
 ## Both directions
 
 ```java
+import org.jwcarman.specular.TypeRef;
+
 TypeRef<CharSequence> target = TypeRef.of(CharSequence.class);
 TypeRef<String> source = TypeRef.of(String.class);
 

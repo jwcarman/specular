@@ -24,6 +24,9 @@ holds on to them, so a generic type survives into runtime as something you can
 pass, compare, resolve and use as a key.
 
 ```java
+import java.util.Map;
+import org.jwcarman.specular.TypeRef;
+
 TypeRef<Map<String, Integer>> ref = new TypeRef<>() {};
 
 ref.type();       // ParameterizedType: Map<String, Integer>

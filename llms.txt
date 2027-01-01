@@ -28,6 +28,10 @@ has. The rules an agent needs:
   `Type` implementation they hold (JDK, Guava, Gson, Jackson), so they work as map keys. The one
   exception: an inner class of a generic outer class built by `parameterized` loses the outer
   class's arguments.
+- Not supported: the type argument of a lambda or method reference (`typeArgument` returns
+  `Optional.empty()`), annotations on type arguments, creating instances, inferring a generic
+  method's type arguments from a call, and checking a collection's elements
+  (`rawClass().cast(value)` checks the raw class only).
 - Errors: `NullPointerException` for a null argument, `IllegalArgumentException` for a type that
   cannot be built (primitive type arguments, an argument outside its parameter's bound, a context
   that isn't a subtype), `IllegalStateException` from `resolved()`.

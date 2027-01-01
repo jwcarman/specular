@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 
 - `llms.txt` and `context7.json` for coding agents, and the docs site serves `/llms.txt`, `/llms-full.txt` and a Markdown copy of each page.
+- The guides show imports and a Gradle dependency, and Getting Started says what Specular does not do: lambdas' type arguments, annotations on type arguments, creating instances, inferring type arguments from a call, and checking a collection's elements.
 - API docs for each release are published at `https://jwcarman.org/specular/api/`.
 - A link to the docs site shared on LinkedIn, Slack or X shows a title, a description and a share image, and the site counts page views with Cloudflare Web Analytics, which sets no cookies.
 - Mutation testing runs PIT with [Arcmutate](https://www.arcmutate.com), which provides Specular's licence free of charge.

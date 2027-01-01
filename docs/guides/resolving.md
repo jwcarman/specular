@@ -9,6 +9,8 @@ argument a subclass bound, the field of a generic base class.
 Given:
 
 ```java
+import org.jwcarman.specular.TypeRef;
+
 interface Handler<T> {
     void handle(T value);
 }
@@ -207,9 +209,10 @@ ref.unresolvedVariables();   // [X]
 ```
 
 A reference holding an unresolved variable cannot report a raw class —
-`rawClass()` throws — and its assignability answers are not meaningful. Check
-before you rely on it, or use `erasure()`, which always answers: the erasure of
-a variable is the erasure of its first bound.
+`rawClass()` throws. Use `erasure()`, which always answers: the erasure of a
+variable is the erasure of its first bound. Assignability treats the variable as
+one fixed, unknown type, [as the compiler does](assignability.md#type-variables),
+so resolve it first if you mean a particular type.
 
 ## Claiming a type reflection cannot know
 
@@ -241,8 +244,42 @@ for (Handler<?> handler : handlers) {
 }
 ```
 
-`TypeRef.of(handler.getClass())` reads the *runtime* class, so an anonymous or
-lambda-free implementation that binds the parameter resolves cleanly. An
+`TypeRef.of(handler.getClass())` reads the *runtime* class, so a named or
+anonymous class that binds the parameter resolves cleanly. A
+[lambda](#lambdas-and-method-references) does not, and is skipped. An
 implementation that is itself generic has nothing to bind, `typeArgument`
 returns empty, and `ifPresent` skips it — which is the behaviour you want, since
 such a handler cannot claim a concrete type.
+
+## Lambdas and method references
+
+The type argument of a lambda or a method reference cannot be recovered. The
+class the JVM generates for it implements the raw interface, so there is nothing
+to read:
+
+```java
+Handler<String> lambda = value -> System.out.println(value);
+
+TypeRef.of(lambda.getClass()).typeArgument(Handler.class, 0);   // Optional.empty()
+```
+
+An anonymous class records it:
+
+```java
+Handler<String> anonymous = new Handler<>() {
+    @Override
+    public void handle(String value) {
+        System.out.println(value);
+    }
+};
+
+TypeRef.of(anonymous.getClass()).typeArgument(Handler.class, 0);   // Optional[TypeRef<String>]
+```
+
+To accept lambdas, have the caller name the type when registering one:
+
+```java
+<T> void register(TypeRef<T> type, Handler<T> handler) { ... }
+
+register(TypeRef.of(String.class), value -> System.out.println(value));
+```

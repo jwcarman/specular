@@ -44,6 +44,9 @@ verdict on thousands of cases. One small API, Java 21, no runtime dependencies.
 
 **Capture a parameterized type:**
 ```java
+import java.util.Map;
+import org.jwcarman.specular.TypeRef;
+
 TypeRef<Map<String, Integer>> ref = new TypeRef<>() {};
 ref.type();       // ParameterizedType: Map<String, Integer>
 ref.rawClass();   // Map.class, typed as Class<Map<String, Integer>>
@@ -58,6 +61,9 @@ target.isAssignableFrom(new TypeRef<Map<String, Object>>() {});  // true
 
 **Resolve a method parameter's type against a concrete subtype:**
 ```java
+import java.lang.reflect.Parameter;
+import org.jwcarman.specular.TypeRef;
+
 interface Handler<T> { void handle(T value); }
 class StringHandler implements Handler<String> { public void handle(String value) {} }
 

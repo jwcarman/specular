@@ -44,7 +44,7 @@ static <T> TypeRef<T> broken() {
 ```
 
 `T` is not a type; it is a name standing in for one. A reference holding it
-could not report a raw class or answer an assignability question, so Specular
+could not report a raw class or say which type it stands for, so Specular
 refuses it at the point of creation rather than failing later.
 
 ## Known only at run time
@@ -66,8 +66,9 @@ compiler tracks `E` for you. A built type is equal to — and hashes like — th
 same type captured by an anonymous subclass.
 
 !!! note "Arrays"
-    `arrayOf` is the only way to name an array of a parameterized type
-    (`List<String>[]`) without reaching into JDK internals. An array of a
+    An array of a parameterized type can be captured too:
+    `new TypeRef<List<String>[]>() {}` equals `arrayOf` of `List<String>`. Use
+    `arrayOf` when you hold the element type as a reference. An array of a
     non-generic type comes back as the array `Class`, which is how the JDK
     models it, so `arrayOf(of(String.class))` equals `new TypeRef<String[]>() {}`.
 
@@ -78,6 +79,9 @@ template you capture. The static type comes from the template, so the compiler
 **proves** the result rather than you asserting it:
 
 ```java
+import org.jwcarman.specular.TypeParameter;
+import org.jwcarman.specular.TypeRef;
+
 static <E> TypeRef<Envelope<E>> envelopeOf(TypeRef<E> element) {
     return new TypeRef<Envelope<E>>() {}
         .where(new TypeParameter<>() {}, element)
